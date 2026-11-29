@@ -77,8 +77,9 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
     Object.keys(F).forEach(function(n){if(n===c)return;var g=F[n];g.ws.forEach(function(w,k){if(g.pg[k]!==pi)return;var q=w.getRectangle();if(q.x>=r.x-1&&q.y>=r.y-1&&q.x+q.width<=r.x+r.width+1&&q.y+q.height<=r.y+r.height+1)rm.push(n)})})});
   // --- sezioni non applicabili (coperture a tutta larghezza con la barra del titolo sopra) e parti che servono solo nell'app: tolte dalla pagina, il resto sale
   var HIDE={yu:{12:[[487,600]]}},BANDS={};
-  covers.forEach(function(c){var f=F[c],r=f.r,pi=f.pg[0],P=pages[pi];if(pi<0||!P||dropPage[pi])return;var sz=P.getSize();if(r.width<sz.width*0.8)return;(BANDS[pi]=BANDS[pi]||[]).push([r.y,Math.min(sz.height,r.y+r.height+25)])});
+  covers.forEach(function(c){var f=F[c],r=f.r,pi=f.pg[0],P=pages[pi];if(pi<0||!P||dropPage[pi])return;var sz=P.getSize();if(/^cov_fv\d+$/.test(c)){(BANDS[pi]=BANDS[pi]||[]).push([r.y-1,r.y+r.height+1]);return}if(r.width<sz.width*0.8)return;(BANDS[pi]=BANDS[pi]||[]).push([r.y,Math.min(sz.height,r.y+r.height+25)])});
   if(HIDE[o.key])Object.keys(HIDE[o.key]).forEach(function(pi){var P=pages[pi];if(!P)return;var H0=P.getSize().height;HIDE[o.key][pi].forEach(function(b){(BANDS[pi]=BANDS[pi]||[]).push([H0-b[1],H0-b[0]])})});
+  if(o.hide)Object.keys(o.hide).forEach(function(pi){var P=pages[pi];if(!P||dropPage[pi])return;var H0=P.getSize().height;o.hide[pi].forEach(function(b){(BANDS[pi]=BANDS[pi]||[]).push([H0-b[1],H0-b[0]])})});
   var FZ=50,KEEP={};Object.keys(BANDS).forEach(function(pi){var H0=pages[pi].getSize().height,b=BANDS[pi].sort(function(a,c){return c[1]-a[1]}),cur=H0,k=[];
     b.forEach(function(x){if(x[1]<cur&&x[1]>FZ)k.push([Math.max(x[1],FZ),cur]);cur=Math.min(cur,Math.max(x[0],FZ))});if(cur>FZ)k.push([FZ,cur]);
     var body=k.reduce(function(t,x){return t+Math.max(0,Math.min(x[1],H0-100)-x[0])},0);if(body<30&&pi<(meta.cart==null?1e9:meta.cart))dropPage[pi]=1;else KEEP[pi]=k});
@@ -133,6 +134,11 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
   var BH=o.mode==="bhc"&&meta.bhc?meta.bhc:null;
   if(BH){ver=ver.filter(function(p){return (BH.drop||[]).indexOf(p)<0})}
   var out=await L.PDFDocument.create(),cp;helv=await out.embedFont(L.StandardFonts.Helvetica);hb=await out.embedFont(L.StandardFonts.HelveticaBold);
+  var addExtra=async function(){var FO=window.FOTO;
+    if(o.extraHTML&&window.PDFK){var box=document.createElement("div");box.style.display="none";box.innerHTML=o.extraHTML;document.body.appendChild(box);window.FOTO=null;
+      try{var jd=PDFK.make(box,{title:o.title,code:o.code,cliente:o.cliente,noEnc:true});var ex=await L.PDFDocument.load(jd.output("arraybuffer"));(await out.copyPages(ex,ex.getPageIndices())).forEach(function(pg){out.addPage(pg)})}finally{window.FOTO=FO;box.remove()}}
+    if(o.mode!=="cart"&&!o.noPhoto&&FO&&FO.count()>Object.keys(FPL).length&&window.jspdf){var jp=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true});FO.addPages(jp,FPL);jp.deletePage(1);var ph=await L.PDFDocument.load(jp.output("arraybuffer"));(await out.copyPages(ph,ph.getPageIndices())).forEach(function(pg){out.addPage(pg)})}};
+  if(o.extraFirst)await addExtra();
   if(ver.length){cp=await out.copyPages(pdf,ver);for(var i=0;i<cp.length;i++){var pg=cp[i];
     if(BH&&BH.inst&&ver[i]===BH.inst.src){var sp=pdf.getPage(ver[i]),sz=sp.getSize(),W=sz.width,H=sz.height,c=BH.inst.clip;pg=out.addPage([W,H]);
       var e1=await out.embedPage(sp,{left:0,right:W,top:H,bottom:H-BH.inst.hdr}),e2=await out.embedPage(sp,{left:0,right:W,top:H-c[0],bottom:H-c[1]});
@@ -151,11 +157,8 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
     var ft=meta.foot&&meta.foot[ver[i]];
     if(ft&&ver.length!==cart){var tx="Pagina "+(i+1)+" di "+ver.length,fnt=ft[4]?hb:helv,tw=fnt.widthOfTextAtSize(tx,ft[3]);
       pg.drawRectangle({x:ft[0]-ft[5]-4,y:ft[1]-2,width:ft[5]+8,height:ft[3]+4,color:L.rgb(1,1,1)});pg.drawText(tx,{x:ft[0]-tw,y:ft[2],size:ft[3],font:fnt,color:L.rgb(ft[6][0],ft[6][1],ft[6][2])})}}}
-  // allegati (pagine extra) e foto, prima della cartolina
-  {var FO=window.FOTO;
-    if(o.extraHTML&&window.PDFK){var box=document.createElement("div");box.style.display="none";box.innerHTML=o.extraHTML;document.body.appendChild(box);window.FOTO=null;
-      try{var jd=PDFK.make(box,{title:o.title,code:o.code,cliente:o.cliente,noEnc:true});var ex=await L.PDFDocument.load(jd.output("arraybuffer"));(await out.copyPages(ex,ex.getPageIndices())).forEach(function(pg){out.addPage(pg)})}finally{window.FOTO=FO;box.remove()}}
-    if(o.mode!=="cart"&&!o.noPhoto&&FO&&FO.count()>Object.keys(FPL).length&&window.jspdf){var jp=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true});FO.addPages(jp,FPL);jp.deletePage(1);var ph=await L.PDFDocument.load(jp.output("arraybuffer"));(await out.copyPages(ph,ph.getPageIndices())).forEach(function(pg){out.addPage(pg)})}}
+  // allegati (pagine extra) e foto, prima della cartolina (o prima delle pagine del modulo con extraFirst)
+  if(!o.extraFirst)await addExtra();
   if(car.length){var SCH={};Object.keys(F).forEach(function(n){if(/^[gh]_palazzina$/.test(n))F[n].pg.forEach(function(pi){SCH[pi]=1})});
     var cps=await out.copyPages(pdf,car);for(var ci=0;ci<cps.length;ci++){out.addPage(cps[ci]);if(SCH[car[ci]]&&o.units&&o.units.length)await unitsPages(L,out,pdf,car[ci],o.units,o.cartCode||(o.mode==="cart"?o.code:""),-1)}}
   if(o.mode!=="cart"&&/^MOD 0[1-5]\.1$/.test(o.code||"")&&o.values){try{var dv={};Object.keys(o.values).forEach(function(k){var v=o.values[k];if(v!==""&&v!=null&&typeof v!=="function")dv[k]=v});out.getInfoDict().set(N("BHCData"),L.PDFHexString.fromText(JSON.stringify({v:1,code:o.code,s:dv})))}catch(e){console.warn(e)}}
