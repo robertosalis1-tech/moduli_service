@@ -448,7 +448,7 @@ function pdfBuild(onlyCart){runCalc();const d=pdfDoc(),ms=kind()==="ms",kk=K(),P
 // copie semplificate cliente / installatore (la copia Bosch / SAT resta il modulo completo)
 async function utCopy(lv){runCalc();const ms=kind()==="ms",inst=lv==="inst",v=n=>{const x=val(n);return x==null?"":String(x).trim()},N=nue();
   const secs=[{h:"Dati dell'impianto",rows:[["Cliente",v("cliente")],["Data primo avviamento",v("data")],["Indirizzo",v("indirizzo")],["Città",v("citta")],["Centro assistenza (SAT)",v("sat_ragione")],["Tecnico SAT",v("tecnico_sat")],["Ditta installatrice",v("installatore")],["Telefono installatore",v("tel_installatore")]]},
-    {h:"Unità installate",head:["Tipo","Modello","Matricola","Riferimento"],table:utUnits().map(u=>[u.t,u.m,u.s,u.x])}];
+    {units:1,h:"Unità installate",head:["Tipo","Modello","Matricola","Riferimento"],table:utUnits().map(u=>[u.t,u.m,u.s,u.x])}];
   if(inst){const R=[];for(let k=1;k<=N;k++){const s=sx(k),p=N>1?"U.E. "+k+" - ":"";R.push([p+"Linea frigorifera",v("lung_frigo"+s)?v("lung_frigo"+s)+" m":""],[p+"Refrigerante aggiunto",v("refr_aggiuntivo"+s)?v("refr_aggiuntivo"+s)+" kg":""],[p+"Verifica carica",v("refr_es"+s)],[p+"Vuoto",v("vuoto_es"+s)],[p+"Alimentazione",v("tipo_alim"+s)],[p+"Esito tensioni",v("tens_es"+s)])}
     R.push(["Bus H-LINK",v("hlink_es")],["Spazi di rispetto",v("sp_es")]);secs.push({h:"Misure principali",rows:R});
     if(window.SCHEMA&&SCHEMA.extra)try{secs.push({html:await SCHEMA.extra("Schema elettrico di alimentazione e bus")})}catch(e){}}

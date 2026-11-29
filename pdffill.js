@@ -124,6 +124,7 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
   if(RULE&&RULE.drop){ver=ver.filter(function(p){return RULE.drop.indexOf(p)<0})}
   if(o.pages){ver=ver.filter(function(p){return o.pages.indexOf(p)>=0})}
   if(o.noCart)car=[];
+  if(o.cartRange)car=car.filter(function(p){return p>=o.cartRange[0]&&p<=o.cartRange[1]});
   // copia per Bosch / SAT: della cartolina restano la scheda cliente e la ricevuta firmata (pagine con i campi), senza le condizioni di garanzia
   if(car.length&&(o.mode==="bhc"||o.cartShort||(o.mode==="cart"&&window.PDFFILL_BHC))){var WPG={};Object.keys(F).forEach(function(n){F[n].pg.forEach(function(pi){WPG[pi]=(WPG[pi]||0)+1})});car=car.filter(function(p){return (WPG[p]||0)>=5})}
   // ordine delle pagine (es. Utopia: per ogni unità prima il circuito e poi i parametri del display)
@@ -169,7 +170,7 @@ async function simpleCopy(o){var inst=o.lv==="inst",lab=inst?"COPIA PER L'INSTAL
   var h="<h1>"+esc2(o.h1||"Verbale di primo avviamento")+"</h1><p><b>"+lab+"</b> · "+esc2(o.code)+(o.sub?" · "+esc2(o.sub):"")+"</p>";
   (o.sections||[]).forEach(function(s){if(!s)return;
     if(s.rows){var r=s.rows.filter(function(x){return x&&x[1]!=null&&String(x[1]).trim()!==""});if(!r.length)return;var t="";for(var i=0;i<r.length;i+=2){var b=r[i+1]||["",""];t+="<tr><th>"+esc2(r[i][0])+"</th><td>"+esc2(iso2(String(r[i][1])))+"</td><th>"+esc2(b[0])+"</th><td>"+esc2(iso2(String(b[1])))+"</td></tr>"}h+=(s.h?"<h2>"+esc2(s.h)+"</h2>":"")+"<table>"+t+"</table>";return}
-    if(s.table){if(!s.table.length)return;h+=(s.h?"<h2>"+esc2(s.h)+"</h2>":"")+"<table><tr>"+s.head.map(function(x){return "<th>"+esc2(x)+"</th>"}).join("")+"</tr>"+s.table.map(function(r){return "<tr>"+r.map(function(x){return "<td>"+esc2(x==null||x===""?"-":x)+"</td>"}).join("")+"</tr>"}).join("")+"</table>";return}
+    if(s.table){if(!s.table.length||(s.units&&!inst&&o.cart))return;h+=(s.h?"<h2>"+esc2(s.h)+"</h2>":"")+"<table><tr>"+s.head.map(function(x){return "<th>"+esc2(x)+"</th>"}).join("")+"</tr>"+s.table.map(function(r){return "<tr>"+r.map(function(x){return "<td>"+esc2(x==null||x===""?"-":x)+"</td>"}).join("")+"</tr>"}).join("")+"</table>";return}
     if(s.html){h+=(s.h?"<h2>"+esc2(s.h)+"</h2>":"")+s.html}});
   if(o.esito){var e=o.esito;h+="<h2>Esito del primo avviamento</h2><p class=\"es\">"+esc2(e.conf||esitoSint(e.auto)||"-")+"</p>";
     if(inst&&e.motivi)h+="<table><tr><th>Dettaglio dell'esito</th></tr>"+String(e.motivi).split(" | ").map(function(z){return "<tr><td>"+esc2(z)+"</td></tr>"}).join("")+"</table>"}
