@@ -426,7 +426,7 @@ function postCalc(){const X=xChecks();if(!X.ko.length&&!X.warn.length&&!X.memo.l
   add("Non conformità: ",X.ko);add("Da verificare: ",X.warn);add("Promemoria: ",X.memo);
   const ord=["Non conformità","Da verificare","Mancano","Promemoria"];parts.sort((a,b)=>ord.findIndex(o=>a.startsWith(o))-ord.findIndex(o=>b.startsWith(o)));
   const old=es;if(X.ko.length)es="NON CONFORME";else if(X.warn.length&&es==="CONFORME")es="CONFORME CON RISERVA";
-  const col=/NON/.test(es)?["RGB",0.8,0,0]:/COMPLETARE|RISERVA/.test(es)?["RGB",0.75,0.45,0]:["RGB",0,0.45,0.15],bg=/NON/.test(es)?XC.ko:/COMPLETARE|RISERVA/.test(es)?["RGB",1,0.93,0.78]:XC.ok;
+  const col=/NON/.test(es)?["RGB",0.8,0,0]:/COMPLETARE|RISERVA|AVVISI/.test(es)?["RGB",0.75,0.45,0]:["RGB",0,0.45,0.15],bg=/NON/.test(es)?XC.ko:/COMPLETARE|RISERVA|AVVISI/.test(es)?["RGB",1,0.93,0.78]:XC.ok;
   C.esito_auto=es;COL.esito_auto=col;COL["esito_auto#bg"]=bg;C.esito_motivi=parts.join(" | ");C.riep_dett=C.esito_motivi;
   if(C.riep_esito&&old)C.riep_esito=es+C.riep_esito.slice(old.length);COL.riep_esito=col;COL["riep_esito#bg"]=bg}
 // ---------- schemi (SVG): alimentazione e bus H-LINK
@@ -560,7 +560,7 @@ const _runCalcC=runCalc;runCalc=function(){
   const DM=sr?((YD.X||{}).DIAM||[]).find(x=>new RegExp(x[0]).test(String(S.modello_ue||"").trim().toUpperCase())):null;
   if(S.diam_liquido){const ic=inchOf(S.diam_liquido);S.diam_liquido=IN_MM[ic]?ic:(DM?DM[1]:S.diam_liquido)}if(S.diam_gas&&DM)S.diam_gas=DM[2];else if(S.diam_gas){const ic=inchOf(S.diam_gas);if(IN_MM[ic])S.diam_gas=ic}
   // contenuto d'acqua: se il tecnico non lo scrive si usa quello calcolato
-  const wv=wvCalc();delete C.vol_impianto;if(S.vol_impianto==="")delete S.vol_impianto;if(S.vol_impianto==null&&wv&&wv.tot>0)C.vol_impianto=String(Math.round(wv.tot));
+  const wv=wvCalc();delete C.vol_impianto;if(S.vol_impianto==="")delete S.vol_impianto;/* 12-2026: il contenuto stimato non entra nell'esito se il tecnico non lo dichiara */
   _wvx={sr,orig,wv};
   try{_runCalcC()}finally{["diam_liquido","diam_gas"].forEach(n=>{if(orig[n]!==undefined)S[n]=orig[n];else delete S[n]})}
   if(sr)["esito_motivi","riep_dett"].forEach(n=>{if(C[n])C[n]=C[n].replace(/diametri linea frigorifera diversi dal catalogo \([^)]*\)(; )?/g,"").split(" | ").map(p=>p.replace(/; $/,"")).filter(p=>!/^Da verificare:\s*$/.test(p)).join(" | ")});
@@ -806,7 +806,7 @@ function plantYu(){const N=nCasc(),ui=hasUI()&&!isYTC(),T=(h,r)=>`<table><tr>${h
   let h=`<h1>Impianto composto da</h1><p>L'avviamento e la garanzia si riferiscono all'impianto formato dalle unità elencate (${N} unità esterne${uu.length?", "+uu.length+" unità interne":""}).</p><h2>Unità esterne</h2>`+T(["Unità","Modello","Matricola","Ciclo frigo"],ue);
   if(uu.length)h+=`<h2>Unità interne</h2>`+T(["Unità","Modello","Matricola","Indirizzo (RSW2)","Ciclo frigo"],uu);if(isCasc())h+=`<h2>Accessori (comandi esclusi)</h2>`+T(["Dispositivo","Matricola"],[["Controller cascata "+(S.casc_mod||"ATW-YCC"),S.casc_sn||"-"]]);return h}
 function doPrintCart(){runCalc();const x=yuVals();return PDFFILL.share({key:"yu",hide:yuHide(),units:yuUnits(),cartRange:yuYT()?[23,32]:[13,22],extraHTML:plantYu(),values:x.v,sig:x.sg,mode:"cart",title:"Cartolina garanzia",code:yuYT()?"MOD 01.4":"MOD 01.3",cliente:S.cliente,name:"Cartolina_garanzia_"+base()})}
-function ecls(){const e=C.esito_auto||"";return /NON/.test(e)?"ko":/COMPLETARE|RISERVA/.test(e)?"warn":/CONFORME/.test(e)?"ok":"none"}
+function ecls(){const e=C.esito_auto||"";return /NON/.test(e)?"ko":/COMPLETARE|RISERVA|AVVISI/.test(e)?"warn":/CONFORME/.test(e)?"ok":"none"}
 const TABST=[()=>S.tipo_unita&&S.modello_ue?"ok":"",()=>"",()=>{const a=[cls("portata_es"),cls("vol_es"),cls("dt_es"),!isNA("split")?cls("vuoto_es"):"",isR290()?cls("r290_es"):"",isR290()?cls("r290_spc"):""];return a.includes("ko")?"ko":a.includes("warn")?"warn":a.includes("ok")?"ok":""},()=>{const a=[cls("tens_es"),cls("el_i_es"),isCasc()?cls("casc_es"):""];return a.includes("ko")?"ko":a.includes("warn")?"warn":a.includes("ok")?"ok":""},()=>"",()=>"",()=>"",()=>{let no=0,m=0;W.CHECKS.forEach(([,,g],i)=>{if(g!=="all"&&isNA(g))return;const k=i+1;if(S["fv"+k+"_NO"]==="Yes")no++;else if(S["fv"+k+"_SI"]!=="Yes"&&S["fv"+k+"_NA"]!=="Yes")m++});return no?"ko":m?"":"ok"},()=>"",()=>ecls()==="none"?"":ecls(),()=>sig.g_firma_0_firma?"ok":""];
 function renderAll(){runCalc();const N=nCasc(),k=curU(),vis=i=>!(k>1&&UHIDE.includes(TABS[i][0]))&&!(N<2&&TABS[i][0]==="Schemi impianto");if(!vis(tab))tab=0;
   $("#nav").innerHTML=TABS.map((t,i)=>`<button class="${i===tab?"on":""}" ${vis(i)?"":'style="display:none"'} onclick="go(${i})">${i+1}. ${t[0]}<i class="${TABST[i]()}"></i></button>`).join("");
@@ -869,7 +869,7 @@ async function yuCopy(lv){runCalc();if(window.FOTO&&FOTO.check&&!FOTO.check())re
   const inst=lv==="inst",lab=inst?"COPIA PER L'INSTALLATORE":"COPIA PER IL CLIENTE",x=yuVals(),sg=x.sg,vv=n=>{const v=S[n]??C[n];return v==null?"":String(v).trim()};
   const iso=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v.split("-").reverse().join("/"):v;
   const rows=a=>a.map(([n,l,u])=>[l,typeof n==="function"?n():vv(n),u]).filter(r=>r[1]!==""&&r[1]!=null),T2=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push(r[i].concat(r[i+1]||["",""]));return o.length?`<table>${o.map(z=>`<tr><th>${esc(z[0])}</th><td>${esc(iso(z[1]))}${z[2]?" "+esc(z[2]):""}</td><th>${esc(z[3]||"")}</th><td>${esc(iso(z[4]||""))}${z[5]?" "+esc(z[5]):""}</td></tr>`).join("")}</table>`:""};
-  const e=C.esito_auto||"",conf=vv("esito"),sint=/NON CONFORME/.test(e)?"Primo avviamento non conforme: il tecnico SAT ha indicato le attività da completare.":/RISERVA|COMPLETARE/.test(e)?"Primo avviamento eseguito con riserva: alcune verifiche vanno completate o controllate.":/CONFORME/.test(e)?"Primo avviamento eseguito: impianto conforme.":"";
+  const e=C.esito_auto||"",conf=vv("esito"),sint=/NON CONFORME/.test(e)?"Primo avviamento non conforme: il tecnico SAT ha indicato le attività da completare.":/RISERVA|COMPLETARE|AVVISI/.test(e)?"Primo avviamento eseguito con riserva: alcune verifiche vanno completate o controllate.":/CONFORME/.test(e)?"Primo avviamento eseguito: impianto conforme.":"";
   let h=`<h1>Verbale di primo avviamento</h1><p><b>${lab}</b> · ${esc(yuYT()?"Yutampo / Triple C":"Yutaki / airH2O")} · MOD 01.2${S.data?" · "+esc(iso(S.data)):""}</p>`;
   h+=`<h2>Dati dell'impianto</h2>`+T2(rows([["cliente","Cliente"],["data","Data primo avviamento"],["indirizzo","Indirizzo"],["citta","Città"],["sat_ragione","Centro assistenza (SAT)"],["tecnico_sat","Tecnico SAT"],["installatore","Ditta installatrice"],["tel_installatore","Telefono installatore"],["tipo_unita","Tipo di unità"],[()=>C.kw_tot||"",isCasc()?"Potenza nominale impianto":"Potenza nominale","kW"],["gas","Refrigerante"],[()=>isCasc()?nCasc()+" unità in cascata":"","Impianto"],[()=>SERV.filter(([n])=>S[n]==="Yes").map(z=>z[1]).join(", "),"Servizi attivi"]]));
   const U=yuUnits();if(U.length&&inst)h+=`<h2>Unità installate</h2><table><tr><th>Tipo</th><th>Modello</th><th>Matricola</th>${isCasc()?"<th>Note</th>":""}</tr>${U.map(u=>`<tr><td>${esc(u.t)}</td><td>${esc(u.m||"-")}</td><td>${esc(u.s||"-")}</td>${isCasc()?`<td>${esc(u.x||"")}</td>`:""}</tr>`).join("")}</table>`;
@@ -919,6 +919,24 @@ function doPrint(){if(!window.PDFFILL_BHC&&(window.PDFFILL_COPY==="cli"||window.
   ${privHTML()}<div class="pb"></div><h2>Firme</h2><table><tr>${[["firma_installatore","Installatore"],["firma_cliente","Cliente"],["firma_tecnico_sat","Tecnico SAT"]].map(([k,l])=>`<th>${l}: ${esc(S[k+"_nome"]||"")}</th>`).join("")}</tr><tr>${["firma_installatore","firma_cliente","firma_tecnico_sat"].map(k=>`<td style="height:70px">${sig[k]?`<img src="${sig[k]}" style="height:65px">`:""}</td>`).join("")}</tr></table>
   <p>${ck("consenso_privacy")} Presa visione informativa privacy &nbsp; ${ck("consenso_sondaggi")} Consenso facoltativo sondaggi ${sig.firma_cliente_consensi?`<br>Firma del cliente (presa visione e consensi facoltativi): <img src="${sig.firma_cliente_consensi}" style="height:40px;vertical-align:middle">`:""}</p>`;
   $("#print").innerHTML=h;if(nCasc()>1)return printUnits();return extraYu().then(xh=>{const x=yuVals();return PDFFILL.share({key:"yu",hide:yuHide(),units:yuUnits(),cartRange:yuYT()?[23,32]:[13,22],override:yuOv(),values:x.v,sig:x.sg,mode:"full",title:"Modulo primo avviamento Yutaki airH2O",code:"MOD 01.2",cliente:S.cliente,name:base(),extraHTML:xh})})}
+
+// ===== 12-2026: i dati non compilati sono solo un avviso (mai non conformità né "da completare") e non bloccano l'avviamento.
+// Contenuto d'acqua: spesso non quantificabile; se non è indicato si segnala la mancanza del dato (con l'eventuale stima).
+const MISSP="Dati non indicati (avviso, non bloccano l'avviamento): ";
+function missAsWarn(){const has=n=>S[n]!=null&&String(S[n]).trim()!=="";
+  let es=C.esito_auto||"";const old=es;let parts=(C.esito_motivi||"").split(" | ").filter(Boolean).map(p=>p.replace(/^Mancano: /,MISSP));
+  const addM=t=>{const i=parts.findIndex(p=>p.startsWith(MISSP));if(i>=0)parts[i]+=", "+t;else parts.push(MISSP+t)};
+  if(!isNA("yut")&&!isYTC()&&!has("vol_impianto")){const x=_wvx||{},wv=x.wv,vmin=nv(C.volume_min_acqua);
+    C.vol_es=wv&&wv.tot>0?"Non indicato (stima "+f1(wv.tot)+" l"+(vmin?", minimo "+vmin+" l":"")+")":"Dato non indicato";COL["vol_es#bg"]=XC.warn;delete COL.vol_es;
+    if(wv&&vmin){COL["wv_diff#bg"]=COL["wv_tot#bg"]=XC.warn}
+    addM("contenuto d'acqua dell'impianto"+(vmin?" (minimo "+vmin+" l)":""))}
+  const hasM=parts.some(p=>p.startsWith(MISSP)),hasW=parts.some(p=>p.startsWith("Da verificare"));
+  if(es==="DA COMPLETARE")es=hasW?"CONFORME CON RISERVA":"CONFORME CON AVVISI";else if(es==="CONFORME"&&hasM)es="CONFORME CON AVVISI";
+  const ord=["Non conformità","Da verificare",MISSP,"Promemoria"];parts.sort((a,b)=>ord.findIndex(o=>a.startsWith(o))-ord.findIndex(o=>b.startsWith(o)));
+  const col=/NON/.test(es)?["RGB",0.8,0,0]:/RISERVA|AVVISI/.test(es)?["RGB",0.75,0.45,0]:["RGB",0,0.45,0.15],bg=/NON/.test(es)?XC.ko:/RISERVA|AVVISI/.test(es)?["RGB",1,0.93,0.78]:XC.ok;
+  C.esito_auto=es;COL.esito_auto=col;COL["esito_auto#bg"]=bg;C.esito_motivi=parts.join(" | ");C.riep_dett=C.esito_motivi;
+  if(C.riep_esito&&old&&C.riep_esito.startsWith(old))C.riep_esito=es+C.riep_esito.slice(old.length);if(C.riep_esito){COL.riep_esito=col;COL["riep_esito#bg"]=bg}}
+const _runCalcM=runCalc;runCalc=function(){_runCalcM();try{missAsWarn()}catch(e){console.error(e)}};
 load();PR.pull(S,"yu");renderAll();
 </script>
 <script src="firma.js"></script><script src="foto.js"></script><script src="avvisi.js"></script><script src="mobile.js"></script>
