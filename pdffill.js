@@ -169,6 +169,10 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
 //     esito:{auto, conf, motivi}, firme:[[etichetta, nome, dataURL]], cart:{...opzioni make in modo cart} }
 var esc2=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function esitoSint(e){e=String(e||"");return /NON CONFORME/.test(e)?"Primo avviamento non conforme: il tecnico SAT ha indicato le attività da completare.":/RISERVA|COMPLETARE/.test(e)?"Primo avviamento eseguito con riserva: alcune verifiche vanno completate o controllate.":/CONFORME/.test(e)?"Primo avviamento eseguito: impianto conforme.":""}
+// pagina dell'informativa privacy per il cliente presa dal modello del verbale (pagina senza campi)
+async function privPage(key,page){var meta=await ensure(key),L=PDFLib;var src=await L.PDFDocument.load(b64(meta.b64),{updateMetadata:false}),out=await L.PDFDocument.create();
+  var pg=(await out.copyPages(src,[page]))[0];try{pg.node.delete(L.PDFName.of("Annots"))}catch(e){}out.addPage(pg);try{pg.drawRectangle({x:440,y:18,width:125,height:18,color:L.rgb(1,1,1)})}catch(e){}return out.save()}
+function privHTML(c){return "<h2>Privacy</h2><table>"+c.map(function(x){return "<tr><td style=\"width:9mm;text-align:center\"><b>"+(x[1]?"X":"&nbsp;")+"</b></td><td>"+esc2(x[0])+"</td></tr>"}).join("")+"</table><p style=\"font-size:8pt\">L'informativa sul trattamento dei dati personali (Reg. UE 2016/679) è nella pagina seguente.</p>"}
 async function simpleCopy(o){var inst=o.lv==="inst",lab=inst?"COPIA PER L'INSTALLATORE":"COPIA PER IL CLIENTE",iso2=function(v){return /^\d{4}-\d\d-\d\d$/.test(v)?v.split("-").reverse().join("/"):v};
   var h="<h1>"+esc2(o.h1||"Verbale di primo avviamento")+"</h1><p><b>"+lab+"</b> · "+esc2(o.code)+(o.sub?" · "+esc2(o.sub):"")+"</p>";
   (o.sections||[]).forEach(function(s){if(!s)return;
@@ -178,6 +182,7 @@ async function simpleCopy(o){var inst=o.lv==="inst",lab=inst?"COPIA PER L'INSTAL
   if(o.esito){var e=o.esito;h+="<h2>Esito del primo avviamento</h2><p class=\"es\">"+esc2(e.conf||esitoSint(e.auto)||"-")+"</p>";
     if(inst&&e.motivi)h+="<table><tr><th>Dettaglio dell'esito</th></tr>"+String(e.motivi).split(" | ").map(function(z){return "<tr><td>"+esc2(z)+"</td></tr>"}).join("")+"</table>"}
   if(o.note)h+="<h2>Note del tecnico</h2><p>"+esc2(o.note)+"</p>";
+  if(!inst&&o.privacy&&o.privacy.cons)h+=privHTML(o.privacy.cons);
   if(o.firme&&o.firme.length)h+="<h2>Firme</h2><table><tr>"+o.firme.map(function(f){return "<th>"+esc2(f[0])+(f[1]?": "+esc2(f[1]):"")+"</th>"}).join("")+"</tr><tr>"+o.firme.map(function(f){return "<td>"+(f[2]?"<img src=\""+f[2]+"\">":"")+"</td>"}).join("")+"</tr></table>";
   if(o.after)h+=o.after;
   h+="<p style=\"font-size:8pt\">"+(inst?"Copia per la ditta installatrice: i parametri di configurazione e del Service Tool sono registrati dal SAT autorizzato e disponibili tramite il Servizio Assistenza.":"Copia per il cliente: il verbale completo con i parametri tecnici è conservato dal SAT autorizzato e da Bosch Home Comfort.")+"</p>";
@@ -185,6 +190,7 @@ async function simpleCopy(o){var inst=o.lv==="inst",lab=inst?"COPIA PER L'INSTAL
   var box=document.createElement("div");box.style.display="none";box.innerHTML=h;document.body.appendChild(box);var FO=window.FOTO,d;window.FOTO=null;
   try{d=PDFK.make(box,{title:o.title+" - "+(inst?"copia installatore":"copia cliente"),code:o.code,cliente:o.cliente,noEnc:true})}finally{window.FOTO=FO;box.remove()}
   var parts=[new Uint8Array(d.output("arraybuffer"))];
+  if(!inst&&o.privacy){try{parts.push(await privPage(o.privacy.key,o.privacy.page))}catch(er){console.warn("informativa",er)}}
   if(!inst&&o.cart){try{var c=Object.assign({mode:"cart"},o.cart);var sv=window.PDFFILL_COPY;window.PDFFILL_COPY="";try{parts.push(await make(c))}finally{window.PDFFILL_COPY=sv}}catch(er){console.warn("cartolina",er)}}
   var bytes=await merge(parts,o.code+" - "+o.title+" - "+(inst?"copia installatore":"copia cliente")+(o.cliente?" - "+o.cliente:""));
   return shareBytes(bytes,(o.name||"verbale")+(inst?"_installatore":"_cliente"))}
@@ -236,5 +242,5 @@ window.pdfCli=function(f){window.PDFFILL_COPY="cli";var r;try{r=f()}catch(e){win
 window.pdfInst=function(f){window.PDFFILL_COPY="inst";var r;try{r=f()}catch(e){window.PDFFILL_COPY="";throw e}return Promise.resolve(r).finally(function(){window.PDFFILL_COPY=""})};
 window.PDFFILL_COPYR=COPYR;window.PDFFILL_COPYK=COPYK;
 window.pdfBHC=function(f){window.PDFFILL_BHC=1;var r;try{r=f()}catch(e){window.PDFFILL_BHC=0;throw e}return Promise.resolve(r).finally(function(){window.PDFFILL_BHC=0})};
-window.PDFFILL={simpleCopy:simpleCopy,esitoSint:esitoSint,unitsPages:unitsPages,make:make,share:share,shareBytes:shareBytes,merge:merge,tpl:ensure,b64:b64,prefill:prefill,readFields:readFields,readData:readData};
+window.PDFFILL={simpleCopy:simpleCopy,privPage:privPage,privHTML:privHTML,esitoSint:esitoSint,unitsPages:unitsPages,make:make,share:share,shareBytes:shareBytes,merge:merge,tpl:ensure,b64:b64,prefill:prefill,readFields:readFields,readData:readData};
 })();

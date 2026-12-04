@@ -1,11 +1,11 @@
-AGGIORNAMENTO APP MODULI SERVICE - 15/11/2026
+AGGIORNAMENTO APP MODULI SERVICE - 04/12/2026 (versione 2026.12.04-1600)
 
-Contiene i file cambiati il 15/11 (informative privacy cliente finale e installatore, MOD 08.1 con contatti DPO).
-Se NON hai ancora caricato la cartella "Aggiornamento GitHub 14-11-2026", carica prima quella e poi questa.
+Contiene: index.html e sw.js aggiornati + cartella guide/ con le procedure Service PS-01 ... PS-07 (PDF, Rev. 01 dicembre 2026).
+La sezione "Guide utili" della pagina iniziale ora elenca anche le 7 procedure.
 
 Come caricarli su GitHub (robertosalis1-tech/moduli_service):
 1. github.com > repository > "Add file" > "Upload files".
-2. Trascina nella pagina il CONTENUTO di questa cartella (file + cartelle pdf e pdf-tpl).
-3. Messaggio "Aggiornamento 15-11-2026" > "Commit changes".
+2. Trascina nella pagina il CONTENUTO di questa cartella (index.html, sw.js e la cartella guide).
+3. Messaggio "Aggiornamento 04-12-2026 - procedure Service" > "Commit changes".
 4. Dopo 1-2 minuti ricarica l'app.
-Non caricare reg.js / reg-info.json. Questo LEGGIMI non serve su GitHub (se lo carichi non succede nulla).
+Le due guide SAT già presenti in guide/ non vengono toccate. Questo LEGGIMI non serve su GitHub.

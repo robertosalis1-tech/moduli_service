@@ -863,6 +863,8 @@ async function printUnits(){if(window.FOTO&&FOTO.check&&!FOTO.check())return;con
     if(c0!==1)uSwitch(c0);runCalc();return PDFFILL.shareBytes(bytes,base()+"_"+N+"_unita")}
   catch(e){console.error(e);alert("Errore nella generazione del PDF: "+e.message)}finally{if((S.__cur||1)!==c0){uSwitch(c0);runCalc()}}}
 // ===== copie per cliente e installatore: documento semplice con solo i dati compilati (la copia Bosch / SAT resta il modulo completo)
+// consensi privacy mostrati nella copia cliente (la pagina con l'informativa completa segue il verbale)
+const PRIVC=()=>[["Presa visione dell'informativa sul trattamento dei dati personali (Reg. UE 2016/679)",S.consenso_privacy==="Yes"],["Facoltativo: consenso ai sondaggi sulla qualità del servizio",S.consenso_sondaggi==="Yes"],["Facoltativo: consenso a essere contattato per proposte di manutenzione",S.consenso_manut==="Yes"]];
 async function yuCopy(lv){runCalc();if(window.FOTO&&FOTO.check&&!FOTO.check())return;
   const inst=lv==="inst",lab=inst?"COPIA PER L'INSTALLATORE":"COPIA PER IL CLIENTE",x=yuVals(),sg=x.sg,vv=n=>{const v=S[n]??C[n];return v==null?"":String(v).trim()};
   const iso=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v.split("-").reverse().join("/"):v;
@@ -880,12 +882,13 @@ async function yuCopy(lv){runCalc();if(window.FOTO&&FOTO.check&&!FOTO.check())re
   if(S.note_libere)h+=`<h2>Note del tecnico</h2><p>${esc(S.note_libere)}</p>`;
   if(!inst&&S.contatto_manut)h+=`<h2>Manutenzione</h2><p>Contatto per la manutenzione ordinaria: ${esc(S.contatto_manut)}${S.contatto_manut_rec?" ("+esc(S.contatto_manut_rec)+")":""}</p>`;
   const F3=[["firma_installatore","Ditta installatrice"],["firma_cliente","Cliente"],["firma_tecnico_sat","Tecnico SAT"]];
+  if(!inst)h+=PDFFILL.privHTML(PRIVC());
   h+=`<h2>Firme</h2><table><tr>${F3.map(([k,l])=>`<th>${l}${S[k+"_nome"]?": "+esc(S[k+"_nome"]):""}</th>`).join("")}</tr><tr>${F3.map(([k])=>`<td>${sg[k]?`<img src="${sg[k]}">`:""}</td>`).join("")}</tr></table>`;
-  if(!inst)h+=`<p>${S.consenso_privacy==="Yes"?"[X]":"[ ]"} Presa visione dell'informativa privacy (Reg. UE 2016/679) &nbsp; ${S.consenso_sondaggi==="Yes"?"[X]":"[ ]"} Consenso facoltativo ai sondaggi</p>`;
   h+=`<p style="font-size:8pt">${inst?"Copia per la ditta installatrice: i parametri di configurazione e del Service Tool sono registrati dal SAT autorizzato e disponibili tramite il Servizio Assistenza.":"Copia per il cliente: il verbale completo con i parametri tecnici è conservato dal SAT autorizzato e da Bosch Home Comfort."}</p>`;
   const box=document.createElement("div");box.style.display="none";box.innerHTML=h;document.body.appendChild(box);const FO=window.FOTO;window.FOTO=null;let d;
   try{d=PDFK.make(box,{title:"Verbale primo avviamento Yutaki airH2O - "+(inst?"copia installatore":"copia cliente"),code:"MOD 01.2",cliente:S.cliente,noEnc:true})}finally{window.FOTO=FO;box.remove()}
   const parts=[new Uint8Array(d.output("arraybuffer"))];
+  if(!inst)try{parts.push(await PDFFILL.privPage("yu",11))}catch(er){console.warn("informativa",er)}
   if(!inst)try{parts.push(await PDFFILL.make({key:"yu",hide:yuHide(),units:yuUnits(),cartRange:yuYT()?[23,32]:[13,22],values:x.v,sig:x.sg,mode:"cart",title:"Cartolina garanzia",code:yuYT()?"MOD 01.4":"MOD 01.3",cliente:S.cliente}))}catch(er){console.warn(er)}
   if(!window.PDFLib)await new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="lib/pdf-lib.min.js";sc.onload=ok;sc.onerror=()=>ko(new Error("libreria PDF mancante"));document.head.appendChild(sc)});
   const bytes=await PDFFILL.merge(parts,"MOD 01.2 - Verbale primo avviamento - "+(inst?"copia installatore":"copia cliente")+(S.cliente?" - "+S.cliente:""));
