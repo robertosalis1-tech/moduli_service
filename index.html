@@ -135,7 +135,7 @@ details.pf summary{cursor:pointer;font-weight:700;color:var(--blue);margin-top:1
 <body>
 <header>
   <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Rev. 10/2026</div>
-  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.04-2000</small></h1></div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.04-2100</small></h1></div>
 </header>
 <main>
 <div id="imp"></div>
@@ -146,8 +146,8 @@ details.pf summary{cursor:pointer;font-weight:700;color:var(--blue);margin-top:1
   <a class="tile" href="mod-01-2-yutaki.html"><div class="ic">01.2</div><div><b>Primo avviamento Yutaki airH2O</b><small>Verbale con firme e cartolina</small></div></a>
   <a class="tile" href="mod-02-ut.html?modulo=ut"><div class="ic">02.2</div><div><b>Avviamento Utopia</b><small>Verbale, parametri, cartolina</small></div></a>
   <a class="tile" href="mod-02-ut.html?modulo=ms"><div class="ic">02.3</div><div><b>Avviamento Mini Set Free</b><small>Verbale, parametri, cartolina</small></div></a>
-  <a class="tile" href="cl-03-1-set-free.html"><div class="ic">03.1</div><div><b>Check list e richiesta di collaudo</b><small>Set Free, ordine /AUDIT con il MOD 03.2</small></div></a>
-  <a class="tile" href="mod-03-2-verifica-set-free.html"><div class="ic">03.2</div><div><b>Verifica impianto Set Free</b><small>Visita di pre-collaudo (ordine /AUDIT)</small></div></a>
+  <a class="tile" href="cl-03-1-set-free.html"><div class="ic">03.1</div><div><b>Check list VRF Set Free</b><small>Dell'installatore: si carica nel MOD 03.2</small></div></a>
+  <a class="tile" href="mod-03-2-verifica-set-free.html"><div class="ic">03.2</div><div><b>Pre-avviamento e richiesta di collaudo</b><small>Set Free: ordine /AUDIT con la check list 03.1</small></div></a>
   <a class="tile" href="mod-03-3-avviamento-set-free.html"><div class="ic">03.3</div><div><b>Avviamento VRF Set Free</b><small>Fino a 8 sistemi per verbale</small></div></a>
   <a class="tile" href="mod-04-1-avviamento-csnet.html"><div class="ic">04.1</div><div><b>Avviamento Controlli</b><small>CSNET, HC-A64, Modbus, BACnet (ordine /ARG)</small></div></a>
   <a class="tile" href="mod-05-2-avviamento-samurai.html"><div class="ic">05.2</div><div><b>Avviamento chiller Samurai</b><small>Verbale primo avviamento</small></div></a>
@@ -161,7 +161,7 @@ details.pf summary{cursor:pointer;font-weight:700;color:var(--blue);margin-top:1
 <h3>Check list con l'installatore</h3>
 <section class="card"><div class="body">
   <div class="cl2">
-    <button class="big" onclick="openSend()"><span>✉</span><b>Invia check list o prenotazione all'installatore</b><small>Si apre la posta con il PDF da compilare, già intestato al cliente. Per Set Free la check list MOD 03.1 vale anche come richiesta di collaudo; la prenotazione Utopia è facoltativa</small></button>
+    <button class="big" onclick="openSend()"><span>✉</span><b>Invia check list o prenotazione all'installatore</b><small>Si apre la posta con il PDF da compilare, già intestato al cliente. Set Free: la check list MOD 03.1 si carica nel MOD 03.2 (pre-avviamento e richiesta di collaudo). La prenotazione Utopia è facoltativa</small></button>
     <button class="big" onclick="pasteCL()" style="background:linear-gradient(135deg,#003e69,#007bc0)"><span>📋</span><b>Incolla pratica ricevuta</b><small>Il link mandato dall'ufficio o dal collega: nella mail tienilo premuto → Copia, poi tocca qui</small></button>
     <label class="big"><span>⬆</span><b>Carica check list compilata</b><small>Il PDF tornato dall'installatore: i dati passano nel verbale da inviare al tecnico</small><input type="file" accept=".pdf,application/pdf" style="display:none" onchange="loadCL(this)"></label>
   </div>
@@ -201,7 +201,7 @@ details.pf summary{cursor:pointer;font-weight:700;color:var(--blue);margin-top:1
 <div class="tiles">
   <a class="tile" href="cl-01-1-yutaki.html"><div class="ic">01.1</div><div><b>Check list Yutaki airH2O</b><small>Importa il PDF compilato</small></div></a>
   <a class="tile" href="cl-02-1-utopia.html"><div class="ic">02.1</div><div><b>Check list Utopia / Mini Set Free</b><small>Importa il PDF compilato</small></div></a>
-  <a class="tile" href="cl-03-1-set-free.html"><div class="ic">03.1</div><div><b>Check list e richiesta di collaudo Set Free</b><small>Importa il PDF compilato</small></div></a>
+  <a class="tile" href="cl-03-1-set-free.html"><div class="ic">03.1</div><div><b>Check list VRF Set Free</b><small>Importa il PDF compilato</small></div></a>
   <a class="tile" href="cl-05-1-samurai.html"><div class="ic">05.1</div><div><b>Check list chiller Samurai</b><small>Importa il PDF compilato</small></div></a>
 </div>
 <h3>Pratica corrente</h3>
@@ -221,7 +221,7 @@ details.pf summary{cursor:pointer;font-weight:700;color:var(--blue);margin-top:1
 <a href="pdf/MOD-02-1-Check-list-pre-avviamento-Utopia-Mini-Set-Free.pdf" target="_blank" rel="noopener">MOD 02.1 - Check list pre-avviamento Utopia Mini Set Free<span>462 KB</span></a>
 <a href="pdf/MOD-02-1-Prenotazione-avviamento-Utopia-Mini-Set-Free.pdf" target="_blank" rel="noopener">MOD 02.1 - Prenotazione avviamento Utopia Mini Set Free (facoltativa)<span>462 KB</span></a>
 <a href="pdf/MOD-02-4-Cartolina-garanzia-Utopia-e-IVX.pdf" target="_blank" rel="noopener">MOD 02.4 - Cartolina garanzia Utopia e IVX<span>276 KB</span></a>
-<a href="pdf/MOD-03-1-Check-list-e-richiesta-di-collaudo-Set-Free.pdf" target="_blank" rel="noopener">MOD 03.1 - Check list pre-avviamento e richiesta di collaudo VRF Set Free<span>462 KB</span></a>
+<a href="pdf/MOD-03-1-Check-list-pre-avviamento-VRF-Set-Free.pdf" target="_blank" rel="noopener">MOD 03.1 - Check list pre-avviamento VRF Set Free<span>462 KB</span></a>
 <a href="pdf/MOD-03-4-Cartolina-garanzia-VRF-Set-Free.pdf" target="_blank" rel="noopener">MOD 03.4 - Cartolina garanzia VRF Set Free<span>311 KB</span></a>
 <a href="pdf/MOD-04-2-Modulo-assistenza-airCloud-Home.pdf" target="_blank" rel="noopener">MOD 04.2 - Modulo assistenza airCloud Home<span>86 KB</span></a>
 <a href="pdf/MOD-05-1-Check-list-pre-avviamento-chiller-Samurai.pdf" target="_blank" rel="noopener">MOD 05.1 - Check list pre-avviamento chiller Samurai<span>515 KB</span></a>

@@ -45,6 +45,8 @@ function pull041(S,p){var force=!!S.__force;delete S.__force;
 window.PR={get:get,set:set,
  // all'apertura: riempie i campi vuoti del modulo con i dati della pratica
  pull:function(S,m){var p=get(),M=MAP[m];if(!M)return;
+  // check list MOD 03.1 caricata nel MOD 03.2 (pre-avviamento e richiesta di collaudo): unità esterne in tabella
+  if(m==="032"&&p.vrf){p.vrf.slice(0,10).forEach(function(v,j){var r=j+1;if(S["vi_ue"+r+"_mod"])return;S["vi_ue"+r+"_mod"]=(v.m||[]).join(" + ");if(v.sn&&!S["vi_ue"+r+"_sn"])S["vi_ue"+r+"_sn"]=v.sn;if(v.n&&!S["vi_ue"+r+"_ui"])S["vi_ue"+r+"_ui"]=String(v.n)})}
   if(m==="033"&&p.vrf){if(!S.v_nsis)S.v_nsis=String(Math.min(8,p.vrf.length));p.vrf.slice(0,8).forEach(function(v,j){var s=j+1;if(S["s"+s+"_m1_mod"])return;var ml=v.m.slice(0,4);
     S["s"+s+"_nmod"]=String(ml.length);ml.forEach(function(x,k){S["s"+s+"_m"+(k+1)+"_mod"]=x});if(ml.length===1&&v.sn&&!S["s"+s+"_m1_sn"])S["s"+s+"_m1_sn"]=v.sn;
     if(v.z&&!S["s"+s+"_nome"])S["s"+s+"_nome"]=v.z;if(v.n&&!S["s"+s+"_ui_dich"])S["s"+s+"_ui_dich"]=String(v.n);
