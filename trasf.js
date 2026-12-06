@@ -18,12 +18,26 @@ function base(){return location.href.split("#")[0].split("?")[0].replace(/[^\/]*
 function forms(){var o={};Object.keys(CL).forEach(function(k){if(CL[k].verbale)return;var d=null;try{d=JSON.parse(localStorage.getItem(fkey(k))||"null")}catch(e){}if(d&&d.S&&Object.keys(d.S).some(function(n){return d.S[n]!==""&&d.S[n]!=="Off"}))o[k]=d.S});return o}
 async function linkFor(k){var p=PR.get(),ss=forms();if(k&&!ss[k]){var d=null;try{d=JSON.parse(localStorage.getItem(fkey(k))||"null")}catch(e){}if(d&&d.S)ss[k]=d.S}
   var o={v:2,k:k,p:p,s:ss[k]||{},ss:ss,t:new Date().toISOString()};return base()+"index.html#d="+(await pack(o))}
-async function sendTech(k,pdfBytes){var c=CL[k],p=PR.get(),url=await linkFor(k),ks=Object.keys(forms());if(ks.indexOf(k)<0)ks.unshift(k);
+// link web per la ditta installatrice: apre la check list nel browser (PC o telefono), già intestata, da compilare e firmare a video
+async function instLink(k,S,r){var c=CL[k],p=PR.get(),q={};["cliente","indirizzo","citta","tel_cli","installatore","email_inst","focus66","mod_ue","ser_ue","sat"].forEach(function(f){if(p[f])q[f]=p[f]});
+  var o={v:2,k:k,p:q,s:S||{},r:r||"",t:new Date().toISOString()};return base()+c.page+"#i="+(await pack(o))}
+function instMode(k){try{var m=JSON.parse(localStorage.getItem("inst_mode")||"null");return m&&(!k||m.k===k)?m:null}catch(e){return null}}
+async function sendTech(k,pdfBytes){var im=instMode(k);if(im)return sendSAT(k,pdfBytes,im);var c=CL[k],p=PR.get(),url=await linkFor(k),ks=Object.keys(forms());if(ks.indexOf(k)<0)ks.unshift(k);
   var lst=ks.map(function(x){return "- "+CL[x].code+" "+CL[x].t+(CL[x].vt?" → "+CL[x].vt:"")}).join("\n")+(p.csnet?"\n- MOD 04.1 Avviamento CSNET (controllo centralizzato)":"");
   var txt="Pratica "+(p.cliente||"")+(p.citta?" - "+p.citta:"")+"\n"+(ks.length>1||p.csnet?"Check list e verbali da compilare:\n"+lst:c.code+" "+c.t)+"\n\nPer caricare i dati nell'app Moduli Service"+(ks.length>1?" (i verbali saranno già precompilati)":c.vt?" (il "+c.vt+" sarà già precompilato)":"")+":\n1) tieni premuto il link qui sotto e scegli Copia;\n2) apri l'app Moduli Service dalla schermata Home;\n3) tocca Incolla pratica ricevuta.\n(In alternativa salva il PDF allegato e nell'app tocca Carica check list compilata.)\n\n"+url+"\n\nI dati viaggiano solo in questa email: non vengono salvati su internet.";
   var sub="Pratica "+(p.cliente||"")+" - "+(ks.length>1?ks.map(function(x){return CL[x].code}).join(", ")+" compilate":c.code+" compilata");
   try{if(pdfBytes&&navigator.canShare){var f=new File([pdfBytes],(c.code+"_"+(p.cliente||"pratica")).replace(/[^\w-]+/g,"_")+".pdf",{type:"application/pdf"});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:sub,text:txt});return}}
     if(navigator.share){await navigator.share({title:sub,text:txt});return}}catch(e){if(e.name==="AbortError")return}
   location.href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(txt)}
-window.TRASF={CL:CL,forms:forms,fkey:fkey,pack:pack,unpack:unpack,linkFor:linkFor,sendTech:sendTech};
+// la ditta installatrice rimanda al SAT la check list compilata online: PDF firmato + link con i dati per l'app
+async function sendSAT(k,pdfBytes,im){var c=CL[k],p=PR.get(),d=null;try{d=JSON.parse(localStorage.getItem(fkey(k))||"null")}catch(e){}
+  var o={v:2,k:k,p:p,s:(d&&d.S)||{},ss:{},t:new Date().toISOString()};o.ss[k]=o.s;var url=base()+"index.html#d="+(await pack(o)),to=im.r||"";
+  var sub=c.code+" "+c.t+" compilata"+(p.cliente?" - "+p.cliente:"")+(p.installatore?" ("+p.installatore+")":"");
+  var txt="Buongiorno,\nin allegato la "+c.t+" ("+c.code+") compilata e firmata dalla ditta installatrice"+(p.installatore?" "+p.installatore:"")+(p.cliente?" per l'impianto "+p.cliente+(p.citta?" - "+p.citta:""):"")+".\n\nPer il SAT - caricare i dati nell'app Moduli Service: copiare il link qui sotto e toccare Incolla pratica ricevuta, oppure salvare il PDF allegato e toccare Carica check list compilata.\n\n"+url+"\n\nGrazie";
+  var name=(c.code+"_"+(p.cliente||"check_list")).replace(/[^\w-]+/g,"_")+".pdf",f=pdfBytes?new File([pdfBytes],name,{type:"application/pdf"}):null;
+  try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){if(to)try{await navigator.clipboard.writeText(to)}catch(e){}
+    await navigator.share({files:[f],title:sub,text:(to?"Inviare a: "+to+"\n\n":"")+txt});return}}catch(e){if(e.name==="AbortError")return}
+  if(f){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+  setTimeout(function(){location.href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(txt+(f?"\n\n(allegare il PDF appena scaricato: "+name+")":""))},f?800:0)}
+window.TRASF={CL:CL,forms:forms,fkey:fkey,pack:pack,unpack:unpack,linkFor:linkFor,sendTech:sendTech,instLink:instLink,instMode:instMode,sendSAT:sendSAT};
 })();

@@ -188,6 +188,30 @@ const REFR=["","R32","R410A","R290","R407C","R134a","Altro"];
 // ---------- struttura del modulo (usata sia per lo schermo sia per il PDF)
 const f=(n,l,o={})=>Object.assign({n,l},o);
 const chips=(l,items,o={})=>({chips:l,items,ex:o.ex});
+// cartolina garanzia per l'utente finale, scelta in base al prodotto
+const CART061=[["c013","MOD 01.3 - Heating Solution airH2O / Yutaki"],["c014","MOD 01.4 - Yutampo e Triple C"],["c024","MOD 02.4 - Utopia e IVX"],["c034","MOD 03.4 - VRF Set Free e Mini Set Free"],["c053","MOD 05.3 - Samurai"]];
+function cartKey061(m){m=String(m||"").toUpperCase().replace(/\s/g,"");
+  if(/^RAW-|TAW-|^RAM-.*HAE|YUTAMPO|TRIPLE/.test(m))return"c014";
+  if(/RHMA|RCMA|RCME|SAMURAI/.test(m))return"c053";
+  if(/FSXN|FSNM|FSVNM|FSN\dE|SETFREE|AIR365/.test(m))return"c034";
+  if(/^RAS-[\d.]+WH|^RASM-|YUTAKI|AIRH2O/.test(m))return"c013";
+  if(/^RAS-[\d.]+H|UTOPIA|IVX/.test(m))return"c024";return""}
+function cartH061(){const k=S.cart_k||cartKey061(S.mod_ue)||"";
+  return `<label style="display:block;font-size:12px;font-weight:600;color:var(--navy);margin:4px 0">Cartolina garanzia (scelta in base al prodotto)<select id="cart_k" style="width:100%" onchange="S.cart_k=this.value;save()"><option value="">- scegliere il prodotto -</option>${CART061.map(([q,t])=>`<option value="${q}"${q===k?" selected":""}>${t}</option>`).join("")}</select></label>`
+  +`<div class="cta"><button class="btn pri" onclick="sendCart061()">Invia cartolina garanzia all'utente finale</button></div>`
+  +`<div style="font-size:12px;color:var(--grey,#555);margin-top:6px">Il PDF della cartolina (con le Condizioni Generali di Garanzia, rev. V13_02) esce già intestato all'utente con i dati dell'intervento; la cartolina ha valore solo informativo. Il SAT può intervenire senza attendere la ricevuta firmata, che poi allega a questo modulo su Hi-Service.</div>`}
+async function sendCart061(){const k=($("#cart_k")||{}).value||S.cart_k||cartKey061(S.mod_ue);
+  if(!k){alert("Scegliere il prodotto: la cartolina dipende dalla serie.");return}
+  S.cart_k=k;save();
+  const mail=(S.cart_mail||S.cli_email||"").trim(),ind=[S.cli_indirizzo,S.cli_citta].filter(Boolean).join(" - "),dd=iso2it(S.gar_avv||"");
+  const V={g_cliente:S.cliente,g_tel:S.cli_tel,g_indirizzo:ind,g_mail:mail,g_mod_ue:S.mod_ue,g_ser_ue:S.ser_ue,g_focus:S.n_avv_focus66,g_data_avv:dd,g_sat:S.sat_nome,g_inst:S.inst_nome};
+  let bytes;try{bytes=await PDFFILL.prefill(k,V)}catch(e){alert("Errore nella preparazione del PDF: "+e.message);return}
+  const q=CART061.find(x=>x[0]===k),code=q[1].split(" - ")[0],ttl=q[1].split(" - ")[1],name=(code+" Cartolina garanzia"+(S.cliente?" - "+S.cliente:"")).replace(/[^\w-]+/g,"_")+".pdf",file=new File([bytes],name,{type:"application/pdf"});
+  const sub=code+" Cartolina garanzia "+ttl+(S.cliente?" - "+S.cliente:"");
+  const txt="Gentile cliente,\nin allegato la cartolina di garanzia del Suo impianto Hitachi"+(ind?" ("+ind+")":"")+", con le Condizioni Generali di Garanzia Hitachi Cooling & Heating (rev. V13_02).\nLa cartolina ha valore solo informativo e non va attivata: la garanzia decorre secondo le Condizioni Generali.\nLa preghiamo di firmare la ricevuta nell'ultima pagina e di rimandarla a service-italia@bosch-hcgroup.com oppure al centro assistenza.\n\nCordiali saluti";
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:sub,text:txt});return}}catch(e){if(e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  setTimeout(()=>{location.href="mailto:"+encodeURIComponent(mail)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(txt+"\n\n(allegare il PDF appena scaricato: "+name+")")},800)}
 const TABS=[
  {t:"Intervento",cards:[
   {t:"Dati intervento",items:[f("n_intervento","N° intervento *"),f("data_intervento","Data intervento *",{date:1}),f("data_chiamata","Data chiamata cliente",{date:1}),f("ora_inizio","Ora inizio",{time:1}),f("ora_fine","Ora fine",{time:1}),f("durata","Durata",{calc:1}),
@@ -250,6 +274,7 @@ const TABS=[
   {t:"Note e allegati",items:[f("note","Note",{area:1}),chips("Allegati",[["allegati_0","Foto"],["allegati_1","Log Service Tool"],["allegati_2","Report / verbale"],["allegati_3","Altro"]])]},
   {t:"Firme",items:[{sigs:[["firma_inst","Installatore (se presente)","nome_inst"],["firma_cli","Cliente *","nome_cli"],["firma_sat","Tecnico SAT *","nome_sat"]]}]},
   {t:"Consensi",items:[chips("",[["consenso_gdpr","Dichiaro di aver ricevuto l'informativa sul trattamento dei dati personali (Reg. UE 2016/679 - GDPR)"],["consenso_sondaggi","Facoltativo: acconsento a essere contattato per sondaggi sulla qualità del servizio"]]),{sigs:[["firma_consensi","del cliente per accettazione dei consensi",null]]}]},
+  {t:"Cartolina garanzia per l'utente finale",screenOnly:1,items:[f("cart_mail","Email utente finale (se diversa da quella del cliente)"),{html:()=>cartH061()},chips("Presa visione CGG",[["cgg_visione","Il tecnico SAT attesta di aver verificato la presa visione delle Condizioni Generali di Garanzia (rev. V13_02): cartolina consegnata, lasciata in busta o inviata all'utente finale"]])]},
   {t:"Genera il PDF",screenOnly:1,html:()=>`<div class="cta"><button class="btn pri" onclick="doPrint(true)">PDF copia cliente</button><button class="btn" onclick="pdfBHC(()=>doPrint(false))">PDF completo SAT / BHC (con diagnosi, senza informativa)</button></div>`+tipH("La copia cliente esclude la pagina di diagnosi riservata al SAT e contiene l'informativa privacy; la copia SAT / BHC non ha l'informativa ma solo consensi e firme. Sul telefono scegliere Condividi → Mail / Salva su File. I dati restano salvati su questo dispositivo finché non si preme Nuovo; con Esporta dati si salva un file da riaprire su un altro dispositivo.")},
   {t:"Riservato a BHC - conferma della garanzia",items:[f("gar_uscita","Data uscita magazzino",{date:1}),f("gar_uscita_fonte","Fonte",{sel:["","Archivio spedizioni BHC","Etichetta unità / DDT","Non disponibile"]}),f("gar_bhc_nome","Verificato da"),f("gar_bhc_data","Data verifica",{date:1}),
     f("gar_bhc_esito","Esito confermato",{sel:["","In garanzia base (ricambi + manodopera)","Estensione con manodopera","Estensione solo ricambi / componenti","Componente non coperto","Fuori garanzia","Dati non trovati: verificare"]}),f("gar_bhc_note","Note BHC")]}]}];
