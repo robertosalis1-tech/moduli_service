@@ -130,20 +130,30 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
 .sendp select,.sendp input[type=email]{padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fffbe0}
 .arch .it{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.arch .it div{flex:1}.arch .it small{color:var(--mut);display:block}.arch .it button{padding:7px 10px;font-size:13px}.arch .cur{background:#e8f5ee;border-radius:8px;padding-left:6px}
 #imp{display:none;background:#e8f5ee;border:1px solid #9fd3b5;color:#0b4d2b;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+
+h2.sez{scroll-margin-top:8px}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 4px}
+.jump a{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px}
+.jump a b{font-size:22px}.jump a:hover{border-color:var(--red)}
+.where{background:#eef4fb;border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0 4px;font-size:13px;color:var(--navy)}
+.where>b{display:block;margin-bottom:3px}.where em{font-style:normal;font-weight:700;color:var(--blue);margin-right:4px}.where a{color:var(--blue);font-weight:600}
+.tile .ic{flex-direction:column;gap:0;line-height:1}.tile .ic .em{font-size:22px}.tile .ic .nr{font-size:10.5px;font-weight:800;opacity:.95;margin-top:3px}
+.hbtn{margin-left:auto;white-space:nowrap}
 </style>
 <script src="pratica.js"></script><script src="pdffill.js"></script><script src="trasf.js"></script><script src="mobile.js"></script>
 </head>
 <body>
 <header>
   <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Rev. 10/2026</div>
-  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.06-0900</small></h1></div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.06-1200</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
 </header>
 <main>
 <div id="imp"></div>
 <div class="inst" id="inst" style="display:none"><b>Installa l'app sul telefono</b> (una volta sola):<br><b>iPhone:</b> apri <b>Safari</b> e scrivi l'indirizzo del sito (non dal link della mail: la finestra con la X non permette l'installazione) → tocca <b>···</b> in basso a destra (sugli iPhone più recenti il tasto <b>≡</b> a sinistra dell'indirizzo) → <b>Condividi</b> → scorri e tocca <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. Su iOS meno recenti il tasto <b>Condividi</b> ⎋ è già in basso.<br><b>Android (Chrome):</b> menu ⋮ → <b>Installa app</b>. Poi apri sempre l'app dall'icona: funziona anche senza rete.</div>
 <div id="regbox" style="margin:12px 0 4px"></div>
-<h2 class="sez"><span>1</span>Moduli da inviare all'installatore</h2>
-<h3>Check list pre-avviamento</h3>
+<div class="jump"><a href="#sec1"><b>🧰</b>Installatore</a><a href="#sec2"><b>🏢</b>Ufficio SAT</a><a href="#sec3"><b>🔧</b>Tecnico SAT</a><a href="#guidebox" onclick="showGuide();return false"><b>📚</b>Guide utili</a></div>
+<h2 class="sez" id="sec1"><span>1</span>🧰 Installatore</h2><div class="where"><b>Quello che l'ufficio SAT invia alla ditta installatrice</b><div><em>📄 Moduli</em> check list pre-avviamento (link web o PDF), segnalazione danni da trasporto, moduli PDF cartacei</div><div><em>📖 Istruzioni</em> <a href="guide/Guida-Installatore-Check-list.pdf" target="_blank">Guida per l'installatore: come compilare la check list</a> (da inviare all'installatore)</div></div>
+<h3>✅ Check list pre-avviamento</h3>
 <section class="card"><div class="body">
   <div class="cl2">
     <button class="big" onclick="openSend()"><span>✉</span><b>Invia check list all'installatore</b><small>Link web da compilare e firmare su PC o telefono, già intestato al cliente. Il PDF solo se l'installatore vuole il cartaceo da stampare. Set Free: la check list MOD 03.1 si carica poi nel MOD 03.2</small></button>
@@ -160,7 +170,7 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
   </div>
   <div class="tip">i &nbsp;Con il link web l'installatore compila la check list nel browser, firma a video e preme <b>Invia al SAT</b>: arriva una mail con il PDF firmato e il link per caricare i dati nell'app. I dati viaggiano solo dentro le email: l'app non li invia a nessun sito (GitHub ospita solo le pagine vuote).</div>
 </div></section>
-<h3>Danni da trasporto</h3>
+<h3>📦 Danni da trasporto</h3>
 <section class="card"><div class="body">
   <div class="cl2" id="dtbox">
     <button class="big" onclick="openDoc('063',this)" style="background:linear-gradient(135deg,#b8001f,#e20015)"><span>📦</span><b>Segnalazione danno da trasporto</b><small>MOD 06.3: invia all'installatore o all'agenzia il modulo da compilare alla consegna, con le foto</small></button>
@@ -169,7 +179,7 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
   </div>
   <div class="tip">i &nbsp;Alla consegna: riserva specifica sul DDT, foto di tutti i lati, della targhetta e del DDT, imballo conservato. Non installare né alimentare un'unità danneggiata prima della valutazione Hitachi. Danni non visibili: denuncia entro 8 giorni dal ricevimento.</div>
 </div></section>
-<h3>Moduli PDF (cartaceo da stampare)</h3>
+<h3>📄 Moduli PDF (cartaceo da stampare)</h3>
 <section class="card"><details class="pf" style="padding:12px 14px"><summary>Mostra i moduli PDF</summary><div class="body pdfs" style="padding:8px 0 0"><a href="pdf/MOD-01-1-Check-list-pre-avviamento-Yutaki-airH2O.pdf" target="_blank" rel="noopener">MOD 01.1 - Check list pre-avviamento Yutaki airH2O<span>892 KB</span></a>
 <a href="pdf/MOD-01-3-Cartolina-garanzia-Heating-Solution-airH2O.pdf" target="_blank" rel="noopener">MOD 01.3 - Cartolina garanzia Heating Solution airH2O<span>297 KB</span></a>
 <a href="pdf/MOD-01-4-Cartolina-garanzia-Yutampo-e-Triple-C.pdf" target="_blank" rel="noopener">MOD 01.4 - Cartolina garanzia Yutampo e Triple C<span>234 KB</span></a>
@@ -186,8 +196,8 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
 <a href="pdf/MOD-09-1-Informativa-privacy-utente-finale.pdf" target="_blank" rel="noopener">MOD 09.1 - Informativa privacy per l'utente finale<span>77 KB</span></a>
 <a href="pdf/MOD-09-2-Informativa-privacy-installatore.pdf" target="_blank" rel="noopener">MOD 09.2 - Informativa privacy per l'installatore<span>77 KB</span></a>
 <div class="tip">i &nbsp;Da inviare all'installatore (check list, prenotazioni, informativa MOD 09.2) o all'utente finale (cartoline garanzia, informativa MOD 09.1). Le check list si inviano di norma con il link web (sopra): il PDF serve quando l'installatore vuole il cartaceo da stampare e firmare a mano.</div></div></details></section>
-<h2 class="sez"><span>2</span>Ufficio SAT</h2>
-<h3>Check list compilata dall'installatore</h3>
+<h2 class="sez" id="sec2"><span>2</span>🏢 Ufficio SAT</h2><div class="where"><b>Gestione pratica, anagrafiche, garanzia e documenti all'utente finale</b><div><em>📄 Moduli</em> check list ricevute, pratica corrente e archivio, anagrafica partner (MOD 08.1), verifica garanzia, cartolina e privacy per l'utente finale</div><div><em>📖 Istruzioni</em> <a href="#guidebox" onclick="showGuide();return false">Guide utili</a>: guida SAT, procedure PS-01…PS-07, Condizioni Generali di Garanzia</div></div>
+<h3>⬇️ Check list compilata dall'installatore</h3>
 <section class="card"><div class="body">
   <div class="cl2">
     <label class="big"><span>⬆</span><b>Carica check list compilata</b><small>Il PDF tornato dall'installatore (dal link web o compilato con Acrobat): i dati passano nel verbale da inviare al tecnico</small><input type="file" accept=".pdf,application/pdf" style="display:none" onchange="loadCL(this)"></label>
@@ -195,14 +205,14 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
   </div>
   <div class="tip">i &nbsp;I dati della check list passano nella pratica e nei verbali; poi da <b>Invia al tecnico</b> la pratica va al tecnico SAT che esegue l'avviamento.</div>
 </div></section>
-<h3>Check list ricevute dall'installatore</h3>
+<h3>📥 Check list ricevute dall'installatore</h3>
 <div class="tiles">
-  <a class="tile" href="cl-01-1-yutaki.html"><div class="ic">01.1</div><div><b>Check list Yutaki airH2O</b><small>Importa il PDF compilato</small></div></a>
-  <a class="tile" href="cl-02-1-utopia.html"><div class="ic">02.1</div><div><b>Check list Utopia / Mini Set Free</b><small>Importa il PDF compilato</small></div></a>
-  <a class="tile" href="cl-03-1-set-free.html"><div class="ic">03.1</div><div><b>Check list VRF Set Free</b><small>Importa il PDF compilato</small></div></a>
-  <a class="tile" href="cl-05-1-samurai.html"><div class="ic">05.1</div><div><b>Check list chiller Samurai</b><small>Importa il PDF compilato</small></div></a>
+  <a class="tile" href="cl-01-1-yutaki.html"><div class="ic"><span class="em">💧</span><span class="nr">01.1</span></div><div><b>Check list Yutaki airH2O</b><small>Importa il PDF compilato</small></div></a>
+  <a class="tile" href="cl-02-1-utopia.html"><div class="ic"><span class="em">❄️</span><span class="nr">02.1</span></div><div><b>Check list Utopia / Mini Set Free</b><small>Importa il PDF compilato</small></div></a>
+  <a class="tile" href="cl-03-1-set-free.html"><div class="ic"><span class="em">🏢</span><span class="nr">03.1</span></div><div><b>Check list VRF Set Free</b><small>Importa il PDF compilato</small></div></a>
+  <a class="tile" href="cl-05-1-samurai.html"><div class="ic"><span class="em">🧊</span><span class="nr">05.1</span></div><div><b>Check list chiller Samurai</b><small>Importa il PDF compilato</small></div></a>
 </div>
-<h3>Pratica corrente</h3>
+<h3>📁 Pratica corrente e archivio</h3>
 <section class="card"><div class="body">
   <div class="sum" id="sum"></div>
   <details class="pf"><summary>Modifica i dati della pratica</summary><div class="grid" style="margin-top:10px" id="pf"></div></details>
@@ -212,31 +222,13 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
   <div id="arch" class="arch"></div>
   <div class="tip">i &nbsp;L'archivio conserva pratica, bozze di tutti i moduli, firme e foto, e si richiama anche dopo mesi. Resta solo su questo telefono: se cancelli i dati di Safari / Chrome o disinstalli l'app, l'archivio si perde. I PDF inviati restano la copia ufficiale.</div>
 </div></section>
-<h2 class="sez"><span>3</span>Tecnico SAT</h2>
-<h3>Pratica ricevuta dall'ufficio</h3>
-<section class="card"><div class="body">
-  <div class="cl2">
-    <button class="big" onclick="pasteCL()" style="background:linear-gradient(135deg,#003e69,#007bc0)"><span>📋</span><b>Incolla pratica ricevuta</b><small>Il link mandato dall'ufficio o dal collega: nella mail tienilo premuto → Copia, poi tocca qui</small></button>
-  </div>
-</div></section>
-<h3>Moduli del tecnico</h3>
+<h3>🏷️ Anagrafica partner e verifica garanzia</h3>
 <div class="tiles">
-  <a class="tile" href="mod-01-2-yutaki.html"><div class="ic">01.2</div><div><b>Primo avviamento Yutaki airH2O</b><small>Verbale con firme e cartolina</small></div></a>
-  <a class="tile" href="mod-02-ut.html?modulo=ut"><div class="ic">02.2</div><div><b>Avviamento Utopia</b><small>Verbale, parametri, cartolina</small></div></a>
-  <a class="tile" href="mod-02-ut.html?modulo=ms"><div class="ic">02.3</div><div><b>Avviamento Mini Set Free</b><small>Verbale, parametri, cartolina</small></div></a>
-  <a class="tile" href="cl-03-1-set-free.html"><div class="ic">03.1</div><div><b>Check list VRF Set Free</b><small>Dell'installatore: si carica nel MOD 03.2</small></div></a>
-  <a class="tile" href="mod-03-2-verifica-set-free.html"><div class="ic">03.2</div><div><b>Pre-avviamento e richiesta di collaudo</b><small>Set Free: ordine /AUDIT con la check list 03.1</small></div></a>
-  <a class="tile" href="mod-03-3-avviamento-set-free.html"><div class="ic">03.3</div><div><b>Avviamento VRF Set Free</b><small>Fino a 8 sistemi per verbale</small></div></a>
-  <a class="tile" href="mod-04-1-avviamento-csnet.html"><div class="ic">04.1</div><div><b>Avviamento Controlli</b><small>CSNET, HC-A64, Modbus, BACnet (ordine /ARG)</small></div></a>
-  <a class="tile" href="mod-05-2-avviamento-samurai.html"><div class="ic">05.2</div><div><b>Avviamento chiller Samurai</b><small>Verbale primo avviamento</small></div></a>
-  <a class="tile" href="mod-06-1-intervento.html"><div class="ic">06.1</div><div><b>Modulo di intervento</b><small>Garanzia, diagnosi, misure, firme</small></div></a>
-  <a class="tile" href="mod-06-3-danno-trasporto.html"><div class="ic">06.3</div><div><b>Danno da trasporto</b><small>Constatazione alla consegna con foto</small></div></a>
-  <a class="tile" href="mod-06-2-sostituzione-compressore.html"><div class="ic">06.2</div><div><b>Sostituzione compressore</b><small>Richiesta a Hitachi</small></div></a>
-  <a class="tile" href="mod-04-2-aircloud.html"><div class="ic">04.2</div><div><b>Assistenza airCloud Home</b><small>Dati app, Wi-Fi e anomalia</small></div></a>
-  <a class="tile" href="mod-08-1-anagrafica-partner.html"><div class="ic">08.1</div><div><b>Aggiornamento anagrafica partner</b><small>Sedi, contatti, tecnici, corsi, taglie, privacy</small></div></a>
-  <a class="tile" href="verifica-garanzia.html"><div class="ic">GAR</div><div><b>Verifica garanzia</b><small>Dalla matricola dell'unità esterna</small></div></a>
+  <a class="tile" href="mod-08-1-anagrafica-partner.html"><div class="ic"><span class="em">🏷️</span><span class="nr">08.1</span></div><div><b>Aggiornamento anagrafica partner</b><small>Sedi, contatti, tecnici, corsi, taglie, privacy</small></div></a>
+  <a class="tile" href="verifica-garanzia.html"><div class="ic"><span class="em">🛡️</span><span class="nr">GAR</span></div><div><b>Verifica garanzia</b><small>Dalla matricola dell'unità esterna</small></div></a>
+  <a class="tile" href="#guidebox" onclick="showGuide();return false"><div class="ic"><span class="em">📚</span><span class="nr">GUIDE</span></div><div><b>Guide utili</b><small>CGG, guide SAT e installatore, procedure PS-01…PS-07</small></div></a>
 </div>
-<h3>Utente finale e privacy</h3>
+<h3>👤 Utente finale e privacy</h3>
 <section class="card"><div class="body">
   <div class="cl2">
     <button class="big" onclick="openDoc('cart')"><span>✉</span><b>Invia cartolina garanzia all'utente finale</b><small>Scelta in base al modello della pratica, già intestata all'utente</small></button>
@@ -251,8 +243,8 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
   </div>
   <div class="tip">i &nbsp;La cartolina ha valore informativo: serve all'utente per conoscere le condizioni (CGG rev. V13_02) e la ricevuta firmata ne conferma la presa visione. La garanzia decorre dal primo avviamento, ove previsto; altrimenti dalla data di fattura o scontrino (modello e matricola) o, in assenza, dalla spedizione dai magazzini Bosch Home Comfort Group. I dati viaggiano solo dentro l'email.</div>
 </div></section>
-<h3>Guide utili</h3>
-<section class="card"><div class="body pdfs" id="guide"><a href="guide/Condizioni-Generali-di-Garanzia-2026.pdf" target="_blank" rel="noopener">Condizioni Generali di Garanzia Hitachi 2026 (rev. V13_02, versione certificata)<span>PDF</span></a>
+<section class="card" id="guidebox" style="display:none"><h2>📚 Guide utili e procedure</h2><div class="body pdfs" id="guide"><a href="guide/Condizioni-Generali-di-Garanzia-2026.pdf" target="_blank" rel="noopener">Condizioni Generali di Garanzia Hitachi 2026 (rev. V13_02, versione certificata)<span>PDF</span></a>
+<a href="guide/Guida-Installatore-Check-list.pdf" target="_blank" rel="noopener">Guida per l'installatore - Come compilare la check list pre-avviamento (da inviare all'installatore)<span>PDF</span></a>
 <a href="guide/Guida-SAT-App-Moduli-Service.pdf" target="_blank" rel="noopener">Guida SAT - App Moduli Service (installazione, moduli, copie PDF, check list)<span>PDF</span></a>
 <a href="guide/Guida-SAT-Moduli-di-avviamento-Hitachi.pdf" target="_blank" rel="noopener">Guida SAT - Moduli di avviamento Hitachi (quali moduli usare, invio, cartolina, privacy)<span>PDF</span></a>
 <a href="guide/PS-01-Richiesta-di-garanzia-ricambi.pdf" target="_blank" rel="noopener">PS-01 - Richiesta di garanzia ricambi (portale garanzie, dati obbligatori, MOD 06.2)<span>PDF</span></a>
@@ -263,6 +255,27 @@ h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 1
 <a href="guide/PS-06-Rete-IPv4-configurazione-computer.pdf" target="_blank" rel="noopener">PS-06 - Rete IPv4: configurazione del computer<span>PDF</span></a>
 <a href="guide/PS-07-Troubleshooting-Wi-Fi.pdf" target="_blank" rel="noopener">PS-07 - Troubleshooting Wi-Fi<span>PDF</span></a>
 <div class="tip">i &nbsp;Guide per i centri di assistenza: si aprono anche senza rete dopo la prima apertura. Procedure Service PS-01 … PS-07 (Rev. 01 - dicembre 2026). La versione più aggiornata delle Condizioni Generali di Garanzia è sempre consultabile anche su www.hitachiaircon.com/it.</div></div></section>
+<h2 class="sez" id="sec3"><span>3</span>🔧 Tecnico SAT</h2><div class="where"><b>Quello che serve in cantiere: verbali, interventi e danni</b><div><em>📄 Moduli</em> verbali di avviamento (01.2, 02.2, 02.3, 03.3, 04.1, 05.2), pre-avviamento Set Free (03.2), modulo di intervento (06.1), compressore (06.2), airCloud (04.2), danno trasporto (06.3)</div><div><em>📖 Istruzioni</em> <a href="guide/Guida-SAT-App-Moduli-Service.pdf" target="_blank">Guida SAT - App Moduli Service</a> · <a href="guide/Guida-SAT-Moduli-di-avviamento-Hitachi.pdf" target="_blank">Moduli di avviamento</a> · <a href="guide/PS-02-Interventi-in-garanzia-OT-rapporto-fatturazione.pdf" target="_blank">PS-02</a> · <a href="guide/PS-03-Avviamento-Set-Free-e-Utopia.pdf" target="_blank">PS-03</a></div></div>
+<h3>📲 Pratica ricevuta dall'ufficio</h3>
+<section class="card"><div class="body">
+  <div class="cl2">
+    <button class="big" onclick="pasteCL()" style="background:linear-gradient(135deg,#003e69,#007bc0)"><span>📋</span><b>Incolla pratica ricevuta</b><small>Il link mandato dall'ufficio o dal collega: nella mail tienilo premuto → Copia, poi tocca qui</small></button>
+  </div>
+</div></section>
+<h3>🛠️ Moduli del tecnico</h3>
+<div class="tiles">
+  <a class="tile" href="mod-01-2-yutaki.html"><div class="ic"><span class="em">💧</span><span class="nr">01.2</span></div><div><b>Primo avviamento Yutaki airH2O</b><small>Verbale con firme e cartolina</small></div></a>
+  <a class="tile" href="mod-02-ut.html?modulo=ut"><div class="ic"><span class="em">❄️</span><span class="nr">02.2</span></div><div><b>Avviamento Utopia</b><small>Verbale, parametri, cartolina</small></div></a>
+  <a class="tile" href="mod-02-ut.html?modulo=ms"><div class="ic"><span class="em">❄️</span><span class="nr">02.3</span></div><div><b>Avviamento Mini Set Free</b><small>Verbale, parametri, cartolina</small></div></a>
+  <a class="tile" href="cl-03-1-set-free.html"><div class="ic"><span class="em">🏢</span><span class="nr">03.1</span></div><div><b>Check list VRF Set Free</b><small>Dell'installatore: si carica nel MOD 03.2</small></div></a>
+  <a class="tile" href="mod-03-2-verifica-set-free.html"><div class="ic"><span class="em">📝</span><span class="nr">03.2</span></div><div><b>Pre-avviamento e richiesta di collaudo</b><small>Set Free: ordine /AUDIT con la check list 03.1</small></div></a>
+  <a class="tile" href="mod-03-3-avviamento-set-free.html"><div class="ic"><span class="em">🏢</span><span class="nr">03.3</span></div><div><b>Avviamento VRF Set Free</b><small>Fino a 8 sistemi per verbale</small></div></a>
+  <a class="tile" href="mod-04-1-avviamento-csnet.html"><div class="ic"><span class="em">🎛️</span><span class="nr">04.1</span></div><div><b>Avviamento Controlli</b><small>CSNET, HC-A64, Modbus, BACnet (ordine /ARG)</small></div></a>
+  <a class="tile" href="mod-05-2-avviamento-samurai.html"><div class="ic"><span class="em">🧊</span><span class="nr">05.2</span></div><div><b>Avviamento chiller Samurai</b><small>Verbale primo avviamento</small></div></a>
+  <a class="tile" href="mod-06-1-intervento.html"><div class="ic"><span class="em">🛠️</span><span class="nr">06.1</span></div><div><b>Modulo di intervento</b><small>Garanzia, diagnosi, misure, firme</small></div></a>
+  <a class="tile" href="mod-06-3-danno-trasporto.html"><div class="ic"><span class="em">📦</span><span class="nr">06.3</span></div><div><b>Danno da trasporto</b><small>Constatazione alla consegna con foto</small></div></a>
+  <a class="tile" href="mod-06-2-sostituzione-compressore.html"><div class="ic"><span class="em">⚙️</span><span class="nr">06.2</span></div><div><b>Sostituzione compressore</b><small>Richiesta a Hitachi</small></div></a>
+  <a class="tile" href="mod-04-2-aircloud.html"><div class="ic"><span class="em">📶</span><span class="nr">04.2</span></div><div><b>Assistenza airCloud Home</b><small>Dati app, Wi-Fi e anomalia</small></div></a></div>
 </main>
 <script>
 const F=[["cliente","Cliente"],["indirizzo","Indirizzo"],["citta","Città"],["tel_cli","Telefono cliente"],["email_cli","Email cliente"],["installatore","Ditta installatrice"],["tel_inst","Tel. installatore"],["sat","SAT"],["tecnico","Tecnico SAT"],["mod_ue","Modello U.E."],["ser_ue","Matricola U.E."],["mod_ui","Modello U.I."],["ser_ui","Matricola U.I."],["refrigerante","Refrigerante"],["focus66","N° avv. Focus 66"],["data_avv","Data avviamento"]];
@@ -373,5 +386,6 @@ draw();drawArch();window.addEventListener("pageshow",()=>{draw();drawArch()});
 </script>
 <script src="regupd.js"></script>
 <script src="pdfview.js"></script>
+<script>function showGuide(){var g=document.getElementById('guidebox');g.style.display='block';g.scrollIntoView({behavior:'smooth',block:'start'})}</script>
 </body>
 </html>
