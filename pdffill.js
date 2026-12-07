@@ -161,7 +161,9 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
   if(!o.extraFirst)await addExtra();
   if(car.length){var SCH={};Object.keys(F).forEach(function(n){if(/^[gh]_palazzina$/.test(n))F[n].pg.forEach(function(pi){SCH[pi]=1})});
     var cps=await out.copyPages(pdf,car);for(var ci=0;ci<cps.length;ci++){out.addPage(cps[ci]);if(SCH[car[ci]]&&o.units&&o.units.length)await unitsPages(L,out,pdf,car[ci],o.units,o.cartCode||(o.mode==="cart"?o.code:""),-1)}}
-  if(o.mode!=="cart"&&/^MOD 0[1-5]\.1$/.test(o.code||"")&&o.values){try{var dv={};Object.keys(o.values).forEach(function(k){var v=o.values[k];if(v!==""&&v!=null&&typeof v!=="function")dv[k]=v});out.getInfoDict().set(N("BHCData"),L.PDFHexString.fromText(JSON.stringify({v:1,code:o.code,s:dv})))}catch(e){console.warn(e)}}
+  if(o.mode!=="cart"&&/^MOD (0[1-5]\.1|06\.4)$/.test(o.code||"")&&o.values){try{var dv={};Object.keys(o.values).forEach(function(k){var v=o.values[k];if(v!==""&&v!=null&&typeof v!=="function")dv[k]=v});out.getInfoDict().set(N("BHCData"),L.PDFHexString.fromText(JSON.stringify({v:1,code:o.code,s:dv})));
+    // MOD 06.4: copia dei dati in chiaro (ASCII) per il registro manutenzioni Excel, che la legge senza Acrobat
+    if(o.code==="MOD 06.4"){var js=JSON.stringify({v:1,code:o.code,s:dv}).replace(/[\u007f-\uffff]/g,function(c){return "\\u"+("000"+c.charCodeAt(0).toString(16)).slice(-4)});out.catalog.set(N("BHCDataRaw"),out.context.register(out.context.stream("%BHCDATA%"+js+"%BHCEND%")))}}catch(e){console.warn(e)}}
   out.setTitle((o.mode==="cart"?"Cartolina garanzia - ":"")+o.code+" - "+o.title+(o.cliente?" - "+o.cliente:""));out.setAuthor("Bosch Home Comfort Cooling and Heating SAS");out.setCreator("Hitachi Cooling & Heating - app Moduli Service");
   return out.save()}
 // copie semplificate per cliente e installatore (documento con i soli dati compilati) + cartolina completa solo per il cliente.

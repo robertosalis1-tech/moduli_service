@@ -6,7 +6,7 @@ var CATS=["Targhetta unità esterna","Targhetta unità interna","Targhetta compr
 var OLD={"Impianto / installazione":"Foto generale unità esterne / impianto"};
 // foto richieste per modulo (promemoria, non bloccante)
 var PG=location.pathname.split("/").pop(),ALL=[0,1,2,3,4,5];
-var REQ=/^mod-06-3/.test(PG)?[]:/^mod-04/.test(PG)?[]:/^mod-03-2/.test(PG)?[0,1,5]:/^mod-05-2/.test(PG)?[0,2,4,5]:/^mod-06-2/.test(PG)?[0,2,4,5]:/^mod-/.test(PG)?ALL:[];
+var REQ=/^mod-06-[34]/.test(PG)?[]:/^mod-04/.test(PG)?[]:/^mod-03-2/.test(PG)?[0,1,5]:/^mod-05-2/.test(PG)?[0,2,4,5]:/^mod-06-2/.test(PG)?[0,2,4,5]:/^mod-/.test(PG)?ALL:[];
 if(/^mod-06-3/.test(PG)){CATS=["Fronte","Retro","Lato sinistro","Lato destro","Sopra","Sotto / base","Targhetta matricola","DDT con riserva","Dettaglio del danno","Altro"];REQ=[0,1,2,3,4,5,6,7,8]}
 if(/^mod-05-2/.test(PG)){CATS[0]="Targhetta unità (chiller)";CATS[4]="Scheda elettronica unità";CATS[5]="Foto generale unità / impianto"}
 function catOf(f){return OLD[f.cat]||f.cat}
