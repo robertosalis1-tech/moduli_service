@@ -6,6 +6,7 @@ var CL={"011":{code:"MOD 01.1",t:"Check list pre-avviamento Yutaki airH2O",page:
  "021":{code:"MOD 02.1",t:"Check list pre-avviamento Utopia / Mini Set Free",page:"cl-02-1-utopia.html",verb:"mod-02-ut.html?modulo=ut",vt:"MOD 02.2 / 02.3 - Avviamento Utopia / Mini Set Free"},
  "031":{code:"MOD 03.1",t:"Check list pre-avviamento VRF Set Free",page:"cl-03-1-set-free.html",verb:"mod-03-2-verifica-set-free.html",vt:"MOD 03.2 - Pre-avviamento e richiesta di collaudo"},
  "041":{code:"MOD 04.1",t:"Verbale avviamento CSNET",page:"mod-04-1-avviamento-csnet.html",verb:"mod-04-1-avviamento-csnet.html",vt:"MOD 04.1 - Avviamento CSNET",verbale:1},
+ "043":{code:"MOD 04.3",t:"Verbale avviamento gateway BMS",page:"mod-04-3-gateway-bms.html",verb:"mod-04-3-gateway-bms.html",vt:"MOD 04.3 - Avviamento gateway BMS",verbale:1},
  "051":{code:"MOD 05.1",t:"Check list pre-avviamento chiller Samurai",page:"cl-05-1-samurai.html",verb:"mod-05-2-avviamento-samurai.html",vt:"MOD 05.2 - Avviamento chiller Samurai"}};
 function fkey(k){return "form_"+CL[k].code.replace(/\W/g,"")+"_v1"}
 function b64u(u8){var s="";for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}

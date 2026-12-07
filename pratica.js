@@ -12,6 +12,7 @@ var MAP={
  "032":{vi_cliente:"cliente",vi_installatore:"installatore",vi_nome_tecnico:"tecnico"},
  "033":{v_cliente:"cliente",v_tel:"tel_cli",v_mail:"email_cli",v_ind:"indirizzo",v_focus:"focus66",v_data:"data_avv",v_inst:"installatore",v_sat:"sat",v_tec:"tecnico",s1_m1_mod:"mod_ue",s1_m1_sn:"ser_ue"},
  "041":{imp_nome:"cliente",focus:"focus66",imp_ind:"indirizzo",inst:"installatore",data_avv:"data_avv",firma_2_nome:"tecnico"},
+ "043":{imp_nome:"cliente",focus:"focus66",imp_ind:"indirizzo",inst:"installatore",data_avv:"data_avv",firma_2_nome:"tecnico"},
  "042":{ac_nome:"cliente",ac_tel:"tel_cli",ac_email:"email_cli"},
  "051":{inst_ditta:"installatore",inst_tel:"tel_inst",inst_mail:"email_inst",focus:"focus66",cli_nome:"cliente",cli_tel:"tel_cli",cli_via:"indirizzo",cli_cap:"cap",cli_citta:"citta",cli_mail:"email_cli"},
  "052":{ordine_focus:"focus66",data_avv:"data_avv",sat_ditta:"sat",sat_tecnico:"tecnico",ute_nome:"cliente",ute_tel:"tel_cli",ute_email:"email_cli",ute_via:"indirizzo",inst_nome:"installatore",modello:"mod_ue"},
