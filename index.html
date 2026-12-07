@@ -222,6 +222,15 @@ h2.sez{scroll-margin-top:8px}
   <div id="arch" class="arch"></div>
   <div class="tip">i &nbsp;L'archivio conserva pratica, bozze di tutti i moduli, firme e foto, e si richiama anche dopo mesi. Resta solo su questo telefono: se cancelli i dati di Safari / Chrome o disinstalli l'app, l'archivio si perde. I PDF inviati restano la copia ufficiale.</div>
 </div></section>
+<h3>📡 Matricole per il Service</h3>
+<section class="card"><div class="body">
+  <div id="matrBox" class="sum">Controllo matricole…</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" onclick="matrInvia()">✉️ Invia matricole al Service</button></div>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px">L'allegato viene bloccato dalla posta? Usa una alternativa</summary>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="matrInvia('txt')">📎 Invia come file .txt</button><button class="btn" onclick="matrInvia('testo')">📋 Copia come testo nella mail</button></div>
+  <small>Il .txt ha lo stesso contenuto del file normale. Con "Copia come testo" non c'è nessun allegato: i dati vanno nel corpo della mail.</small></details>
+  <div class="tip">i &nbsp;Le matricole vengono lette dalle pratiche salvate su questo telefono (avviamenti, MOD 06.1, cartoline). Il file contiene solo matricola, modello, tipo di evento, data, numero Focus e nome del SAT: <b>nessun dato dell'utente finale</b>. Il Service le confronta con le spedizioni e le aggiunge al registro che trovi in «Verifica garanzia». Inviale almeno una volta al mese.</div>
+</div></section>
 <h3>🏷️ Anagrafica partner e verifica garanzia</h3>
 <div class="tiles">
   <a class="tile" href="mod-08-1-anagrafica-partner.html"><div class="ic"><span class="em">🏷️</span><span class="nr">08.1</span></div><div><b>Aggiornamento anagrafica partner</b><small>Sedi, contatti, tecnici, corsi, taglie, privacy</small></div></a>
@@ -297,7 +306,7 @@ async function archSave(quiet){const p=PR.get();const ls={};Object.keys(localSto
   const id=p._arch||("p"+Date.now()),foto=await fotoAll();p._arch=id;PR.set(p);ls.bhc_pratica_corrente_v1=JSON.stringify(p);
   const nome=[p.cliente||"Pratica senza cliente",p.citta].filter(Boolean).join(" - ");
   try{await archPut({id,nome,det:[p.mod_ue,p.ser_ue,p.focus66?"Focus "+p.focus66:""].filter(Boolean).join(" · "),t:new Date().toISOString(),ls,foto,nf:foto.reduce((a,x)=>a+(x[1]||[]).length,0)})}catch(e){alert("Impossibile salvare nell'archivio: "+e.message+" (spazio esaurito?)");return false}
-  if(!quiet)toast("✓ Pratica salvata nell'archivio");drawArch();return true}
+  if(!quiet)toast("✓ Pratica salvata nell'archivio");drawArch();try{matrAgg()}catch(e){}return true}
 async function archLoad(id){const L=await archList(),o=L.find(x=>x.id===id);if(!o)return;const cur=PR.get();
   if(Object.keys(localStorage).some(AKEYS)&&cur._arch!==id){const r=confirm("Aprire \""+o.nome+"\"?\n\nLa pratica corrente verrà prima salvata nell'archivio, poi sostituita.");if(!r)return;await archSave(true)}
   Object.keys(localStorage).filter(AKEYS).forEach(k=>localStorage.removeItem(k));Object.entries(o.ls).forEach(([k,v])=>localStorage.setItem(k,v));await fotoSet(o.foto||[]);draw();drawArch();toast("✓ Pratica "+o.nome+" aperta: i moduli sono di nuovo compilati");window.scrollTo({top:0,behavior:"smooth"})}
@@ -384,8 +393,16 @@ const standalone=window.navigator.standalone||matchMedia("(display-mode: standal
 draw();drawArch();window.addEventListener("pageshow",()=>{draw();drawArch()});
 {const m=location.hash.match(/^#d=(.+)$/);if(m){history.replaceState(null,"",location.pathname);importPayload(m[1],true)}}
 </script>
+<script src="matricole.js"></script>
 <script src="regupd.js"></script>
 <script src="pdfview.js"></script>
 <script>function showGuide(){var g=document.getElementById('guidebox');g.style.display='block';g.scrollIntoView({behavior:'smooth',block:'start'})}</script>
+<script>
+async function matrAgg(){var el=document.getElementById("matrBox");if(!el||!window.MATR)return;var L=[];try{L=await archList()}catch(e){}
+  MATR.aggiornaLocale(L);var n=MATR.daInviare(L),t=MATR.tutte(L);
+  el.innerHTML=n.length?"<b>"+n.length+"</b> "+(n.length==1?"matricola nuova da inviare":"matricole nuove da inviare")+" al Service"+(t.length>n.length?" · "+(t.length-n.length)+" già inviate":"")+"<br><small>"+n.slice(0,4).map(function(r){return r.matr+" ("+(r.modello||"-")+")"}).join(" · ")+(n.length>4?" …":"")+"</small>"+(MATR.senzaModello(L).length?"<br><b style='color:#c00'>⚠ "+MATR.senzaModello(L).length+" matricole senza modello: completa il modello esatto nel modulo, il Service non può abbinarle senza.</b>":""):(t.length?"✓ Tutte le "+t.length+" matricole sono state inviate al Service":"Nessuna matricola ancora: compila un avviamento o un MOD 06.1 e salva la pratica nell'archivio.")}
+async function matrInvia(m){var L=[];try{L=await archList()}catch(e){}await MATR.invia(L,m);matrAgg()}
+window.addEventListener("load",function(){setTimeout(matrAgg,600)});
+</script>
 </body>
 </html>
