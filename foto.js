@@ -9,6 +9,11 @@ var PG=location.pathname.split("/").pop(),ALL=[0,1,2,3,4,5];
 var REQ=/^mod-06-[34]/.test(PG)?[]:/^mod-04/.test(PG)?[]:/^mod-03-2/.test(PG)?[0,1,5]:/^mod-05-2/.test(PG)?[0,2,4,5]:/^mod-06-2/.test(PG)?[0,2,4,5]:/^mod-/.test(PG)?ALL:[];
 if(/^mod-06-3/.test(PG)){CATS=["Fronte","Retro","Lato sinistro","Lato destro","Sopra","Sotto / base","Targhetta matricola","DDT con riserva","Dettaglio del danno","Altro"];REQ=[0,1,2,3,4,5,6,7,8]}
 if(/^mod-05-2/.test(PG)){CATS[0]="Targhetta unità (chiller)";CATS[4]="Scheda elettronica unità";CATS[5]="Foto generale unità / impianto"}
+// controlli centralizzati: foto utili per il verbale (quelle delle unità non servono)
+if(/^mod-04-1/.test(PG)){CATS=["Targhetta CSNET (modello e matricola)","CSNET installato (vista d'insieme)","Collegamenti H-LINK e alimentazione sul CSNET","Schermata elenco unità / sistemi rilevati","Schermata impostazioni di rete (IP)","Collegamento di rete (switch / router)","Quadro elettrico / alimentazione","Altro"];REQ=[0,1,2,3];
+  OLD={"Quadro elettrico / collegamenti":"Quadro elettrico / alimentazione","Foto generale unità esterne / impianto":"CSNET installato (vista d'insieme)","Impianto / installazione":"CSNET installato (vista d'insieme)"}}
+if(/^mod-04-3/.test(PG)){CATS=["Targhetta gateway (modello e matricola)","Gateway installato (vista d'insieme)","Collegamento H-LINK sul gateway","Collegamento bus BMS (RS-485, Ethernet o KNX)","DIP switch / indirizzo impostati","Alimentazione del gateway","Schermata BMS o ETS con le unità lette","Altro"];REQ=[0,1,2,3,4,6];
+  OLD={"Quadro elettrico / collegamenti":"Alimentazione del gateway","Foto generale unità esterne / impianto":"Gateway installato (vista d'insieme)","Impianto / installazione":"Gateway installato (vista d'insieme)"}}
 function catOf(f){return OLD[f.cat]||f.cat}
 function missing(){return REQ.filter(function(i){return !list.some(function(f){return catOf(f)===CATS[i]})}).map(function(i){return CATS[i]})}
 function db(){return new Promise(function(ok,ko){var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST)};r.onsuccess=function(){ok(r.result)};r.onerror=function(){ko(r.error)}})}
