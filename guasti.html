@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricerca guasti Hitachi</title>
+<style>
+:root{--red:#e60027;--navy:#1f2b45;--blue:#3d7ab8;--mut:#667085;--line:#d5dce7;--bg:#f3f5f8;--fld:#fff8c4;--ok:#16794a;--okbg:#ddf3e6;--warn:#a86400;--warnbg:#fff1d6;--ko:#c00;--kobg:#ffe1e1}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:#fff;box-shadow:0 1px 4px #0002;position:sticky;top:0;z-index:5}
+.band{background:var(--red);color:#fff;font-size:12px;padding:4px 16px}
+.hd{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.hd img{height:24px}.hd h1{font-size:17px;margin:0;flex:1}.hd h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+main{max-width:900px;margin:auto;padding:14px 16px 70px}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0001;margin:0 0 14px;overflow:hidden}
+.card>h2{margin:0;padding:9px 14px;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em;background:var(--blue);color:#fff;display:flex;gap:8px;align-items:center}
+.card>h2 span{flex:1}
+.body{padding:12px 14px}
+.fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fam{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;font:inherit;cursor:pointer;color:var(--navy)}
+.fam b{display:block;font-size:14px}.fam small{color:var(--mut);font-size:12px}.fam .e{font-size:22px;float:right}
+.fam.on{border-color:var(--red);background:#fff5f6}
+label{display:block;font-size:12px;font-weight:600}
+input,select,textarea{width:100%;margin-top:3px;padding:9px 10px;border:1px solid #c9d2df;border-radius:8px;font:inherit;background:var(--fld)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:200px}
+.tabs{display:flex;gap:6px;margin:10px 0 6px}.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.li{display:flex;gap:10px;padding:8px 10px;border-bottom:1px solid #eef1f5;cursor:pointer;align-items:flex-start}
+.li:hover,.li.on{background:#eef3fa}.li:last-child{border-bottom:0}
+.li .c{font-weight:800;min-width:46px;font-family:ui-monospace,Consolas,monospace;color:var(--red)}
+.li .t{flex:1;font-size:14px}.li small{color:var(--mut)}
+.sev{font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.sev.Alta{background:var(--kobg);color:var(--ko)}.sev.Media{background:var(--warnbg);color:var(--warn)}.sev.Bassa{background:var(--okbg);color:var(--ok)}
+.code{font-size:30px;font-weight:900;color:var(--red);font-family:ui-monospace,Consolas,monospace;line-height:1}
+.info{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;margin-top:10px}
+.info dt{font-weight:700;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.02em}
+.info dd{margin:0}
+@media(max-width:560px){.info{grid-template-columns:1fr}.info dd{margin-bottom:6px}}
+.warn{background:var(--warnbg);color:#6b4200;border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px}
+.step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.step.OK{border-color:#9fd6b3;background:#f4fbf6}.step.KO{border-color:#f0a3a3;background:#fff6f6}.step.NA{opacity:.6}
+.step .n{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;font-weight:700;font-size:13px;line-height:24px;margin-right:6px}
+.step .tx{font-size:14.5px}
+.ex{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.ex button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--navy)}
+.ex button.on[data-v=OK]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ex button.on[data-v=KO]{background:var(--ko);color:#fff;border-color:var(--ko)}
+.ex button.on[data-v=NA]{background:var(--mut);color:#fff;border-color:var(--mut)}
+.ex input{flex:1;min-width:160px;margin:0;padding:6px 8px;font-size:13px;background:#fff}
+.prog{height:8px;background:#eceef1;border-radius:4px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--navy);text-decoration:none;display:inline-block}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:12.5px;color:var(--mut)}
+.empty{padding:16px;text-align:center;color:var(--mut)}
+.res{background:#eef3fa;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.res.ko{background:var(--kobg)}.res.ok{background:var(--okbg)}
+.mode{display:flex;gap:6px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 1px 3px #0001;margin-bottom:14px}
+.mode button{flex:1;border:0;background:none;border-radius:9px;padding:9px 8px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}
+.mode button.on{background:var(--navy);color:#fff}.mode small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
+.uff h4{margin:14px 0 6px;font-size:13px;color:var(--blue);text-transform:uppercase;letter-spacing:.03em}
+.reg{padding:10px 12px;border-radius:10px;background:#eef3fa;font-size:14px;margin-top:10px}.reg.ok{background:var(--okbg);color:var(--ok)}.reg.warn{background:var(--warnbg);color:var(--warn)}
+.docs{display:grid;gap:6px}.doc{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.doc span{flex:1;font-size:14px}.doc select{width:auto;margin:0;padding:6px 8px}
+.h3{margin:16px 0 6px;font-size:15px}.q{background:#fff8e6;border-left:4px solid #f59e0b;border-radius:8px;padding:10px 12px;font-size:14.5px}
+textarea{resize:vertical}
+.avv{background:#fff1d6;border:1px solid #f3c77a;border-left:5px solid #e08a00;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#5a3800}
+.portali{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}.portali .btn{text-align:left}.portali small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+body.m-uff .only-tec{display:none}body:not(.m-uff) .only-uff{display:none}
+@media print{header,.noprint,.cta{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#e60027"><meta name="apple-mobile-web-app-title" content="Moduli SAT"><script src="pratica.js"></script><script src="uff.js"></script>
+</head>
+<body>
+<header><div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Ricerca guasti per i SAT</div>
+<div class="hd"><a class="btn" href="./" style="white-space:nowrap">← Moduli</a><img src="logo.png" alt="Hitachi"><h1>Ricerca guasti<small>Check list passo passo per gamma e codice di allarme</small></h1></div></header>
+<main>
+<div class="mode noprint" id="mode"><button data-m="tec">🛠 Tecnico<small>check list passo passo</small></button><button data-m="uff">☎ Ufficio – prima chiamata<small>domande, documenti, cartolina, MOD 06.1</small></button></div>
+<div id="uffTop" class="only-uff"></div>
+<section class="card"><h2><span>1 · Gamma e modello</span></h2><div class="body">
+ <div class="fams" id="fams"></div>
+ <div class="row" style="margin-top:10px">
+  <label>Modello (facoltativo)<select id="model"></select></label>
+  <label class="only-tec">Modello U.E. della pratica<input id="mod_ue" placeholder="es. RAS-10FSXNPE" autocomplete="off"></label>
+ </div>
+ <p class="note" id="famnote"></p>
+</div></section>
+
+<section class="card" id="c2" hidden><h2><span>2 · Codice di allarme o sintomo</span></h2><div class="body">
+ <label>Cerca codice o parola (es. 45, 0b, pressione, rumore)<input id="q" autocomplete="off" autocapitalize="off" style="font-size:18px;font-weight:700"></label>
+ <div class="tabs" id="tabs"><button data-t="c" class="on">Codici</button><button data-t="s">Sintomi senza codice</button></div>
+ <div class="list" id="list"></div>
+ <p class="note">I dati si scaricano solo per la gamma scelta e restano disponibili anche offline. Per i codici non presenti: <a href="https://aircloud-alarmcode.hitachiaircon.com/it/language" target="_blank" rel="noopener">airCloud Alarm Code</a> (app ufficiale Hitachi).</p>
+</div></section>
+
+<section class="card" id="c3" hidden><h2><span>3 · Check list</span><button class="btn noprint" style="padding:3px 10px;font-size:12px" onclick="window.print()">Stampa</button></h2><div class="body" id="det"></div></section>
+<div id="uffEnd" class="only-uff"></div>
+</main>
+<script>
+const FAM=[
+ {k:"vrf",e:"🏢",t:"VRF",d:"Set Free, air365 Max, Mini Set Free",m06:"VRF Set Free / air365 Max"},
+ {k:"ut",e:"❄️",t:"Utopia / IVX",d:"Commerciale, Mini Set Free",m06:"Utopia / IVX / Mini Set Free"},
+ {k:"yu",e:"💧",t:"Yutaki / airH2O",d:"Pompe di calore, Yutampo",m06:"Yutaki / airH2O"},
+ {k:"ch",e:"🧊",t:"Chiller Samurai-M",d:"RCMA / RHMA AN-AX",m06:""},
+ {k:"rac",e:"🏠",t:"RAC / Triple C",d:"Split, multi, LED U.E.",m06:"RAC / multi / Triple C / Yutampo"}];
+const KEY="bhc_guasti_v1",DB={};let st={fam:"",model:"",code:"",tab:"c",res:{}};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function famFromModel(m){m=String(m||"").toUpperCase().replace(/\s/g,"");if(!m)return"";
+ if(/RHMA|RCMA|SAMURAI/.test(m))return"ch";
+ if(/^RAS-.*(FSX|FSN|FSVN)|FSXN|FSNM|SETFREE|AIR365/.test(m))return"vrf";
+ if(/^RASM-|^RAS-[\d.]+WH|^RW[DMH]-|^HW[DM]-|YUTAKI|AIRH2O|TAW-|YUTAMPO/.test(m))return m.match(/TAW-|YUTAMPO|TRIPLE/)?"rac":"yu";
+ if(/^RAS-[\d.]+H|^RASC-|UTOPIA|IVX/.test(m))return"ut";
+ if(/^RAK-|^RAC-|^RAM-|^RAF-|^RAI-|^RAD-|^RAW-/.test(m))return"rac";return""}
+function renderFams(){$("#fams").innerHTML=FAM.map(f=>`<button class="fam${f.k===st.fam?" on":""}" data-f="${f.k}"><span class="e">${f.e}</span><b>${f.t}</b><small>${f.d}</small></button>`).join("")}
+$("#fams").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;setFam(b.dataset.f,true)});
+async function load(f){if(DB[f])return DB[f];const r=await fetch("diag/"+f+".json");if(!r.ok)throw new Error("HTTP "+r.status);return DB[f]=await r.json()}
+async function setFam(f,user){if(user&&f!==st.fam){st.code="";st.res={};st.model=""}st.fam=f;save();renderFams();$("#c2").hidden=false;
+ $("#list").innerHTML='<div class="empty">Caricamento…</div>';
+ let d;try{d=await load(f)}catch(e){$("#list").innerHTML='<div class="empty">Dati non disponibili offline: aprire la pagina una volta con la rete.</div>';return}
+ $("#model").innerHTML='<option value="">- tutti i modelli della gamma -</option>'+d.models.map(m=>`<option${m===st.model?" selected":""}>${esc(m)}</option>`).join("");
+ $("#famnote").innerHTML=esc(d.note)+'<br>Fonte: '+esc(d.src)+'. In caso di dubbio fa fede il service manual del modello.';
+ const hasS=d.items.some(i=>i.sym);$("#tabs").style.display=hasS?"":"none";if(!hasS)st.tab="c";
+ renderTabs();renderList();if(st.code)showCode(st.code,false);else $("#c3").hidden=true}
+$("#model").onchange=e=>{st.model=e.target.value;save()};
+function renderTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===st.tab))}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.tab=b.dataset.t;save();renderTabs();renderList()};
+const lbl=i=>i.lbl||(i.sym?"":i.k);
+function renderList(){const d=DB[st.fam];if(!d)return;const q=$("#q").value.trim().toLowerCase();
+ let L=d.items.filter(i=>st.tab==="s"?i.sym:!i.sym);
+ if(q){const qq=q.replace(/^0+(?=.)/,"");L=L.filter(i=>{const k=i.k.toLowerCase();return k===q||k.replace(/^0+(?=.)/,"")===qq||k.startsWith(q)||(i.t+" "+(i.c||"")+" "+(i.cat||"")).toLowerCase().includes(q)});
+  L.sort((a,b)=>(b.k.toLowerCase()===q)-(a.k.toLowerCase()===q))}
+ $("#list").innerHTML=L.length?L.map(i=>`<div class="li${i.k===st.code?" on":""}" data-k="${esc(i.k)}"><span class="c">${esc(lbl(i)||"•")}</span><span class="t">${esc(i.t)}${i.cat?`<br><small>${esc(i.cat)}</small>`:""}</span>${i.sev?`<span class="sev ${esc(i.sev)}">${esc(i.sev)}</span>`:""}</div>`).join(""):'<div class="empty">Nessun risultato. Provare con un\'altra parola o aprire airCloud Alarm Code.</div>'}
+$("#q").addEventListener("input",renderList);
+$("#list").addEventListener("click",e=>{const r=e.target.closest("[data-k]");if(!r)return;showCode(r.dataset.k,true)});
+function item(){const d=DB[st.fam];return d&&d.items.find(i=>i.k===st.code)}
+function showCode(k,user){if(user&&k!==st.code)st.res={};st.code=k;save();const i=item();if(!i){$("#c3").hidden=true;return}
+ document.querySelectorAll("#list .li").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
+ if(document.body.classList.contains("m-uff")&&window.UFF){UFF.showDet(i);if(user)$("#c3").scrollIntoView({behavior:"smooth"});return}
+ const row=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:"";
+ $("#det").innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div class="code">${esc(lbl(i)||"Sintomo")}</div><div style="flex:1"><b style="font-size:17px">${esc(i.t)}</b><br><small class="note">${esc(FAM.find(f=>f.k===st.fam).t)}${st.model?" · "+esc(st.model):""}${i.cat?" · "+esc(i.cat):""}</small></div>${i.sev?`<span class="sev ${esc(i.sev)}">Gravità ${esc(i.sev)}</span>`:""}</div>
+ <dl class="info">${row("Causa principale",i.c)}${row("Quando scatta",i.w)}${row("Dove leggere",i.d)}${row("Domande al telefono",i.q)}${row("Valori di riferimento",i.v)}${row("Ricambi probabili",i.p)}${row("Ripristino",i.r)}${row("Check list collegata",i.cl)}</dl>
+ ${i.ap?`<div class="warn">${esc(i.ap)}</div>`:""}
+ <h3 style="margin:16px 0 4px;font-size:15px">Passi da eseguire in ordine</h3><div class="prog"><i id="pg"></i></div><div class="note" id="pgt"></div>
+ <div id="steps">${(i.s||[]).map((s,n)=>{const r=st.res[n]||{};return`<div class="step ${r.v||""}" data-n="${n}"><span class="n">${n+1}</span><span class="tx">${esc(s)}</span><div class="ex"><button data-v="OK" class="${r.v==="OK"?"on":""}">OK</button><button data-v="KO" class="${r.v==="KO"?"on":""}">KO</button><button data-v="NA" class="${r.v==="NA"?"on":""}">N.A.</button><input placeholder="nota / valore misurato" value="${esc(r.n||"")}"></div></div>`}).join("")}</div>
+ <div id="res"></div>
+ <div class="cta"><button class="btn pri" onclick="to061()">Porta nel MOD 06.1</button><button class="btn" onclick="share()">Condividi / copia</button><button class="btn" onclick="reset()">Azzera passi</button><a class="btn" href="strumenti.html" >Strumenti tascabili</a><a class="btn" href="strumenti.html#contatti">Chi contattare</a></div>`;
+ $("#c3").hidden=false;prog();if(user)$("#c3").scrollIntoView({behavior:"smooth"})}
+$("#det").addEventListener("click",e=>{const b=e.target.closest(".ex button");if(!b||!b.closest(".step").dataset.n)return;const s=b.closest(".step"),n=s.dataset.n,r=st.res[n]=st.res[n]||{};r.v=r.v===b.dataset.v?"":b.dataset.v;
+ s.className="step "+(r.v||"");s.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===r.v));save();prog()});
+$("#det").addEventListener("input",e=>{const t=e.target.closest(".ex input");if(!t)return;const n=t.closest(".step").dataset.n;(st.res[n]=st.res[n]||{}).n=t.value;save()});
+function prog(){const i=item();if(!i)return;const N=(i.s||[]).length,d=Object.values(st.res).filter(r=>r.v).length,ko=Object.entries(st.res).filter(([n,r])=>r.v==="KO").map(([n])=>+n+1);
+ $("#pg").style.width=(N?d/N*100:0)+"%";$("#pgt").textContent=d+" di "+N+" passi verificati";
+ $("#res").innerHTML=ko.length?`<div class="res ko"><b>Esito: anomalia al passo ${ko.join(", ")}.</b> Annotare il ricambio e la misura nel MOD 06.1.</div>`:(d===N&&N?`<div class="res ok"><b>Tutti i passi verificati senza anomalie.</b> Se l'allarme persiste contattare il supporto tecnico (Chi contattare).</div>`:"")}
+function reset(){st.res={};save();showCode(st.code,false)}
+function summary(){const i=item(),f=FAM.find(x=>x.k===st.fam);let t="Ricerca guasti - "+f.t+(st.model?" ("+st.model+")":"")+"\n"+(i.sym?"Sintomo":"Codice "+(lbl(i)||i.k))+": "+i.t+"\n";
+ (i.s||[]).forEach((s,n)=>{const r=st.res[n];if(r&&(r.v||r.n))t+="  "+(n+1)+". "+(r.v||"-")+" - "+s.substring(0,90)+(r.n?" [nota: "+r.n+"]":"")+"\n"});return t.trim()}
+async function share(){const t=summary();try{if(navigator.share){await navigator.share({title:"Ricerca guasti",text:t});return}}catch(e){if(e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(t);alert("Riepilogo copiato negli appunti.")}catch(e){prompt("Copiare il riepilogo:",t)}}
+function to061(){const i=item(),f=FAM.find(x=>x.k===st.fam),K="mod061_intervento_bozza_v1";let o={};try{o=JSON.parse(localStorage.getItem(K)||"null")||{}}catch(e){}
+ const S=o.S||{};if(f.m06&&!i.sym){S.diag_fam=f.m06;S.cod_errore=i.k} const add=summary();const old=S.anomalia_riscontrata||"";S.anomalia_riscontrata=old.replace(/(^|\n\n)Ricerca guasti - [\s\S]*?(?=\n\n|$)/g,"").trim();S.anomalia_riscontrata=(S.anomalia_riscontrata?S.anomalia_riscontrata+"\n\n":"")+add;
+ const m=$("#mod_ue").value.trim();if(m&&!S.mod_ue)S.mod_ue=m.toUpperCase();
+ o.S=S;o.sig=o.sig||{};try{localStorage.setItem(K,JSON.stringify(o))}catch(e){alert("Impossibile salvare: "+e.message);return}
+ location.href="mod-06-1-intervento.html"}
+// modello dalla pratica corrente
+(function(){let m="";try{const p=window.PR&&PR.get&&PR.get();m=p&&(p.mod_ue||p.S&&p.S.mod_ue)||""}catch(e){}
+ $("#mod_ue").value=m;if(!st.fam){const f=famFromModel(m);if(f)st.fam=f}renderFams();if(st.fam)setFam(st.fam,false)})();
+$("#mod_ue").addEventListener("change",e=>{const f=famFromModel(e.target.value);if(f&&f!==st.fam)setFam(f,true)});
+function setMode(m,user){document.body.classList.toggle("m-uff",m==="uff");document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ try{localStorage.setItem("bhc_guasti_mode",m)}catch(e){}if(m==="uff"&&window.UFF)UFF.render();
+ document.querySelector(".hd h1").innerHTML=m==="uff"?'Prima chiamata<small>Assistenza di 1° livello per l\'ufficio SAT</small>':'Ricerca guasti<small>Check list passo passo per gamma e codice di allarme</small>';
+ if(st.code)showCode(st.code,false)}
+$("#mode").onclick=e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m,true)};
+setMode(new URLSearchParams(location.search).get("m")||(()=>{try{return localStorage.getItem("bhc_guasti_mode")}catch(e){}})()||"tec");
+</script>
+</body>
+</html>

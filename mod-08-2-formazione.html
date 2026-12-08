@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOD 08.2 Candidatura corsi di formazione</title>
+<style>
+:root{--red:#e60027;--navy:#1f2b45;--blue:#3d7ab8;--mut:#667085;--line:#d5dce7;--bg:#f3f5f8;--fld:#fff8c4;--ok:#16794a;--okbg:#ddf3e6;--warn:#a86400;--warnbg:#fff1d6}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:#fff;box-shadow:0 1px 4px #0002;position:sticky;top:0;z-index:5}
+.band{background:var(--red);color:#fff;font-size:12px;padding:4px 16px}
+.hd{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.hd img{height:24px}.hd h1{font-size:17px;margin:0;flex:1}.hd h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.pill{font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px;background:var(--warnbg);color:var(--warn);white-space:nowrap}.pill.ok{background:var(--okbg);color:var(--ok)}
+main{max-width:900px;margin:auto;padding:14px 16px 80px}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0001;margin:0 0 14px;overflow:hidden}
+.card>h2{margin:0;padding:9px 14px;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em;background:var(--blue);color:#fff}
+.body{padding:12px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
+label{display:block;font-size:12px;font-weight:600}
+input,select,textarea{width:100%;margin-top:3px;padding:9px 10px;border:1px solid #c9d2df;border-radius:8px;font:inherit;background:var(--fld)}
+textarea{resize:vertical;min-height:60px}
+.corso{display:grid;grid-template-columns:28px 1fr 130px 110px;gap:8px;align-items:center;border-bottom:1px solid #eef1f5;padding:7px 0}
+.corso input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--red)}
+.corso select{margin:0;padding:6px}.corso.off select{opacity:.35}
+@media(max-width:560px){.corso{grid-template-columns:28px 1fr 1fr;}.corso span{grid-column:2/4}.corso select:first-of-type{grid-column:2}}
+.liv{display:grid;grid-template-columns:170px 150px 1fr;gap:10px;align-items:start;border-bottom:1px solid #eef1f5;padding:8px 0}
+.liv b{display:block}.liv small{color:var(--mut);font-size:12px}.liv select,.liv input{margin:0}
+@media(max-width:560px){.liv{grid-template-columns:1fr 1fr}.liv input{grid-column:1/3}}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px}.chk input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--red)}
+.info{background:#fff1d6;border-left:4px solid #e08a00;border-radius:8px;padding:10px 12px;font-size:13.5px}
+.priv{font-size:12.5px;color:#334;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fafbfc}
+.priv b{color:var(--blue)}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+canvas.sig{width:100%;height:120px;border:1px dashed #9aa6b8;border-radius:10px;background:#fffef6;display:block;margin-top:4px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--navy);text-decoration:none;display:inline-block}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.cta{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:12.5px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:20;max-width:90%}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#e60027"><meta name="apple-mobile-web-app-title" content="Moduli SAT"><script src="pratica.js"></script>
+</head>
+<body>
+<header><div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; MOD 08.2 - Rev. 12/2026</div>
+<div class="hd"><a class="btn" href="./" style="white-space:nowrap;padding:7px 12px">← Moduli</a><img src="logo.png" alt="Bosch"><h1>Candidatura corsi di formazione<small>Un modulo per ogni tecnico · invio a BHC Service</small></h1><span class="pill" id="pill"></span></div></header>
+<main>
+<div class="info" style="margin-bottom:14px">BHC organizza i corsi tecnici Hitachi per prodotto e livello. Il SAT candida il tecnico ai corsi che gli interessano e indica da quale livello parte: BHC propone il corso giusto e conferma data e sede. <b>La candidatura non garantisce il posto.</b></div>
+<section class="card"><h2>Dati del SAT / partner</h2><div class="body"><div class="grid" id="g_sat"></div><p class="note">Si compilano dall'anagrafica SAT del dispositivo (home → scheda in alto).</p></div></section>
+<section class="card"><h2>Dati del tecnico</h2><div class="body"><div class="grid" id="g_tec"></div></div></section>
+<section class="card"><h2>Corsi di interesse per prodotto</h2><div class="body"><div id="corsi"></div><div class="grid" style="margin-top:12px" id="g_pref"></div></div></section>
+<section class="card"><h2>Livello di formazione tecnica (autovalutazione)</h2><div class="body"><p class="note" style="margin-top:0">Serve solo a proporre il corso adatto, non è un esame. <b>Base</b>: lavora con supervisione · <b>Intermedio</b>: da solo su impianti standard · <b>Avanzato</b>: diagnosi e messa in servizio di impianti complessi · <b>Esperto</b>: forma altri tecnici.</p><div id="liv"></div></div></section>
+<section class="card"><h2>Corsi Hitachi già frequentati</h2><div class="body"><div id="prev"></div><label style="margin-top:10px">Note aggiuntive<textarea data-k="note"></textarea></label></div></section>
+<section class="card"><h2>Informativa privacy e consensi del tecnico</h2><div class="body">
+<div class="priv"><b>Titolare:</b> Bosch Home Comfort Cooling and Heating SAS (BHC), sede secondaria in Italia Via M.A. Colonna 35, 20149 Milano - DPO: DPO@bosch.com. I dati sono raccolti dal SAT con questo modulo e inviati a service-italia@bosch-hcgroup.com.<br>
+<b>Dati:</b> nome, cellulare, email, ruolo, esperienza, titolo di studio, qualifica elettrica, certificato F-gas, livello dichiarato, corsi di interesse e frequentati, firma. Nessuna categoria particolare di dati.<br>
+<b>Finalità:</b> a) organizzare i corsi (valutazione, iscrizione, convocazione, presenze, attestati) - legittimo interesse e contratto SAT/HPP; b) registro della formazione dei tecnici e verifica dei requisiti (es. F-gas) - obbligo di legge e legittimo interesse; c) inviti a nuovi corsi via email - solo con consenso; d) foto e brevi video durante i corsi - solo con consenso. Per a) e b) il conferimento è necessario per partecipare; c) e d) sono facoltativi e il rifiuto non ha conseguenze.<br>
+<b>Destinatari:</b> Service e formazione BHC, docenti e centri di formazione incaricati, società del gruppo Bosch e fornitori informatici nominati responsabili. Nessuna diffusione.<br>
+<b>Conservazione:</b> candidature non accolte 2 anni; registro corsi e attestati per la durata del rapporto con il partner e 10 anni dopo; consensi fino alla revoca.<br>
+<b>Diritti:</b> accesso, rettifica, cancellazione, limitazione, opposizione, portabilità, revoca del consenso: DPO@bosch.com o https://request.privacy-bosch.com/. Reclamo al Garante privacy (www.garanteprivacy.it).<br>
+Il testo completo è a pagina 3 del PDF.</div>
+<label class="chk"><input type="checkbox" data-k="pr_letta"><span>Dichiaro di aver ricevuto e letto l'informativa e confermo che i dati indicati sono corretti. <b>*</b></span></label>
+<label class="chk"><input type="checkbox" data-k="pr_email"><span>Acconsento a ricevere via email inviti a nuovi corsi e comunicazioni tecniche (facoltativo).</span></label>
+<label class="chk"><input type="checkbox" data-k="pr_foto"><span>Acconsento all'uso di foto e brevi video in cui compaio durante i corsi (facoltativo).</span></label>
+<p class="note">Il tecnico firma personalmente: i consensi facoltativi non possono essere dati dal datore di lavoro al posto del tecnico.</p>
+<div class="sigs">
+ <div class="sigbox"><div class="sigt" style="font-size:12px;font-weight:700">Firma del tecnico *</div><label>Luogo e data<input data-k="data_tec"></label><canvas class="sig" data-sig="firma_tec"></canvas><button class="btn" style="margin-top:6px;padding:5px 10px;font-size:12px" onclick="clearSig('firma_tec')">Cancella firma</button></div>
+ <div class="sigbox"><div class="sigt" style="font-size:12px;font-weight:700">Per il SAT: il responsabile autorizza la partecipazione</div><label>Nome e cognome<input data-k="sat_firmatario"></label><canvas class="sig" data-sig="firma_sat"></canvas><button class="btn" style="margin-top:6px;padding:5px 10px;font-size:12px" onclick="clearSig('firma_sat')">Cancella firma</button></div>
+</div></div></section>
+<section class="card"><h2>PDF e invio</h2><div class="body">
+<div class="cta"><button class="btn pri" onclick="makePDF(true)">Invia a BHC</button><button class="btn" onclick="makePDF(false)">Solo PDF</button><button class="btn" onclick="nuovoTec()">Nuovo tecnico (stesso SAT)</button><button class="btn" onclick="svuota()">Svuota</button></div>
+<p class="note">«Invia a BHC» crea il PDF compilato e prepara la mail per <b>service-italia@bosch-hcgroup.com</b>. Il PDF resta compilabile: si può anche correggere e firmare con Acrobat. Modulo vuoto da stampare: <a href="pdf/MOD-08-2-Candidatura-corsi-formazione.pdf" target="_blank" rel="noopener">MOD 08.2 in PDF</a>.</p>
+</div></section>
+</main>
+<div id="toast"></div>
+<script>
+const MAIL="service-italia@bosch-hcgroup.com",KEY="mod082_formazione_v1";
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+var S={},sig={};
+const SAT=[["sat_rs","Ragione sociale *"],["sat_cod","Codice BHC"],["sat_piva","Partita IVA *"],["sat_citta","Città *"],["sat_prov","Provincia"],["sat_ref","Referente"],["sat_tel","Telefono","tel"],["sat_email","Email *","email"]];
+const TEC=[["tec_nome","Nome e cognome *"],["tec_ruolo","Ruolo",["Tecnico","Responsabile tecnico","Titolare","Apprendista","Ufficio tecnico"]],["tec_anni","Anni di esperienza","num"],["tec_tel","Cellulare *","tel"],["tec_email","Email *","email"],["tec_fgas","Certificato F-gas n°"],["tec_fgas_scad","Scadenza F-gas","date"],["tec_pes","Qualifica elettrica",["Nessuna","PAV","PES","PEI"]],["tec_studio","Titolo di studio",["Licenza media","Qualifica professionale","Diploma tecnico","Laurea"]]];
+const CORSI=[["rac","Climatizzazione residenziale RAC (split, multisplit)"],["ut","Commerciale Utopia / IVX / Primairy"],["vrf","VRF Set Free / air365 Max / Mini Set Free"],["yu","Pompe di calore Yutaki / airH2O"],["ytp","Yutampo / Triple C (acqua calda sanitaria)"],["ch","Chiller Samurai"],["ctrl","Controlli CSNET, gateway BMS, airCloud"],["st","Service Tool e diagnosi guasti"],["ref","Refrigeranti R32 / R290 / R454B: sicurezza e carica"]];
+const AREE=[["idr","Idraulica","circuiti, pompe, vasi, valvole, bilanciamento"],["ele","Elettrico / elettronica","schemi, misure, quadri, schede"],["frigo","Frigorista","circuito frigo, brasatura, vuoto, carica"],["cald","Caldaie / termotecnica","generatori, combustione, ibridi"]];
+const LIV=["Nessuna","Base","Intermedio","Avanzato","Esperto"];
+const REQ=["sat_rs","sat_piva","sat_citta","sat_email","tec_nome","tec_tel","tec_email","pr_letta"];
+function fld([k,l,t]){const v=S[k]??"";if(Array.isArray(t))return`<label>${l}<select data-k="${k}"><option></option>${t.map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select></label>`;
+ return`<label>${l}<input data-k="${k}" value="${esc(v)}"${t==="email"?' type="email" autocapitalize="off"':t==="tel"?' type="tel"':t==="num"?' inputmode="numeric"':t==="date"?' type="date"':""}></label>`}
+function render(){$("#g_sat").innerHTML=SAT.map(fld).join("");$("#g_tec").innerHTML=TEC.map(fld).join("");
+ $("#corsi").innerHTML=CORSI.map(([k,t])=>`<div class="corso${S["c_"+k]?"":" off"}"><input type="checkbox" data-k="c_${k}"${S["c_"+k]?" checked":""}><span>${t}</span><select data-k="c_${k}_liv"><option value="">Livello</option>${["Base","Avanzato","Aggiornamento"].map(o=>`<option${S["c_"+k+"_liv"]===o?" selected":""}>${o}</option>`).join("")}</select><select data-k="c_${k}_pri"><option value="">Priorità</option>${["Alta","Media","Bassa"].map(o=>`<option${S["c_"+k+"_pri"]===o?" selected":""}>${o}</option>`).join("")}</select></div>`).join("");
+ $("#g_pref").innerHTML=fld(["pref_mod","Modalità preferita",["In aula presso BHC","Online","Presso il SAT","Indifferente"]])+fld(["pref_periodo","Periodo preferito"])+`<label style="grid-column:1/-1">Note / esigenze<textarea data-k="pref_note">${esc(S.pref_note||"")}</textarea></label>`;
+ $("#liv").innerHTML=AREE.map(([k,t,d])=>`<div class="liv"><div><b>${t}</b><small>${d}</small></div><select data-k="liv_${k}"><option value="">Livello</option>${LIV.map(o=>`<option${S["liv_"+k]===o?" selected":""}>${o}</option>`).join("")}</select><input data-k="liv_${k}_note" placeholder="corsi, attestati, esperienza" value="${esc(S["liv_"+k+"_note"]||"")}"></div>`).join("");
+ $("#prev").innerHTML=[0,1,2,3].map(i=>`<div class="grid" style="grid-template-columns:1fr 90px 90px;margin-bottom:6px"><input data-k="prev${i}_corso" placeholder="Corso ${i+1}" value="${esc(S["prev"+i+"_corso"]||"")}"><input data-k="prev${i}_anno" placeholder="Anno" inputmode="numeric" value="${esc(S["prev"+i+"_anno"]||"")}"><select data-k="prev${i}_att"><option value="">Attestato</option>${["SI","NO"].map(o=>`<option${S["prev"+i+"_att"]===o?" selected":""}>${o}</option>`).join("")}</select></div>`).join("");
+ document.querySelectorAll("textarea[data-k],input[data-k]:not([type=checkbox])").forEach(e=>{if(e.tagName==="TEXTAREA")e.value=S[e.dataset.k]||""});
+ document.querySelectorAll("input[type=checkbox][data-k]").forEach(e=>e.checked=!!S[e.dataset.k]);
+ ["data_tec","sat_firmatario"].forEach(k=>{const e=$(`[data-k=${k}]`);if(e)e.value=S[k]||""});
+ if(window.initSig)initSig();pill()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,sig}))}catch(e){}pill()}
+function load(){try{const t=JSON.parse(localStorage.getItem(KEY)||"null");if(t){S=t.S||{};sig=t.sig||{}}}catch(e){}}
+document.addEventListener("input",e=>{const t=e.target.closest("[data-k]");if(!t)return;S[t.dataset.k]=t.type==="checkbox"?t.checked:t.value;if(t.type==="checkbox"&&t.closest(".corso"))t.closest(".corso").classList.toggle("off",!t.checked);
+ if(/^c_\w+_(liv|pri)$/.test(t.dataset.k)&&t.value){const k=t.dataset.k.replace(/_(liv|pri)$/,"");if(!S[k]){S[k]=true;const c=$(`[data-k=${k}]`);c.checked=true;c.closest(".corso").classList.remove("off")}}save()});
+document.addEventListener("change",e=>{const t=e.target.closest("select[data-k]");if(t){S[t.dataset.k]=t.value;save()}});
+function missing(){const m=REQ.filter(k=>!S[k]).map(k=>k==="pr_letta"?"presa visione informativa":(SAT.concat(TEC).find(x=>x[0]===k)||[k,k])[1].replace(" *",""));
+ if(!CORSI.some(([k])=>S["c_"+k]))m.push("almeno un corso");if(!sig.firma_tec)m.push("firma del tecnico");return m}
+function pill(){const m=missing().length,p=$("#pill");p.textContent=m?m+" dati mancanti":"Pronto per l'invio";p.className="pill"+(m?"":" ok")}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",4000)}
+function prefill(){let q={};try{q=PR.prof()}catch(e){}const M={sat_rs:"sat",sat_cod:"codice",sat_piva:"piva",sat_citta:"citta",sat_prov:"prov",sat_tel:"tel",sat_email:"email",sat_ref:"tecnico"};let ch=0;for(const k in M)if(!S[k]&&q[M[k]]){S[k]=q[M[k]];ch=1}if(ch)save()}
+function nuovoTec(){if(!confirm("Svuotare i dati del tecnico e tenere quelli del SAT?"))return;const keep={};SAT.forEach(([k])=>keep[k]=S[k]);keep.sat_firmatario=S.sat_firmatario;S=keep;const fs=sig.firma_sat;sig={};if(fs)sig.firma_sat=fs;save();render();scrollTo(0,0)}
+function svuota(){if(!confirm("Svuotare tutto il modulo?"))return;S={};sig={};save();prefill();render()}
+function ld(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>ko(new Error("file mancante: "+src));document.head.appendChild(s)})}
+const WIN=s=>String(s??"").replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x00-\xFFàèéìòù€]/g,"");
+const it=v=>/^\d{4}-\d\d-\d\d$/.test(v||"")?v.split("-").reverse().join("/"):v;
+async function makePDF(send){const m=missing();if(m.length&&!confirm("Mancano: "+m.join(", ")+".\nGenerare comunque il PDF?"))return;
+ try{toast("Preparazione del PDF...");if(!window.PDFLib)await ld("lib/pdf-lib.min.js");window.TPL=window.TPL||{};if(!TPL["082"])await ld("pdf-tpl/082.js");
+  const L=PDFLib,doc=await L.PDFDocument.load(Uint8Array.from(atob(TPL["082"].b64),c=>c.charCodeAt(0))),form=doc.getForm(),font=await doc.embedFont(L.StandardFonts.Helvetica);
+  const get=n=>{try{return form.getField(n)}catch(e){return null}};
+  for(const n in S){const f=get(n),v=S[n];if(!f||v===""||v==null)continue;
+   try{if(f instanceof L.PDFCheckBox){v?f.check():f.uncheck()}else if(f instanceof L.PDFDropdown){const w=WIN(v);if(!f.getOptions().includes(w))f.addOptions([w]);f.select(w)}else if(f instanceof L.PDFTextField){let w=WIN(/scad/.test(n)?it(v):v);f.setText(/email/.test(n)?w:w.toUpperCase())}}catch(e){console.warn(n,e)}}
+  const pages=doc.getPages(),firmati=[];
+  for(const k of["firma_tec","firma_sat"]){const f=get(k);if(!f||!sig[k])continue;const w=f.acroField.getWidgets()[0],r=w.getRectangle(),pr=w.P(),pg=pages.find(p=>pr&&p.ref.toString()===pr.toString())||pages[2];
+   const img=await doc.embedPng(sig[k]),s=Math.min(r.width/img.width,r.height/img.height);pg.drawImage(img,{x:r.x+(r.width-img.width*s)/2,y:r.y+(r.height-img.height*s)/2,width:img.width*s,height:img.height*s});form.removeField(f);firmati.push(k)}
+  doc.setKeywords(["MOD 08.2"].concat(firmati.map(k=>k+"=app")));form.updateFieldAppearances(font);
+  const out=await doc.save(),nm=WIN(S.tec_nome||"tecnico").replace(/[\\/:*?"<>|]/g,"").trim(),sat=WIN(S.sat_rs||"").replace(/[\\/:*?"<>|]/g,"").trim(),fn=`MOD 08.2 - Candidatura corsi - ${nm}${sat?" - "+sat:""}.pdf`,blob=new Blob([out],{type:"application/pdf"});
+  const corsi=CORSI.filter(([k])=>S["c_"+k]).map(([k,t])=>"- "+t+(S["c_"+k+"_liv"]?" ("+S["c_"+k+"_liv"]+")":"")).join("\n");
+  const subj=`MOD 08.2 Candidatura corsi di formazione - ${nm}${sat?" - "+sat:""}`,body=`Buongiorno,\nin allegato la candidatura ai corsi di formazione Hitachi del tecnico ${nm}${sat?" ("+sat+")":""}.\n\nCorsi di interesse:\n${corsi||"-"}\n\nCordiali saluti`;
+  if(send){const file=new File([blob],fn,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[file]})&&"ontouchend" in document){try{await navigator.share({files:[file],title:subj,text:"Da inviare a "+MAIL+"\n\n"+body});toast("Inviare la mail a "+MAIL);return}catch(e){if(e.name==="AbortError")return}}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
+  if(send){setTimeout(()=>{location.href=`mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body+"\n\n(allegare il file "+fn+" appena scaricato)")}`},700);toast("PDF scaricato: allegalo alla mail per "+MAIL)}else toast("PDF creato")}
+ catch(e){console.error(e);alert("Errore nella creazione del PDF: "+e.message)}}
+load();prefill();render();
+</script>
+<script src="firma.js"></script>
+</body>
+</html>

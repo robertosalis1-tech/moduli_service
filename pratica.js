@@ -89,3 +89,26 @@ window.PR={get:get,set:set,prof:prof,profSet:profSet,
   if(m==="011"&&S.cli_nome){var cc=(S.cli_nome+" "+(S.cli_cognome||"")).trim();if(p.cliente!==cc){p.cliente=cc;ch=true}}for(var k in M){var v=S[k],t=M[k];if(v&&typeof v==="string"){if(p[t]!==v){p[t]=v;ch=true}if(FAM[m]&&PK[t]){p.pf=p.pf||{};var pf=p.pf[FAM[m]]=p.pf[FAM[m]]||{};if(pf[t]!==v){pf[t]=v;ch=true}}}}if(ch){p._agg=new Date().toISOString();p._da=m;set(p)}}};
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
+
+// Tecnici del SAT (anagrafica): nei moduli il campo "tecnico" ha il menu dei tecnici; scegliendo il nome
+// si compilano cellulare, email e patentino F-gas del tecnico (dove il modulo ha quei campi).
+(function(){
+var KEY="bhc_profilo_sat_v1";
+function tecnici(){try{var p=JSON.parse(localStorage.getItem(KEY)||"{}"),L=Array.isArray(p.tecnici)?p.tecnici:[];if(!L.length&&p.tecnico)L=[{nome:p.tecnico,tel:p.tec_tel||"",email:p.tec_email||"",fgas:p.fgas_pers||"",scad:p.fgas_scad||"",def:1}];return L}catch(e){return[]}}
+// nome -> campi collegati (stesso modulo)
+var G=[{n:"tecnico_sat",fgas:["sat_patentino"],nome2:["firma_tecnico_sat_nome"]},{n:"sat_tecnico",fgas:["fgas_tec"]},{n:"cmp_tecnico",tel:["cmp_tel"],nome2:["cmp_nome_tecnico"]},{n:"cmp_nome_tecnico"},
+ {n:"v_tec"},{n:"vi_nome_tecnico"},{n:"firma_2_nome"},{n:"fi_sat_nome"},{n:"tec_nome",tel:["tec_tel"],email:["tec_email"],fgas:["tec_fgas"],scad:["tec_fgas_scad"]}];
+function q(k){return document.querySelector('[data-n="'+k+'"],[data-k="'+k+'"]')}
+function put(k,v){var e=q(k);if(!e||v==null||v==="")return;if(e.type==="date"&&/^\d\d\/\d\d\/\d{4}$/.test(v))v=v.split("/").reverse().join("-");if(e.value===v)return;e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}))}
+function dl(){var L=tecnici(),d=document.getElementById("bhc_tecnici");if(!L.length)return null;if(!d){d=document.createElement("datalist");d.id="bhc_tecnici";document.body.appendChild(d)}
+  d.innerHTML=L.map(function(t){return '<option value="'+String(t.nome).replace(/"/g,"&quot;")+'">'+(t.fgas?"F-gas "+t.fgas:"")+'</option>'}).join("");return d}
+function hook(){if(!document.body)return;var d=null;G.forEach(function(g){var e=q(g.n);if(!e||e.tagName!=="INPUT"||e.dataset.tecHook)return;d=d||dl();if(!d)return;e.dataset.tecHook=1;e.setAttribute("list","bhc_tecnici");e.setAttribute("autocomplete","off");
+  if(!e.placeholder)e.placeholder="scegli dal menu o scrivi";
+  var f=function(){var v=e.value.trim().toUpperCase(),t=tecnici().filter(function(x){return String(x.nome).trim().toUpperCase()===v})[0];if(!t)return;
+    (g.tel||[]).forEach(function(k){put(k,t.tel)});(g.email||[]).forEach(function(k){put(k,t.email)});(g.fgas||[]).forEach(function(k){put(k,t.fgas)});(g.scad||[]).forEach(function(k){put(k,t.scad)});(g.nome2||[]).forEach(function(k){put(k,e.value)})};
+  e.addEventListener("change",f);e.addEventListener("input",function(){if(document.querySelector('#bhc_tecnici option[value="'+e.value.replace(/"/g,'\\"')+'"]'))f()})})}
+var mo=new MutationObserver(function(){clearTimeout(mo._t);mo._t=setTimeout(hook,150)});
+function start(){hook();mo.observe(document.body,{childList:true,subtree:true})}
+if(document.readyState!=="loading")start();else document.addEventListener("DOMContentLoaded",start);
+if(window.PR)PR.tecnici=tecnici;
+})();

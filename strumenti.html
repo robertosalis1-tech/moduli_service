@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strumenti tascabili SAT</title>
+<style>
+:root{--red:#e60027;--navy:#1f2b45;--blue:#3d7ab8;--mut:#667085;--line:#d5dce7;--bg:#f3f5f8;--fld:#fff8c4;--ok:#16794a;--okbg:#ddf3e6;--warn:#a86400;--warnbg:#fff1d6;--ko:#c00;--kobg:#ffe1e1}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:#fff;box-shadow:0 1px 4px #0002;position:sticky;top:0;z-index:5}
+.band{background:var(--red);color:#fff;font-size:12px;padding:4px 16px}
+.hd{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.hd img{height:24px}.hd h1{font-size:17px;margin:0;flex:1}.hd h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+nav{max-width:900px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}
+nav a{flex:0 0 auto;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:13px;color:var(--navy);text-decoration:none;background:#fff;white-space:nowrap}
+nav a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+main{max-width:900px;margin:auto;padding:14px 16px 70px}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0001;margin:0 0 14px;overflow:hidden}
+.card>h2{margin:0;padding:9px 14px;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em;background:var(--blue);color:#fff}
+.body{padding:12px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+label{display:block;font-size:12px;font-weight:600}
+input,select{width:100%;margin-top:3px;padding:9px 10px;border:1px solid #c9d2df;border-radius:8px;font:inherit;background:var(--fld)}
+.out{background:var(--okbg);border:1px solid #bfe3cc;border-radius:8px;padding:8px 10px;min-height:38px;margin-top:3px;font-weight:700}
+.out.w{background:var(--warnbg);border-color:#f3d39a;color:var(--warn)}.out.k{background:var(--kobg);border-color:#f0a3a3;color:var(--ko)}
+.big{font-size:22px}
+.note{font-size:12.5px;color:var(--mut)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--navy);text-decoration:none;display:inline-block}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 6px;border-bottom:1px solid #eef1f5;text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.tot{font-size:20px;font-weight:800;text-align:right;padding:10px 0}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.p{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.p .a{font-size:12px;font-weight:700;color:#fff;background:var(--navy);border-radius:10px;padding:2px 8px;display:inline-block;margin:0 4px 4px 0}
+.p b{font-size:16px;display:block}.p small{color:var(--mut)}
+.p .cta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.p .cta a{flex:1;text-align:center;padding:7px 8px;font-size:13px}
+.sec{display:none}.sec.on{display:block}
+.x{border:0;background:none;color:var(--ko);font-size:18px;cursor:pointer}
+@media(max-width:560px){td{padding:5px 3px}.hide-s{display:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#e60027"><meta name="apple-mobile-web-app-title" content="Moduli SAT">
+</head>
+<body>
+<header><div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Strumenti per i SAT</div>
+<div class="hd"><a class="btn" href="./" style="white-space:nowrap">← Moduli</a><img src="logo.png" alt="Hitachi"><h1>Strumenti tascabili<small>Calcoli rapidi in cantiere e in ufficio</small></h1></div>
+<nav id="nav"><a href="#frigo">Pressioni e temperature</a><a href="#elettrico">Elettrico</a><a href="#idraulica">Portata acqua</a><a href="#conversioni">Conversioni</a><a href="#fgas">F-gas CO₂ eq</a><a href="#rimborso">Rimborso garanzia</a><a href="#contatti">Chi contattare</a></nav></header>
+<main>
+
+<div class="sec" id="s_frigo">
+<section class="card"><h2>Surriscaldamento e sottoraffreddamento</h2><div class="body">
+ <div class="grid">
+  <label>Refrigerante<select id="gas"><option>R32</option><option>R410A</option><option>R290</option><option>R134a</option><option>R454B</option><option>R407C</option></select></label>
+ </div>
+ <div class="grid" style="margin-top:10px">
+  <label>Bassa pressione (bar relativi)<input id="pb" type="number" step="0.1" inputmode="decimal"></label>
+  <label>T aspirazione (°C)<input id="tasp" type="number" step="0.1" inputmode="decimal"></label>
+  <label>T evaporazione (rugiada)<div class="out" id="tev">–</div></label>
+  <label>Surriscaldamento<div class="out big" id="sh">–</div></label>
+ </div>
+ <div class="grid" style="margin-top:10px">
+  <label>Alta pressione (bar relativi)<input id="pa" type="number" step="0.1" inputmode="decimal"></label>
+  <label>T linea liquido (°C)<input id="tliq" type="number" step="0.1" inputmode="decimal"></label>
+  <label>T condensazione (bolla)<div class="out" id="tcd">–</div></label>
+  <label>Sottoraffreddamento<div class="out big" id="sc">–</div></label>
+ </div>
+ <p class="note">Pressioni relative lette sul manometro. Per le miscele con glide (R407C, R454B, in misura minima R410A) il surriscaldamento si calcola sulla temperatura di rugiada e il sottoraffreddamento su quella di bolla. Valori indicativi in funzionamento stabile: SH 3–8 K e SC 3–8 K salvo diverse indicazioni del service manual.</p>
+</div></section>
+<section class="card"><h2>Pressione ↔ temperatura di saturazione</h2><div class="body"><div class="grid">
+  <label>Temperatura (°C)<input id="tt" type="number" step="0.5" inputmode="decimal"></label>
+  <label>Pressione bolla / rugiada<div class="out" id="tp">–</div></label>
+  <label>Pressione (bar relativi)<input id="pp" type="number" step="0.1" inputmode="decimal"></label>
+  <label>T bolla / rugiada<div class="out" id="pt">–</div></label>
+ </div><p class="note">Tabelle calcolate da -40 a +65 °C (equazioni di stato CoolProp). Pressione atmosferica 1,013 bar.</p></div></section>
+</div>
+
+<div class="sec" id="s_elettrico">
+<section class="card"><h2>Squilibrio di tensioni e correnti (trifase)</h2><div class="body">
+ <div class="grid"><label>V L1-L2<input id="v1" type="number" inputmode="decimal"></label><label>V L2-L3<input id="v2" type="number" inputmode="decimal"></label><label>V L3-L1<input id="v3" type="number" inputmode="decimal"></label><label>Squilibrio tensioni<div class="out big" id="sv">–</div></label></div>
+ <div class="grid" style="margin-top:10px"><label>I L1<input id="i1" type="number" inputmode="decimal"></label><label>I L2<input id="i2" type="number" inputmode="decimal"></label><label>I L3<input id="i3" type="number" inputmode="decimal"></label><label>Squilibrio correnti<div class="out big" id="si">–</div></label></div>
+ <p class="note">Squilibrio = massimo scostamento dalla media / media. Tensioni: OK fino al 2%, al limite fino al 3%. Correnti: fino al 10%.</p>
+</div></section>
+<section class="card"><h2>Potenza assorbita</h2><div class="body"><div class="grid">
+ <label>Alimentazione<select id="ph"><option value="3">Trifase</option><option value="1">Monofase</option></select></label>
+ <label>Tensione (V)<input id="pv" type="number" value="400" inputmode="decimal"></label><label>Corrente (A)<input id="pi" type="number" inputmode="decimal"></label><label>cos φ<input id="pf" type="number" step="0.01" value="0.95" inputmode="decimal"></label>
+ <label>Potenza<div class="out big" id="pw">–</div></label></div></div></section>
+<section class="card"><h2>Resistenza di terminazione H-LINK</h2><div class="body"><p style="margin:0">A unità spente, tra i morsetti 1-2 dell'H-LINK: circa <b>75 Ω</b> con due resistenze terminali attive (150 Ω in parallelo); circa <b>150 Ω</b> con una sola; valori molto bassi = corto o troppe terminazioni; aperto = linea interrotta.</p></div></section>
+</div>
+
+<div class="sec" id="s_idraulica">
+<section class="card"><h2>Portata d'acqua da potenza e salto termico</h2><div class="body"><div class="grid">
+ <label>Fluido<select id="fl"><option value="1">Acqua</option><option value="1.04">Glicole 20%</option><option value="1.08">Glicole 30%</option><option value="1.13">Glicole 40%</option></select></label>
+ <label>Potenza (kW)<input id="kw" type="number" inputmode="decimal"></label><label>ΔT mandata-ritorno (K)<input id="dt" type="number" value="5" inputmode="decimal"></label>
+ <label>Portata<div class="out big" id="qf">–</div></label></div>
+ <div class="grid" style="margin-top:10px"><label>Portata misurata (m³/h)<input id="q2" type="number" inputmode="decimal"></label><label>ΔT misurato (K)<input id="dt2" type="number" inputmode="decimal"></label><label>Potenza scambiata<div class="out big" id="kw2">–</div></label></div>
+ <p class="note">Portata [m³/h] = kW / (1,163 × ΔT) per l'acqua; il glicole richiede circa il 4–13% di portata in più. Per pompe di calore il ΔT tipico è 5 K: verificare la portata minima del modello nel manuale.</p></div></section>
+</div>
+
+<div class="sec" id="s_conversioni">
+<section class="card"><h2>Pressione</h2><div class="body"><div class="grid"><label>bar<input data-u="p" data-f="1" type="number" inputmode="decimal"></label><label>psi<input data-u="p" data-f="14.5038" type="number" inputmode="decimal"></label><label>MPa<input data-u="p" data-f="0.1" type="number" inputmode="decimal"></label><label>kPa<input data-u="p" data-f="100" type="number" inputmode="decimal"></label></div></div></section>
+<section class="card"><h2>Temperatura</h2><div class="body"><div class="grid"><label>°C<input id="cc" type="number" inputmode="decimal"></label><label>°F<input id="ff" type="number" inputmode="decimal"></label><label>K<input id="kk" type="number" inputmode="decimal"></label></div></div></section>
+<section class="card"><h2>Potenza</h2><div class="body"><div class="grid"><label>kW<input data-u="w" data-f="1" type="number" inputmode="decimal"></label><label>BTU/h<input data-u="w" data-f="3412.14" type="number" inputmode="decimal"></label><label>kcal/h<input data-u="w" data-f="859.845" type="number" inputmode="decimal"></label><label>TR (tonnellate frigo)<input data-u="w" data-f="0.284345" type="number" inputmode="decimal"></label><label>HP Hitachi (indicativo)<input data-u="w" data-f="0.357" type="number" inputmode="decimal"></label></div><p class="note">HP Hitachi: valore commerciale indicativo (1 HP ≈ 2,8 kW in freddo).</p></div></section>
+</div>
+
+<div class="sec" id="s_fgas">
+<section class="card"><h2>Tonnellate di CO₂ equivalente</h2><div class="body"><div class="grid">
+ <label>Refrigerante<select id="gw"><option value="675">R32 (675)</option><option value="2088">R410A (2088)</option><option value="465">R454B (465)</option><option value="1430">R134a (1430)</option><option value="1774">R407C (1774)</option><option value="0.02">R290 (0,02)</option></select></label>
+ <label>Carica totale (kg)<input id="kg" type="number" step="0.01" inputmode="decimal"></label>
+ <label>CO₂ equivalente<div class="out big" id="co">–</div></label></div>
+ <div class="out" id="fq" style="margin-top:10px;font-weight:600">–</div>
+ <p class="note">GWP100 degli allegati del Regolamento (UE) 2024/573. Controllo perdite per apparecchiature fisse: da 5 t CO₂ eq ogni 12 mesi (24 con sistema di rilevamento perdite), da 50 t ogni 6 mesi (12), da 500 t ogni 3 mesi (6); apparecchiature ermeticamente sigillate sotto 10 t escluse. Verificare sempre il testo vigente e il registro F-gas.</p></div></section>
+</div>
+
+<div class="sec" id="s_rimborso">
+<section class="card"><h2>Rimborso garanzia RAC (Allegato I – 2026)</h2><div class="body">
+ <div class="grid"><label>Uscita<select id="usc"><option value="50">Attivazione cliente (solo diagnosi) – 50 €</option><option value="70">Attivazione cliente con risoluzione del guasto – 70 €</option><option value="50">Seconda uscita di riparazione – 50 €</option><option value="30">Uscita successiva alla seconda (autorizzata) – 30 €</option><option value="0">Nessuna uscita</option></select></label>
+ <label>Tipo di unità<select id="un"><option value="0">Unità esterna RAC / RAM</option><option value="1">Interna a parete (RAK, RAS)</option><option value="2">Interna a pavimento (RAF)</option><option value="3">Interna cassetta (RAI)</option><option value="4">Interna canalizzabile (RAD)</option></select></label></div>
+ <div class="grid" style="margin-top:10px"><label>Parte / intervento<select id="part"></select></label><label>Importo<div class="out" id="pim">–</div></label><label>&nbsp;<button class="btn pri" style="width:100%;margin-top:3px" onclick="addRow()">Aggiungi</button></label></div>
+ <table style="margin-top:10px"><thead><tr><th>Voce</th><th class="hide-s">Unità</th><th class="r">€</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="grid"><label>Refrigerante / azoto a consuntivo (€)<input id="cons" type="number" inputmode="decimal"></label></div>
+ <div class="tot" id="totR">Totale 0,00 €</div>
+ <p class="note">Uscite oltre 100 km: contattare Hitachi. L'uscita comprende chilometri e tempi di trasferimento. "–" = voce non applicabile a quel tipo di unità.</p>
+ <button class="btn" onclick="copyR('R')">Copia riepilogo</button>
+</div></section>
+<section class="card"><h2>Rimborso garanzia pompe di calore e VRF</h2><div class="body">
+ <div class="grid"><label>Ore tecnico frigorista (28 €/h)<input id="ht" type="number" step="0.25" inputmode="decimal"></label><label>Ore aiutante (22 €/h)<input id="ha" type="number" step="0.25" inputmode="decimal"></label><label>Km (0,50 €/km)<input id="km" type="number" inputmode="decimal"></label><label>Pasti tecnico + aiutante (18 €)<input id="pa2" type="number" inputmode="numeric"></label><label>Refrigerante / azoto a consuntivo (€)<input id="cons2" type="number" inputmode="decimal"></label></div>
+ <div class="tot" id="totP">Totale 0,00 €</div>
+ <p class="note" id="pastoN">Il pasto è riconosciuto solo per una giornata di lavoro di almeno 8 ore.</p>
+ <button class="btn" onclick="copyR('P')">Copia riepilogo</button>
+</div></section>
+<p class="note">Importi IVA esclusa, dall'Allegato I – Tariffe Garanzia RAC e PAC 2026 del contratto SAT. In caso di differenze fa fede il contratto in vigore.</p>
+</div>
+
+<div class="sec" id="s_contatti">
+<section class="card"><h2>Chi contattare in Bosch Home Comfort</h2><div class="body">
+ <label style="margin-bottom:10px">Cerca per prodotto o argomento<input id="cq" placeholder="es. Yutaki, ricambi, portale, fattura, BMS"></label>
+ <div class="ppl" id="ppl"></div>
+ <p class="note" style="margin-top:12px">Casella generale Service: <a href="mailto:service-italia@bosch-hcgroup.com">service-italia@bosch-hcgroup.com</a>. Per i codici di allarme non presenti nell'app: <a href="https://aircloud-alarmcode.hitachiaircon.com/it/language" target="_blank" rel="noopener">airCloud Alarm Code</a>.</p>
+</div></section>
+</div>
+</main>
+<script>
+const PT={"t0":-40,"t1":65,"R32":{"b":[0.76,0.84,0.93,1.02,1.11,1.2,1.3,1.4,1.5,1.61,1.72,1.84,1.95,2.08,2.2,2.33,2.47,2.6,2.75,2.89,3.04,3.2,3.36,3.52,3.69,3.87,4.05,4.23,4.42,4.61,4.81,5.02,5.23,5.44,5.67,5.89,6.13,6.36,6.61,6.86,7.12,7.38,7.65,7.93,8.21,8.5,8.8,9.1,9.41,9.73,10.06,10.39,10.73,11.08,11.43,11.79,12.17,12.55,12.93,13.33,13.73,14.14,14.57,15.0,15.44,15.88,16.34,16.81,17.28,17.77,18.26,18.77,19.28,19.81,20.34,20.89,21.44,22.01,22.58,23.17,23.77,24.38,25.0,25.63,26.28,26.93,27.6,28.28,28.98,29.68,30.4,31.13,31.87,32.63,33.4,34.19,34.98,35.8,36.62,37.46,38.32,39.19,40.08,40.98,41.9,42.83]},"R410A":{"b":[0.74,0.82,0.91,0.99,1.08,1.18,1.27,1.37,1.47,1.58,1.69,1.8,1.92,2.04,2.16,2.29,2.42,2.56,2.7,2.84,2.99,3.15,3.3,3.47,3.63,3.8,3.98,4.16,4.35,4.54,4.73,4.93,5.14,5.35,5.57,5.79,6.02,6.26,6.5,6.74,6.99,7.25,7.52,7.79,8.06,8.35,8.64,8.94,9.24,9.55,9.87,10.19,10.53,10.87,11.21,11.57,11.93,12.3,12.68,13.07,13.46,13.86,14.27,14.69,15.12,15.56,16.0,16.46,16.92,17.4,17.88,18.37,18.87,19.38,19.9,20.43,20.97,21.53,22.09,22.66,23.24,23.84,24.44,25.06,25.69,26.32,26.97,27.64,28.31,29.0,29.7,30.41,31.13,31.87,32.62,33.39,34.16,34.95,35.76,36.58,37.41,38.26,39.13,40.01,40.9,41.81],"d":[0.74,0.82,0.9,0.99,1.08,1.17,1.26,1.36,1.47,1.57,1.68,1.79,1.91,2.03,2.15,2.28,2.41,2.55,2.69,2.83,2.98,3.13,3.29,3.45,3.62,3.79,3.96,4.14,4.33,4.52,4.71,4.91,5.12,5.33,5.55,5.77,6.0,6.23,6.47,6.72,6.97,7.23,7.49,7.76,8.04,8.32,8.61,8.9,9.21,9.52,9.83,10.16,10.49,10.83,11.18,11.53,11.89,12.26,12.64,13.02,13.42,13.82,14.23,14.65,15.07,15.51,15.95,16.41,16.87,17.34,17.82,18.31,18.81,19.32,19.84,20.37,20.91,21.46,22.02,22.59,23.17,23.77,24.37,24.98,25.61,26.25,26.9,27.56,28.23,28.92,29.62,30.33,31.05,31.79,32.54,33.3,34.08,34.87,35.68,36.5,37.34,38.19,39.05,39.94,40.83,41.75]},"R290":{"b":[0.1,0.15,0.2,0.25,0.3,0.36,0.42,0.48,0.54,0.6,0.67,0.73,0.8,0.87,0.95,1.02,1.1,1.18,1.26,1.35,1.43,1.52,1.61,1.71,1.8,1.9,2.0,2.11,2.22,2.33,2.44,2.56,2.67,2.8,2.92,3.05,3.18,3.31,3.45,3.59,3.73,3.88,4.03,4.18,4.34,4.5,4.66,4.83,5.0,5.17,5.35,5.53,5.72,5.91,6.1,6.3,6.5,6.71,6.92,7.13,7.35,7.57,7.8,8.03,8.27,8.51,8.75,9.0,9.26,9.51,9.78,10.04,10.32,10.6,10.88,11.17,11.46,11.76,12.06,12.37,12.68,13.0,13.32,13.65,13.99,14.33,14.68,15.03,15.39,15.75,16.12,16.5,16.88,17.26,17.66,18.06,18.46,18.88,19.3,19.72,20.15,20.59,21.04,21.49,21.95,22.42]},"R134a":{"b":[-0.5,-0.47,-0.45,-0.42,-0.38,-0.35,-0.32,-0.28,-0.25,-0.21,-0.17,-0.13,-0.09,-0.04,0.0,0.05,0.1,0.15,0.2,0.26,0.31,0.37,0.43,0.5,0.56,0.63,0.69,0.77,0.84,0.91,0.99,1.07,1.16,1.24,1.33,1.42,1.51,1.61,1.71,1.81,1.91,2.02,2.13,2.25,2.36,2.48,2.61,2.73,2.86,3.0,3.13,3.27,3.42,3.56,3.72,3.87,4.03,4.19,4.36,4.53,4.7,4.88,5.07,5.25,5.44,5.64,5.84,6.05,6.26,6.47,6.69,6.91,7.14,7.37,7.61,7.86,8.11,8.36,8.62,8.88,9.15,9.43,9.71,10.0,10.29,10.59,10.89,11.2,11.52,11.84,12.17,12.5,12.84,13.19,13.54,13.9,14.27,14.64,15.02,15.41,15.8,16.21,16.61,17.03,17.45,17.88]},"R454B":{"b":[0.68,0.75,0.83,0.92,1.0,1.09,1.19,1.28,1.38,1.48,1.59,1.69,1.81,1.92,2.04,2.16,2.29,2.42,2.55,2.69,2.83,2.98,3.13,3.29,3.45,3.61,3.78,3.95,4.13,4.31,4.5,4.69,4.89,5.09,5.3,5.51,5.73,5.96,6.18,6.42,6.66,6.91,7.16,7.42,7.68,7.96,8.23,8.52,8.81,9.1,9.41,9.72,10.04,10.36,10.69,11.03,11.38,11.73,12.09,12.46,12.83,13.22,13.61,14.01,14.41,14.83,15.25,15.69,16.13,16.58,17.04,17.5,17.98,18.46,18.96,19.46,19.97,20.5,21.03,21.57,22.12,22.69,23.26,23.84,24.43,25.04,25.65,26.27,26.91,27.56,28.21,28.88,29.56,30.26,30.96,31.68,32.41,null,null,34.67,35.44,36.23,37.04,37.86,null,38.69,39.53],"d":[0.58,0.66,0.73,0.81,0.89,0.98,1.07,1.16,1.25,1.35,1.45,1.55,1.66,1.77,1.88,2.0,2.12,2.25,2.37,2.51,2.64,2.78,2.93,3.07,3.23,3.38,3.54,3.71,3.88,4.06,4.24,4.42,4.61,4.8,5.0,5.21,5.42,5.63,5.85,6.08,6.31,6.55,6.79,7.04,7.3,7.56,7.82,8.1,8.38,8.66,8.96,9.26,9.56,9.88,10.2,10.52,10.86,11.2,11.55,11.9,12.27,12.64,13.02,13.41,13.8,14.2,14.62,15.04,15.46,15.9,16.35,16.8,17.27,17.74,18.22,18.71,19.21,19.72,20.24,20.77,21.31,21.86,22.43,23.0,23.58,24.17,24.78,25.39,26.02,26.65,27.3,27.97,28.64,29.32,30.02,30.73,31.46,null,null,33.71,34.49,35.28,36.09,null,37.74,38.6]},"R407C":{"b":[0.19,0.25,0.3,0.37,0.43,0.49,0.56,0.63,0.71,0.78,0.86,0.94,1.02,1.11,1.19,1.29,1.38,1.48,1.58,1.68,1.79,1.9,2.01,2.12,2.24,2.37,2.49,2.62,2.76,2.89,3.03,3.18,3.33,3.48,3.64,3.8,3.96,4.13,4.31,4.48,4.67,4.85,5.04,5.24,5.44,5.65,5.86,6.07,6.29,6.52,6.75,6.99,7.23,7.48,7.73,7.99,8.25,8.52,8.79,9.08,9.36,9.66,9.95,10.26,10.57,10.89,11.21,11.54,11.88,12.23,12.58,12.93,13.3,13.67,14.05,14.44,14.83,15.23,15.64,16.05,16.48,16.91,17.34,17.79,18.25,18.71,19.18,19.66,20.15,20.64,21.15,21.66,22.18,22.71,23.25,23.8,24.36,24.92,25.5,26.09,26.68,27.29,27.9,28.53,29.16,29.81],"d":[-0.16,-0.11,-0.07,-0.02,0.03,0.08,0.14,0.19,0.25,0.31,0.37,0.44,0.51,0.58,0.65,0.72,0.8,0.88,0.96,1.05,1.13,1.22,1.32,1.42,1.52,1.62,1.73,1.84,1.95,2.06,2.18,2.31,2.44,2.57,2.7,2.84,2.98,3.13,3.28,3.43,3.59,3.76,3.93,4.1,4.27,4.46,4.64,4.83,5.03,5.23,5.44,5.65,5.86,6.08,6.31,6.54,6.78,7.02,7.27,7.53,7.79,8.06,8.33,8.61,8.89,9.19,9.48,9.79,10.1,10.42,10.74,11.08,11.42,11.76,12.12,12.48,12.85,13.22,13.61,14.0,14.4,14.81,15.22,15.65,16.08,16.52,16.97,17.43,17.9,18.38,18.86,19.36,19.86,20.38,20.9,21.44,21.99,22.54,23.11,23.68,24.27,24.87,25.48,26.1,26.74,27.39]}};
+const $=s=>document.querySelector(s),N=v=>{v=String(v==null?"":v).replace(",",".");return v===""?NaN:+v},F=(x,d=1)=>isFinite(x)?x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d}):"–",E=x=>F(x,2)+" €";
+// ---------- navigazione
+function route(){const h=(location.hash||"#frigo").slice(1);document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="s_"+h));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));if(!document.querySelector(".sec.on"))$("#s_frigo").classList.add("on")}
+addEventListener("hashchange",route);route();
+// ---------- P/T
+function tab(g,k){const t=PT[g];return t[k]||t.b}
+function p2t(g,p,k){const a=tab(g,k);if(!isFinite(p))return NaN;for(let i=0;i<a.length-1;i++){if(a[i]==null||a[i+1]==null)continue;if(p>=a[i]&&p<=a[i+1])return PT.t0+i+(p-a[i])/(a[i+1]-a[i])}return NaN}
+function t2p(g,t,k){const a=tab(g,k),x=t-PT.t0,i=Math.floor(x);if(!isFinite(t)||i<0||i>=a.length-1)return NaN;return a[i]+(a[i+1]-a[i])*(x-i)}
+function cls(el,v,lo,hi){el.className="out big"+(isFinite(v)?(v<lo||v>hi?" w":""):"")}
+function frigo(){const g=$("#gas").value,pb=N($("#pb").value),pa=N($("#pa").value),ta=N($("#tasp").value),tl=N($("#tliq").value);
+ const te=p2t(g,pb,"d"),tc=p2t(g,pa,"b");$("#tev").textContent=isFinite(te)?F(te)+" °C":"–";$("#tcd").textContent=isFinite(tc)?F(tc)+" °C":"–";
+ const sh=ta-te,sc=tc-tl;$("#sh").textContent=isFinite(sh)?F(sh)+" K":"–";$("#sc").textContent=isFinite(sc)?F(sc)+" K":"–";cls($("#sh"),sh,2,12);cls($("#sc"),sc,2,12);
+ const t=N($("#tt").value),b=t2p(g,t,"b"),d=t2p(g,t,"d");$("#tp").textContent=isFinite(b)?(PT[g].d?F(b,2)+" / "+F(d,2):F(b,2))+" bar":"–";
+ const p=N($("#pp").value),tb=p2t(g,p,"b"),td=p2t(g,p,"d");$("#pt").textContent=isFinite(tb)?(PT[g].d?F(tb)+" / "+F(td):F(tb))+" °C":"–"}
+["gas","pb","pa","tasp","tliq","tt","pp"].forEach(i=>$("#"+i).addEventListener("input",frigo));
+// ---------- elettrico
+function sq(a){a=a.filter(isFinite);if(a.length<3)return NaN;const m=a.reduce((x,y)=>x+y)/3;return Math.max(...a.map(x=>Math.abs(x-m)))/m*100}
+function ele(){const sv=sq([N($("#v1").value),N($("#v2").value),N($("#v3").value)]),si=sq([N($("#i1").value),N($("#i2").value),N($("#i3").value)]);
+ $("#sv").textContent=isFinite(sv)?F(sv)+" %"+(sv<=2?" · OK":sv<=3?" · al limite":" · NON OK"):"–";$("#sv").className="out big"+(isFinite(sv)?(sv>3?" k":sv>2?" w":""):"");
+ $("#si").textContent=isFinite(si)?F(si)+" %"+(si<=10?" · OK":" · NON OK"):"–";$("#si").className="out big"+(isFinite(si)&&si>10?" k":"");
+ const ph=+$("#ph").value,w=(ph===3?Math.sqrt(3):1)*N($("#pv").value)*N($("#pi").value)*N($("#pf").value)/1000;$("#pw").textContent=isFinite(w)?F(w,2)+" kW":"–"}
+["v1","v2","v3","i1","i2","i3","ph","pv","pi","pf"].forEach(i=>$("#"+i).addEventListener("input",ele));
+$("#ph").addEventListener("change",()=>{$("#pv").value=$("#ph").value==="3"?400:230;ele()});
+// ---------- idraulica
+function idr(){const f=+$("#fl").value,q=N($("#kw").value)/(1.163*N($("#dt").value))*f;$("#qf").textContent=isFinite(q)&&q>0?F(q,2)+" m³/h · "+F(q*1000/60,1)+" l/min":"–";
+ const k=1.163*N($("#q2").value)*N($("#dt2").value)/f;$("#kw2").textContent=isFinite(k)?F(k,1)+" kW":"–"}
+["fl","kw","dt","q2","dt2"].forEach(i=>$("#"+i).addEventListener("input",idr));
+// ---------- conversioni
+document.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("input",()=>{const v=N(el.value)/+el.dataset.f;document.querySelectorAll(`[data-u="${el.dataset.u}"]`).forEach(o=>{if(o!==el)o.value=isFinite(v)?+(v*o.dataset.f).toFixed(3):""})}));
+$("#cc").oninput=()=>{const c=N($("#cc").value);$("#ff").value=isFinite(c)?+(c*9/5+32).toFixed(2):"";$("#kk").value=isFinite(c)?+(c+273.15).toFixed(2):""};
+$("#ff").oninput=()=>{const c=(N($("#ff").value)-32)*5/9;$("#cc").value=isFinite(c)?+c.toFixed(2):"";$("#kk").value=isFinite(c)?+(c+273.15).toFixed(2):""};
+$("#kk").oninput=()=>{const c=N($("#kk").value)-273.15;$("#cc").value=isFinite(c)?+c.toFixed(2):"";$("#ff").value=isFinite(c)?+(c*9/5+32).toFixed(2):""};
+// ---------- F-gas
+function fg(){const t=N($("#kg").value)*N($("#gw").value)/1000;$("#co").textContent=isFinite(t)?F(t,2)+" t CO₂ eq":"–";
+ $("#fq").textContent=!isFinite(t)?"Inserire la carica totale (di fabbrica + aggiuntiva).":t>=500?"≥ 500 t: controllo perdite ogni 3 mesi (6 con rilevamento perdite); rilevamento perdite obbligatorio.":t>=50?"≥ 50 t: controllo perdite ogni 6 mesi (12 con rilevamento perdite).":t>=5?"≥ 5 t: controllo perdite ogni 12 mesi (24 con rilevamento perdite).":"< 5 t CO₂ eq: nessun controllo periodico perdite obbligatorio per i gas fluorurati (salvo diverse disposizioni)."}
+["kg","gw"].forEach(i=>$("#"+i).addEventListener("input",fg));
+// ---------- rimborso RAC (Allegato I 2026): [voce, intervento, est, parete, pavimento, cassetta, canalizzabile]
+const TAR=[["Bacinella condensa","sost.",null,30,30,30,30],["Batteria alettata","rip.",85,85,85,85,85],["Batteria alettata","sost.",100,85,85,85,85],["Circuito frigo per perdite refrigerante","rip.",50,50,50,50,50],["Circuito frigo per perdite refrigerante","sost.",50,50,50,50,50],["Comando a distanza","sost.",30,30,30,30,30],["Componenti elettrici generici","sost.",30,30,30,30,30],["Compressore","sost.",120,null,null,null,null],["Condensatori elettrici","sost.",30,30,30,30,30],["Connessioni a cartella","rip.",20,20,20,20,20],["Connessioni elettriche","rip.",20,20,20,20,20],["Disturbi elettromagnetici","rilev.",20,20,20,20,20],["Disturbi elettromagnetici","rip.",20,20,20,20,20],["Falsi contatti","rip.",20,20,20,20,20],["Filtri","sost.",null,20,20,20,20],["Galleggiante","sost.",null,null,null,30,35],["Girante ventilatore","rip.",30,30,30,30,30],["Girante ventilatore","sost.",30,30,30,30,30],["Morsettiera","sost.",30,30,30,30,30],["Motore ventilatore","sost.",50,50,50,50,50],["Pannellatura","rip.",25,25,25,25,25],["Pannellatura","sost.",25,25,25,25,25],["Pressostati / trasduttori","sost.",40,null,null,null,null],["Relè / teleruttore","sost.",30,null,null,null,null],["Resistenza elettrica","sost.",30,30,30,30,30],["Riscaldatore carter","sost.",30,null,null,null,null],["Rumorosità","verif.",20,20,20,20,20],["Rumorosità","rip.",20,20,20,20,20],["Scheda ausiliaria","sost.",40,40,40,40,40],["Scheda principale","sost.",40,40,40,40,40],["Silenziatore (muffler)","sost.",85,null,null,null,null],["Software","verif.",30,30,30,30,30],["Software","rip.",30,30,30,30,30],["Solo ricarica","rip.",50,50,50,50,50],["Valvola inversione","sost.",85,null,null,null,null],["Valvola TXV / EXV / organi di laminazione","sost.",85,null,null,null,null]];
+const UN=["U.E. RAC/RAM","Parete","Pavimento","Cassetta","Canalizz."],KR="bhc_rimborso_v1";let R=[];try{R=JSON.parse(localStorage.getItem(KR)||"[]")}catch(e){}
+function parts(){const u=+$("#un").value;$("#part").innerHTML=TAR.map((t,i)=>`<option value="${i}"${t[2+u]==null?" disabled":""}>${t[0]} – ${t[1]}${t[2+u]==null?" (non applicabile)":""}</option>`).join("");const f=TAR.findIndex(t=>t[2+u]!=null);if($("#part").selectedOptions[0].disabled)$("#part").value=f;pim()}
+function pim(){const t=TAR[+$("#part").value],v=t&&t[2+(+$("#un").value)];$("#pim").textContent=v==null?"–":E(v)}
+$("#un").onchange=parts;$("#part").onchange=pim;
+function addRow(){const u=+$("#un").value,t=TAR[+$("#part").value],v=t[2+u];if(v==null)return;R.push({t:t[0]+" ("+t[1]+")",u:UN[u],v});rr()}
+function rr(){try{localStorage.setItem(KR,JSON.stringify(R))}catch(e){}
+ $("#rows").innerHTML=R.map((r,i)=>`<tr><td>${r.t}</td><td class="hide-s">${r.u}</td><td class="r">${E(r.v)}</td><td><button class="x" onclick="R.splice(${i},1);rr()">✕</button></td></tr>`).join("")||'<tr><td colspan="4" class="note">Nessuna voce: scegliere parte e tipo di unità e premere Aggiungi.</td></tr>';tot()}
+function totR(){return(+$("#usc").value)+R.reduce((s,r)=>s+r.v,0)+(N($("#cons").value)||0)}
+function totP(){const ht=N($("#ht").value)||0,ha=N($("#ha").value)||0,km=N($("#km").value)||0,pa=N($("#pa2").value)||0,c=N($("#cons2").value)||0;return{ht,ha,km,pa,c,t:ht*28+ha*22+km*.5+pa*18+c}}
+function tot(){$("#totR").textContent="Totale "+E(totR());const p=totP();$("#totP").textContent="Totale "+E(p.t);$("#pastoN").className="note"+(p.pa&&p.ht<8?" out w":"");}
+["usc","cons","ht","ha","km","pa2","cons2"].forEach(i=>$("#"+i).addEventListener("input",tot));
+async function copyR(k){let t;if(k==="R"){t="Rimborso garanzia RAC (Allegato I 2026)\n"+$("#usc").selectedOptions[0].text+"\n"+R.map(r=>"- "+r.t+" · "+r.u+": "+E(r.v)).join("\n")+(N($("#cons").value)?"\n- Refrigerante/azoto a consuntivo: "+E(N($("#cons").value)):"")+"\nTotale: "+E(totR())}
+ else{const p=totP();t="Rimborso garanzia PdC / VRF (Allegato I 2026)\n- Tecnico: "+F(p.ht,2)+" h × 28 € = "+E(p.ht*28)+"\n- Aiutante: "+F(p.ha,2)+" h × 22 € = "+E(p.ha*22)+"\n- Km: "+F(p.km,0)+" × 0,50 € = "+E(p.km*.5)+"\n- Pasti: "+p.pa+" × 18 € = "+E(p.pa*18)+(p.c?"\n- Refrigerante/azoto a consuntivo: "+E(p.c):"")+"\nTotale: "+E(p.t)}
+ try{await navigator.clipboard.writeText(t);alert("Riepilogo copiato.")}catch(e){prompt("Copiare il riepilogo:",t)}}
+parts();rr();
+// ---------- contatti
+const PPL=[
+ {n:"Edoardo Sforza",r:"Service Product Specialist",a:["VRF","RAC","Chiller"],k:"vrf set free air365 mini set free rac split multi residenziale triple c chiller samurai rcma rhma",m:"edoardo.sforza@bosch-hcgroup.com",t:"+393486682063"},
+ {n:"Giorgio Lentinu",r:"Service Product Specialist",a:["Pompe di calore","Utopia / IVX"],k:"yutaki airh2o pompe di calore yutampo idronico ut utopia ivx commerciale",m:"giorgio.lentinu@bosch-hcgroup.com",t:"+393472766434"},
+ {n:"Roberto Salis",r:"Service Coordinator",a:["Chiller","Service Partner","Legal"],k:"chiller samurai service partner sat contratto legal reclami warranty cost",m:"roberto.salis@bosch-hcgroup.com",t:"+393480034486"},
+ {n:"Matteo Arosio",r:"Pre sales Technical Support",a:["Controlli e BMS"],k:"controlli bms csnet modbus bacnet knx gateway hc-a64 aircloud",m:"matteo.arosio@bosch-hcgroup.com",t:"+393440492692"},
+ {n:"Claudio Viarengo",r:"Customer Care Specialist",a:["Ricambi","Accesso ai portali"],k:"ricambi ordini prodotti finiti portale hi-service accesso password contratti manutenzione",m:"claudio.viarengo@bosch-hcgroup.com",t:"+393427732493"},
+ {n:"Marco Giarda",r:"Service Backoffice",a:["Amministrazione"],k:"amministrazione fatture po ordini d'acquisto pagamenti garanzie avviamenti fornitori",m:"marco.giarda@bosch-hcgroup.com",t:"+393499877423"}];
+function ppl(){const q=$("#cq").value.trim().toLowerCase();$("#ppl").innerHTML=PPL.filter(p=>!q||(p.n+" "+p.r+" "+p.a.join(" ")+" "+p.k).toLowerCase().includes(q)).map(p=>`<div class="p">${p.a.map(a=>`<span class="a">${a}</span>`).join("")}<b>${p.n}</b><small>${p.r}</small><div class="cta"><a class="btn" href="tel:${p.t}">📞 Chiama</a><a class="btn" href="mailto:${p.m}">✉ Email</a></div><small style="display:block;margin-top:6px">${p.m} · ${p.t.replace("+39","+39 ")}</small></div>`).join("")||'<p class="note">Nessun referente trovato: scrivere a service-italia@bosch-hcgroup.com.</p>'}
+$("#cq").addEventListener("input",ppl);ppl();
+</script>
+</body>
+</html>
