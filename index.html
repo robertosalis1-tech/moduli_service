@@ -173,6 +173,17 @@ h2.sez{scroll-margin-top:8px}
 #pratm .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px}#pratm label{font-size:12px;font-weight:600;color:#1f2b45}
 #pratm input{width:100%;margin-top:3px;padding:9px;border:1px solid #c9d2df;border-radius:8px;font:inherit;font-size:16px;background:#fff8c4}
 #pratm .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;position:sticky;bottom:-16px;background:#f3f5f8;padding:10px 0}
+.pk{background:linear-gradient(160deg,#1f2b45,#13203a);color:#fff;border-radius:16px;padding:14px 16px 12px;margin:0 0 12px;box-shadow:0 3px 10px #13203a40}
+.pk .pkh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#b9c4d8}.pk .pkh span{flex:1}
+.pk .pkx{background:#ffffff1f;color:#fff;border:1px solid #ffffff38;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.pk .pkt{display:block;font-size:17px;font-weight:800;margin:4px 0 10px;line-height:1.25}.pk .pkt small{display:block;font-size:12.5px;font-weight:400;color:#b9c4d8;margin-top:2px}
+.pk .pks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.pk .pks div{text-align:center;font-size:11.5px;color:#c9d2e3}.pk .pks i{display:block;height:6px;border-radius:4px;background:#ffffff2e;margin-bottom:6px}
+.pk .pks .ok i{background:#20b26b}.pk .pks .wip i{background:#f5b82e}.pk .pks .ok,.pk .pks .wip{color:#fff;font-weight:600}
+.pk .pkn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;color:#1f2b45;border:0;border-radius:12px;padding:11px 13px;font-size:14px;cursor:pointer;font-family:inherit}
+.pk .pkn b{color:#e60027}.pk .pkn .ar{background:#007bc0;color:#fff;border-radius:6px;width:24px;height:24px;display:grid;place-items:center;font-size:14px;flex:none}.pk .pkn span:nth-child(2){flex:1}
+.pk .pkn.fine b{color:#128a50}.pk .pkn.fine .ar{background:#20b26b}
+.pk .pkb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pk .pkb button{flex:1;min-width:90px;background:transparent;color:#dfe6f2;border:1px solid #ffffff38;border-radius:9px;padding:7px 8px;font-size:12.5px;cursor:pointer;font-family:inherit}
 .pavv{display:flex;gap:10px;align-items:center;background:#fff1d6;border:1px solid #f3c77a;border-left:5px solid #e08a00;border-radius:12px;padding:10px 14px;margin:-4px 0 12px;color:#6b4200;text-decoration:none;font-size:14px}.pavv b{color:#a86400}.pavv span{flex:1}.pavv[hidden]{display:none}
 /* proposta A: tasti separati dallo sfondo, striscia del colore della fase */
 .ph .it{background:#fff;border:1px solid #d5dce7;border-left:5px solid var(--c,#007bc0);box-shadow:0 1px 3px #0000000f}
@@ -187,7 +198,7 @@ h2.sez{scroll-margin-top:8px}
 <body>
 <header>
   <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Rev. 10/2026</div>
-  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2500</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2700</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
 </header>
 <main>
 <div id="imp"></div>
@@ -195,7 +206,10 @@ h2.sez{scroll-margin-top:8px}
 <div class="inst" id="inst" style="display:none"><b>Installa l'app sul telefono</b> (una volta sola):<br><b>iPhone:</b> apri <b>Safari</b> e scrivi l'indirizzo del sito (non dal link della mail: la finestra con la X non permette l'installazione) → tocca <b>···</b> in basso a destra (sugli iPhone più recenti il tasto <b>≡</b> a sinistra dell'indirizzo) → <b>Condividi</b> → scorri e tocca <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. Su iOS meno recenti il tasto <b>Condividi</b> ⎋ è già in basso.<br><b>Android (Chrome):</b> menu ⋮ → <b>Installa app</b>. Poi apri sempre l'app dall'icona: funziona anche senza rete.</div>
 <div id="regbox" style="margin:12px 0 4px"></div>
 
-<div class="pcard" id="pcard"><div class="pci">📁</div><div class="pct"><b>Pratica corrente</b><span id="pcsum">Nessuna pratica in corso</span></div><div class="pcb"><button class="btn pri" onclick="event.stopPropagation();pratApri()">Dati cliente</button><button class="btn" onclick="archSave()">💾 Salva</button><button class="btn" onclick="nuova()">Nuova (svuota)</button><button class="btn" onclick="event.stopPropagation();pratApri(1)">Archivio</button></div></div>
+<div class="pk" id="pcard"><div class="pkh"><span id="pkl">Pratica in corso</span><button class="pkx" onclick="event.stopPropagation();pratApri()">Dati cliente ✎</button></div>
+<b class="pkt" id="pkt">Nessuna pratica in corso</b><div class="pks" id="pks"></div>
+<button class="pkn" id="pkn" type="button"><span class="ar">➜</span><span id="pknt"></span></button>
+<div class="pkb"><button onclick="archSave()">💾 Salva</button><button onclick="nuova()">🗑 Nuova</button><button onclick="event.stopPropagation();pratApri(1)">Archivio</button></div><span id="pcsum" hidden></span></div>
 <a class="pavv" id="pavv" href="pratiche.html" hidden></a>
 <div data-profcard></div>
 <div class="srch"><span>🔎</span><input id="q" type="search" placeholder="Cerca un modulo: es. Yutaki, danno, 06.1, garanzia" autocomplete="off"></div>
@@ -216,22 +230,22 @@ h2.sez{scroll-margin-top:8px}
       <label class="chk"><input type="radio" name="s_dati" value="pre"> <span><b>Intestata</b> con i dati della pratica corrente <small id="s_prec" style="color:#667085"></small></span></label></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" onclick="sendCL()">Invia</button><button class="btn" onclick="$('#sendp').style.display='none'">Annulla</button></div>
   </div><div class="tip">i &nbsp;Con il link web l'installatore compila la check list nel browser, firma a video e preme <b>Invia al SAT</b>: arriva una mail con il PDF firmato e il link per caricare i dati nell'app. I dati viaggiano solo dentro le email: l'app non li invia a nessun sito (GitHub ospita solo le pagine vuote).</div></div>
-<div id="tpl_pdf"><div class="pdfs"><a href="pdf/MOD-01-1-Check-list-pre-avviamento-Yutaki-airH2O.pdf" target="_blank" rel="noopener">MOD 01.1 - Check list pre-avviamento Yutaki airH2O<span>892 KB</span></a>
-<a href="pdf/MOD-01-3-Cartolina-garanzia-Heating-Solution-airH2O.pdf" target="_blank" rel="noopener">MOD 01.3 - Cartolina garanzia Heating Solution airH2O<span>297 KB</span></a>
-<a href="pdf/MOD-01-4-Cartolina-garanzia-Yutampo-e-Triple-C.pdf" target="_blank" rel="noopener">MOD 01.4 - Cartolina garanzia Yutampo e Triple C<span>234 KB</span></a>
-<a href="pdf/MOD-02-1-Check-list-pre-avviamento-Utopia-Mini-Set-Free.pdf" target="_blank" rel="noopener">MOD 02.1 - Check list pre-avviamento Utopia Mini Set Free<span>462 KB</span></a>
-<a href="pdf/MOD-02-1-Prenotazione-avviamento-Utopia-Mini-Set-Free.pdf" target="_blank" rel="noopener">MOD 02.1 - Prenotazione avviamento Utopia Mini Set Free (facoltativa)<span>462 KB</span></a>
-<a href="pdf/MOD-02-4-Cartolina-garanzia-Utopia-e-IVX.pdf" target="_blank" rel="noopener">MOD 02.4 - Cartolina garanzia Utopia e IVX<span>276 KB</span></a>
-<a href="pdf/MOD-03-1-Check-list-pre-avviamento-VRF-Set-Free.pdf" target="_blank" rel="noopener">MOD 03.1 - Check list pre-avviamento VRF Set Free<span>462 KB</span></a>
-<a href="pdf/MOD-03-4-Cartolina-garanzia-VRF-Set-Free.pdf" target="_blank" rel="noopener">MOD 03.4 - Cartolina garanzia VRF Set Free<span>311 KB</span></a>
-<a href="pdf/MOD-04-1-Pre-avviamento-CSNET.pdf" target="_blank" rel="noopener">MOD 04.1 - Pre-avviamento Controlli (check list CSNET / supervisione)<span>900 KB</span></a>
-<a href="pdf/MOD-04-3-Pre-avviamento-gateway-BMS.pdf" target="_blank" rel="noopener">MOD 04.3 - Pre-avviamento gateway BMS (HC-A64MB / HC-A8MB / HC-A16KNX)<span>481 KB</span></a>
-<a href="pdf/MOD-04-2-Modulo-assistenza-airCloud-Home.pdf" target="_blank" rel="noopener">MOD 04.2 - Modulo assistenza airCloud Home<span>86 KB</span></a>
-<a href="pdf/MOD-05-1-Check-list-pre-avviamento-chiller-Samurai.pdf" target="_blank" rel="noopener">MOD 05.1 - Check list pre-avviamento chiller Samurai<span>515 KB</span></a>
-<a href="pdf/MOD-05-3-Cartolina-garanzia-Samurai.pdf" target="_blank" rel="noopener">MOD 05.3 - Cartolina garanzia Samurai<span>299 KB</span></a>
-<a href="pdf/MOD-06-3-Segnalazione-danno-da-trasporto.pdf" target="_blank" rel="noopener">MOD 06.3 - Segnalazione danno da trasporto<span>306 KB</span></a>
-<a href="pdf/MOD-08-1-Aggiornamento-anagrafica-partner.pdf" target="_blank" rel="noopener">MOD 08.1 - Aggiornamento anagrafica partner<span>644 KB</span></a>
-<a href="pdf/MOD-08-2-Candidatura-corsi-formazione.pdf" target="_blank" rel="noopener">MOD 08.2 - Candidatura corsi di formazione<span>188 KB</span></a>
+<div id="tpl_pdf"><div class="pdfs"><a href="pdf/MOD-01-1-Check-list-pre-avviamento-Yutaki-airH2O.pdf" target="_blank" rel="noopener">MOD 01.1 - Check list pre-avviamento Yutaki airH2O<span>935 KB</span></a>
+<a href="pdf/MOD-01-3-Cartolina-garanzia-Heating-Solution-airH2O.pdf" target="_blank" rel="noopener">MOD 01.3 - Cartolina garanzia Heating Solution airH2O<span>500 KB</span></a>
+<a href="pdf/MOD-01-4-Cartolina-garanzia-Yutampo-e-Triple-C.pdf" target="_blank" rel="noopener">MOD 01.4 - Cartolina garanzia Yutampo e Triple C<span>437 KB</span></a>
+<a href="pdf/MOD-02-1-Check-list-pre-avviamento-Utopia-Mini-Set-Free.pdf" target="_blank" rel="noopener">MOD 02.1 - Check list pre-avviamento Utopia Mini Set Free<span>418 KB</span></a>
+<a href="pdf/MOD-02-1-Prenotazione-avviamento-Utopia-Mini-Set-Free.pdf" target="_blank" rel="noopener">MOD 02.1 - Prenotazione avviamento Utopia Mini Set Free (facoltativa)<span>418 KB</span></a>
+<a href="pdf/MOD-02-4-Cartolina-garanzia-Utopia-e-IVX.pdf" target="_blank" rel="noopener">MOD 02.4 - Cartolina garanzia Utopia e IVX<span>479 KB</span></a>
+<a href="pdf/MOD-03-1-Check-list-pre-avviamento-VRF-Set-Free.pdf" target="_blank" rel="noopener">MOD 03.1 - Check list pre-avviamento VRF Set Free<span>418 KB</span></a>
+<a href="pdf/MOD-03-4-Cartolina-garanzia-VRF-Set-Free.pdf" target="_blank" rel="noopener">MOD 03.4 - Cartolina garanzia VRF Set Free<span>514 KB</span></a>
+<a href="pdf/MOD-04-1-Verbale-avviamento-Controlli.pdf" target="_blank" rel="noopener">MOD 04.1 - Verbale avviamento Controlli (CSNET / supervisione)<span>897 KB</span></a>
+<a href="pdf/MOD-04-3-Pre-avviamento-gateway-BMS.pdf" target="_blank" rel="noopener">MOD 04.3 - Verbale avviamento gateway BMS (HC-A64MB / HC-A8MB / HC-A16KNX)<span>481 KB</span></a>
+<a href="pdf/MOD-04-2-Modulo-assistenza-airCloud-Home.pdf" target="_blank" rel="noopener">MOD 04.2 - Modulo assistenza airCloud Home<span>228 KB</span></a>
+<a href="pdf/MOD-05-1-Check-list-pre-avviamento-chiller-Samurai.pdf" target="_blank" rel="noopener">MOD 05.1 - Check list pre-avviamento chiller Samurai<span>542 KB</span></a>
+<a href="pdf/MOD-05-3-Cartolina-garanzia-Samurai.pdf" target="_blank" rel="noopener">MOD 05.3 - Cartolina garanzia Samurai<span>502 KB</span></a>
+<a href="pdf/MOD-06-3-Segnalazione-danno-da-trasporto.pdf" target="_blank" rel="noopener">MOD 06.3 - Segnalazione danno da trasporto<span>357 KB</span></a>
+<a href="pdf/MOD-08-1-Aggiornamento-anagrafica-partner.pdf" target="_blank" rel="noopener">MOD 08.1 - Aggiornamento anagrafica partner<span>585 KB</span></a>
+<a href="pdf/MOD-08-2-Candidatura-corsi-formazione.pdf" target="_blank" rel="noopener">MOD 08.2 - Candidatura corsi di formazione<span>187 KB</span></a>
 <a href="pdf/MOD-09-1-Informativa-privacy-utente-finale.pdf" target="_blank" rel="noopener">MOD 09.1 - Informativa privacy per l'utente finale<span>77 KB</span></a>
 <a href="pdf/MOD-09-2-Informativa-privacy-installatore.pdf" target="_blank" rel="noopener">MOD 09.2 - Informativa privacy per l'installatore<span>77 KB</span></a>
 <div class="tip">i &nbsp;Da inviare all'installatore (check list, prenotazioni, informativa MOD 09.2) o all'utente finale (cartoline garanzia, informativa MOD 09.1). Le check list si inviano di norma con il link web (sopra): il PDF serve quando l'installatore vuole il cartaceo da stampare e firmare a mano.</div></div></div>
@@ -278,7 +292,46 @@ h2.sez{scroll-margin-top:8px}
 <script>
 const F=[["cliente","Cliente"],["indirizzo","Indirizzo"],["citta","Città"],["tel_cli","Telefono cliente"],["email_cli","Email cliente"],["installatore","Ditta installatrice"],["tel_inst","Tel. installatore"],["sat","SAT"],["tecnico","Tecnico SAT"],["mod_ue","Modello U.E."],["ser_ue","Matricola U.E."],["mod_ui","Modello U.I."],["ser_ui","Matricola U.I."],["refrigerante","Refrigerante"],["focus66","N° avv. Focus 66"],["data_avv","Data avviamento"]];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function draw(){const p=PR.get();{const e=document.getElementById("pcsum");if(e)e.innerHTML=p.cliente?`<b style="display:inline;font-size:14px;color:#1f2b45">${esc(p.cliente)}</b>${p.citta?" - "+esc(p.citta):""}${p.mod_ue?" · "+esc(p.mod_ue):""}`:"Nessuna pratica in corso: tocca «Dati cliente» per iniziare"}
+
+// --- card "Pratica in corso" (proposta B): avanzamento + prossimo passo
+const PKV=[["yutaki_airh2o_bozza_v1","MOD 01.2","mod-01-2-yutaki.html"],["ut_ms_avviamento_bozza_v1","MOD 02.2","mod-02-ut.html?modulo=ut"],["ut_ms_avviamento_bozza_v1_ms","MOD 02.3","mod-02-ut.html?modulo=ms"],["form_MOD033_v1","MOD 03.3","mod-03-3-avviamento-set-free.html"],["form_MOD041_v1","MOD 04.1","mod-04-1-avviamento-csnet.html"],["form_MOD043_v1","MOD 04.3","mod-04-3-gateway-bms.html"],["form_MOD052_v1","MOD 05.2","mod-05-2-avviamento-samurai.html"]];
+function pkJ(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function pkHas(o){return o&&o.S&&Object.keys(o.S).some(k=>{const v=o.S[k];return v!==""&&v!=null&&v!=="Off"&&!/^_/.test(k)})}
+function pkGuess(m){m=(m||"").toUpperCase();if(/FSVNM/.test(m))return 2;if(/FSXN|FSN[0-9]|SET ?FREE/.test(m))return 3;if(/RCUP|RCME|SAMURAI/.test(m))return 6;if(/YUTAKI|RWM|RWD|RWH|RAS-[0-9.]+W|YUTAMPO|AIRH2O/.test(m))return 0;if(/RAS|UTOPIA|IVX/.test(m))return 1;return -1}
+function pkPan(p){const b=document.querySelector('.it[data-pan="'+p+'"]');if(!b)return;b.scrollIntoView({behavior:"smooth",block:"center"});if(b.getAttribute("aria-expanded")!=="true")b.click()}
+function pkGo(a){if(typeof a==="function")a();else location.href=a}
+function pkDraw(){const p=PR.get(),pdf=p._pdf||{},el=document.getElementById("pks");if(!el)return;
+  const i61=pkJ("mod061_intervento_bozza_v1"),V=PKV.map(v=>({v,o:pkJ(v[0])})).filter(x=>pkHas(x.o));
+  const tit=document.getElementById("pkt"),nx=document.getElementById("pkn"),nt=document.getElementById("pknt");
+  const sub=[p.citta,p.mod_ue].filter(Boolean).map(esc).join(" · ");
+  tit.innerHTML=p.cliente?esc(p.cliente)+(sub?"<small>"+sub+"</small>":""):"Nessuna pratica in corso<small>Inizia dai dati del cliente: passano in automatico in tutti i moduli</small>";
+  let st,next;
+  if(pkHas(i61)&&!V.length){const S=i61.S,es=S.esito||"",fatto=!!pdf["MOD 06.1"];
+    document.getElementById("pkl").textContent="Intervento in corso";
+    st=[["Dati cliente",p.cliente?2:0],["Intervento",S.data_intervento?2:1],["Esito",/^(Risolto|Nessuna anomalia)/.test(es)?2:es?1:0],["PDF firmato",fatto?2:0]];
+    if(!p.cliente)next=["inserisci i dati del cliente",()=>pratApri()];
+    else if(!es)next=["indica l'esito nel MOD 06.1","mod-06-1-intervento.html"];
+    else if(!/^(Risolto|Nessuna anomalia)/.test(es))next=["pratica in sospeso ("+es.toLowerCase()+"): chiudila entro 5 giorni","pratiche.html"];
+    else if(!fatto)next=["genera il PDF firmato del MOD 06.1","mod-06-1-intervento.html"];
+  }else{document.getElementById("pkl").textContent="Pratica in corso";
+    const ver=V[0]||null,vi=ver?ver.v:(pkGuess(p.mod_ue)>=0?PKV[pkGuess(p.mod_ue)]:null);
+    const vFatto=ver&&(pdf[ver.v[1]]||Object.values(ver.o.sig||{}).some(Boolean));
+    const cl=p._cl==="ricevuta"||!!ver?2:p._cl?1:0;
+    const ser=(p.ser_ue||"").toUpperCase().replace(/[^A-Z0-9]/g,"");let mInv=false;try{const sm=JSON.parse(localStorage.getItem("matr_inviate_v1")||"{}");mInv=!!ser&&Object.keys(sm).some(k=>k.indexOf(ser+"|")===0)}catch(e){}
+    st=[["Check list",cl],["Verbale",vFatto?2:ver?1:0],["Cartolina",p._cart?2:0],["Matricole",mInv?2:0]];
+    if(!p.cliente)next=["inserisci i dati del cliente",()=>pratApri()];
+    else if(!cl)next=["invia la check list all'installatore",()=>pkPan("send")];
+    else if(cl===1)next=["carica la check list tornata dall'installatore",()=>pkPan("carica")];
+    else if(!vFatto)next=vi?["compila il verbale "+vi[1],vi[2]]:["scegli il verbale di avviamento",()=>{const h=[...document.querySelectorAll(".pht")].find(x=>/avviamento/i.test(x.textContent)&&!/Prima/.test(x.textContent));if(h)h.scrollIntoView({behavior:"smooth"})}];
+    else if(!p._cart)next=["invia la cartolina di garanzia all'utente",()=>pkPan("doc_cart")];
+    else if(!mInv)next=["invia le matricole al Service",()=>pkPan("matr")];}
+  el.innerHTML=st.map(([t,v])=>`<div class="${v===2?"ok":v===1?"wip":""}"><i></i>${t}</div>`).join("");
+  nx.classList.toggle("fine",!next);
+  if(next){nt.innerHTML="<b>Prossimo passo:</b> "+esc(next[0]);nx.onclick=()=>pkGo(next[1])}
+  else{nt.innerHTML="<b>Pratica completa ✓</b> salvala in archivio";nx.onclick=()=>archSave()}}
+window.addEventListener("pageshow",()=>{try{pkDraw()}catch(e){}});
+
+function draw(){const p=PR.get();try{pkDraw()}catch(e){console.error(e)}{const e=document.getElementById("pcsum");if(e)e.innerHTML=p.cliente?`<b style="display:inline;font-size:14px;color:#1f2b45">${esc(p.cliente)}</b>${p.citta?" - "+esc(p.citta):""}${p.mod_ue?" · "+esc(p.mod_ue):""}`:"Nessuna pratica in corso: tocca «Dati cliente» per iniziare"}
   document.getElementById("sum").innerHTML=p.cliente?`<b>${esc(p.cliente)}</b>${p.citta?" - "+esc(p.citta):""}${p.mod_ue?" · "+esc(p.mod_ue):""}${p.ser_ue?" / "+esc(p.ser_ue):""}${p._agg?`<br><small style="color:var(--mut)">ultimo aggiornamento ${new Date(p._agg).toLocaleString("it-IT")}</small>`:""}`:"Nessuna pratica in corso: compila qui sotto o apri un modulo.";
   document.getElementById("pf").innerHTML=F.map(([k,l])=>`<label>${l}<input data-k="${k}" ${k==="data_avv"?'type="date"':""} ${/email/.test(k)?'type="email"':""} value="${esc(p[k])}"></label>`).join("")}
 document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;let v=e.target.value;if(e.target.type!=="email"&&e.target.type!=="date"){const pos=e.target.selectionStart;v=v.toUpperCase();e.target.value=v;try{e.target.setSelectionRange(pos,pos)}catch(x){}}const p=PR.get();p[k]=v;p._agg=new Date().toISOString();PR.set(p)});
@@ -334,6 +387,7 @@ async function sendDoc(){const k=$("#d_k").value,d=DOCS[k],p=PR.get(),mail=$("#d
   let bytes;try{bytes=await PDFFILL.prefill(k,V)}catch(e){alert("Errore nella preparazione del PDF: "+e.message);return}
   const who=AG?(q.agenzia||"agenzia"):d.inst?p.installatore:p.cliente,name=(d.code+" "+d.t+(who?" - "+who:"")).replace(/[^\w-]+/g,"_")+".pdf",file=new File([bytes],name,{type:"application/pdf"});
   const sub=d.code+" "+d.t+(who?" - "+who:"");let txt;
+  if(d.cart){try{const pp=PR.get();pp._cart=new Date().toISOString();PR.set(pp);pkDraw()}catch(e){}}
   if(d.cart)txt="Gentile cliente,\nin allegato la cartolina di garanzia del Suo impianto Hitachi"+(ind?" ("+ind+")":"")+", con le Condizioni Generali di Garanzia Hitachi Cooling & Heating (rev. V13_02).\nLa garanzia decorre dalla data del primo avviamento"+(p.data_avv?" ("+itd(p.data_avv)+")":" se previsto; altrimenti dalla data di fattura o scontrino con modello e matricola dell'unità")+": la cartolina ha valore solo informativo e non va attivata.\nLa preghiamo di firmare la ricevuta nell'ultima pagina e di rimandarla a service-italia@bosch-hcgroup.com oppure al centro assistenza.\n\nCordiali saluti";
   else if(d.dt)txt="Buongiorno,\nin allegato il modulo MOD 06.3 per la segnalazione del danno da trasporto"+(ind?" (consegna: "+ind+")":"")+".\nVa compilato con Acrobat Reader (anche da telefono) alla consegna, prima di aprire o installare la merce: indicare sul DDT la riserva specifica, fotografare l'unità su tutti i lati, la targhetta matricola e il DDT con la riserva, e non installare né alimentare l'unità danneggiata.\nRimandare il modulo compilato con le foto a questo indirizzo.\n\nGrazie"+(q.sat?"\n"+q.sat+(q.tel?" - tel. "+q.tel:""):"");
   else if(d.inst)txt="Buongiorno,\nin allegato l'informativa privacy di Bosch Home Comfort Cooling and Heating SAS per la ditta installatrice e i suoi tecnici ("+d.code+").\nVa compilata e firmata con Acrobat Reader (anche da telefono) e rimandata a questo indirizzo.\n\nGrazie";
@@ -342,7 +396,7 @@ async function sendDoc(){const k=$("#d_k").value,d=DOCS[k],p=PR.get(),mail=$("#d
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
   setTimeout(()=>{location.href="mailto:"+encodeURIComponent(mail)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(txt+"\n\n(allegare il PDF appena scaricato: "+name+")")},800);$("#docp").style.display="none"}
 function openSend(){const p=PR.get();{const has=!!p.cliente,r=document.querySelector('input[name="s_dati"][value="'+(has?"pre":"vuota")+'"]');if(r)r.checked=true;const pr=document.querySelector('input[name="s_dati"][value="pre"]');if(pr){pr.disabled=!has;}const t=document.getElementById("s_prec");if(t)t.textContent=has?"("+p.cliente+(p.citta?" - "+p.citta:"")+")":"(nessuna pratica in corso)";}$("#s_mail").value=p.email_inst||"";try{$("#s_ret").value=localStorage.getItem("sat_mail")||""}catch(e){}$("#sendp").style.display="grid";$("#sendp").scrollIntoView({behavior:"smooth",block:"center"})}
-async function sendCL(){const k=$("#s_k").value,c=TRASF.CL[k]||PREN[k],p=PR.get(),mail=$("#s_mail").value.trim();if(mail){p.email_inst=mail;PR.set(p)}
+async function sendCL(){const k=$("#s_k").value,c=TRASF.CL[k]||PREN[k],p=PR.get(),mail=$("#s_mail").value.trim();if(!p._cl&&TRASF.CL[k]){p._cl="inviata";PR.set(p);try{pkDraw()}catch(e){}}if(mail){p.email_inst=mail;PR.set(p)}
   const pre=(document.querySelector('input[name="s_dati"]:checked')||{}).value==="pre",pc=pre?p.cliente:"",pcit=pre?p.citta:"";const S={};if(pre)PR.pull(S,c.pren?c.base:k);let bytes;
   if((document.querySelector('input[name="s_modo"]:checked')||{}).value!=="pdf"){const ret=$("#s_ret").value.trim();try{if(ret)localStorage.setItem("sat_mail",ret)}catch(e){}
     const kk=c.pren?c.base:k,url=await TRASF.instLink(kk,S,ret),sub=c.code+" "+c.t+(pc?" - "+pc:"");
@@ -360,6 +414,7 @@ async function loadCL(inp){const f=inp.files[0];inp.value="";if(!f)return;try{co
   let dat=null;if(!best||bs<2){dat=await PDFFILL.readData(u);if(dat){best=Object.keys(TRASF.CL).find(k=>TRASF.CL[k].code===dat.code)||null}}
   if(!best||(bs<2&&!dat)){alert("Il PDF non sembra una check list Hitachi (01.1, 02.1, 03.1, 05.1): usare il PDF compilabile inviato all'installatore oppure il PDF generato dalla check list nell'app.");return}
   let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+  try{const pp=PR.get();pp._cl="ricevuta";PR.set(pp)}catch(e){}
   try{sessionStorage.setItem("cl_import",JSON.stringify({k:best,n:f.name,b:btoa(b),s:dat&&dat.s||null}))}catch(e){alert("PDF troppo grande da passare al modulo: aprirlo dalla check list "+TRASF.CL[best].code+" con Importa.");location.href=TRASF.CL[best].page;return}
   location.href=TRASF.CL[best].page+"?import=1"}catch(e){console.error(e);alert("Impossibile leggere il PDF: "+e.message)}}
 // pratica ricevuta dal collega: dal link (#d=...) oppure incollando il link nell'app
@@ -407,7 +462,7 @@ function pratApri(arch){
 async function matrAgg(){var el=document.getElementById("matrBox");if(!el||!window.MATR)return;var L=[];try{L=await archList()}catch(e){}
   MATR.aggiornaLocale(L);var n=MATR.daInviare(L),t=MATR.tutte(L);
   el.innerHTML=n.length?"<b>"+n.length+"</b> "+(n.length==1?"matricola nuova da inviare":"matricole nuove da inviare")+" al Service"+(t.length>n.length?" · "+(t.length-n.length)+" già inviate":"")+"<br><small>"+n.slice(0,4).map(function(r){return r.matr+" ("+(r.modello||"-")+")"}).join(" · ")+(n.length>4?" …":"")+"</small>"+(MATR.senzaModello(L).length?"<br><b style='color:#c00'>⚠ "+MATR.senzaModello(L).length+" matricole senza modello: completa il modello esatto nel modulo, il Service non può abbinarle senza.</b>":""):(t.length?"✓ Tutte le "+t.length+" matricole sono state inviate al Service":"Nessuna matricola ancora: compila un avviamento o un MOD 06.1 e salva la pratica nell'archivio.")}
-async function matrInvia(m){var L=[];try{L=await archList()}catch(e){}await MATR.invia(L,m);matrAgg()}
+async function matrInvia(m){var L=[];try{L=await archList()}catch(e){}await MATR.invia(L,m);matrAgg();try{pkDraw()}catch(e){}}
 window.addEventListener("load",function(){setTimeout(matrAgg,600)});
 </script>
 
