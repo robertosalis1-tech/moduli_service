@@ -19,6 +19,14 @@ var MAP={
  "063":{dt_cliente:"installatore",dt_cli_email:"email_inst",dt_dest_nome:"cliente",dt_dest_indirizzo:"indirizzo",dt_dest_citta:"citta",dt_u0_modello:"mod_ue",dt_u0_matricola:"ser_ue"},
  "062":{cmp_sat:"sat",cmp_tecnico:"tecnico",cmp_tel:"sat_tel",cmp_email:"sat_email",cmp_mod_ue:"mod_ue",cmp_ser_ue:"ser_ue",cmp_ser_comp:"ser_comp",cmp_codice_ricambio:"comp_cod",cmp_codice_errore:"comp_err",cmp_n_intervento:"n_intervento"}};
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+// anagrafica SAT: resta fissa su questo dispositivo (non si svuota con "Nuova pratica") e precompila i moduli
+var PKEY="bhc_profilo_sat_v1";
+function prof(){try{return JSON.parse(localStorage.getItem(PKEY)||"{}")}catch(e){return{}}}
+function profSet(o){try{localStorage.setItem(PKEY,JSON.stringify(o||{}))}catch(e){}}
+// campi dei moduli riempiti direttamente dall'anagrafica SAT (se vuoti)
+var PMAP={"064":{sat_oracle:"codice",sat_sede:"sede",fi_sat_nome:"tecnico"},"062":{cmp_nome_tecnico:"tecnico"},"063":{dt_agenzia:"agenzia",dt_ref_agenzia:"agenzia_ref",dt_sat_proposto:"sat"},"033":{g_sat:"sat"}};
+function withProf(p){var q=prof(),o={};for(var k in p)o[k]=p[k];
+  var m={sat:"sat",tecnico:"tecnico",sat_tel:"tel",sat_email:"email"};for(var t in m)if(!o[t]&&q[m[t]])o[t]=q[m[t]];return o}
 function set(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}
 var IOK={Input_1:1,Input_2:1,Input_3:1,Input_4:1,Input_5:1,Input_6:1,Input_7:1,Output_1:1,Output_2:1,Output_3:1,Output_4:1,Output_9:1};
 var REFR=["R32","R410A","R290","R407C","R134a"];
@@ -43,9 +51,9 @@ function pull041(S,p){var force=!!S.__force;delete S.__force;
   var h=0,g=0;cc.forEach(function(d){var o=oct(d.ip),n=Math.max(1,Math.min(8,parseInt(d.q)||1));
     if(/HC-A64NET|CSNET Lite/i.test(d.t)){for(var i=0;i<n&&h<16;i++){h++;put("hlink_r"+h+"_1",/Lite/i.test(d.t)?"CSNET":"HC-A64NET");if(o&&i===0)o.forEach(function(x,j){put("hlink_r"+h+"_2_o"+(j+1),x)});put("hlink_r"+h+"_3",(/Lite/i.test(d.t)?"CSNET Lite":"")+(d.u?(/Lite/i.test(d.t)?" - ":"")+"U.I. "+d.u:""))}}
     var gm=/HI-(KNX|BAC)-(16|64)/i.exec(d.t);if(gm&&g<16){g++;put("gw_r"+g+"_1","HI-"+gm[1].toUpperCase()+"-"+gm[2]);if(o)o.forEach(function(x,j){put("gw_r"+g+"_2_o"+(j+1),x)});put("gw_r"+g+"_3",d.u?"U.I. "+d.u:"")}})}
-window.PR={get:get,set:set,
+window.PR={get:get,set:set,prof:prof,profSet:profSet,
  // all'apertura: riempie i campi vuoti del modulo con i dati della pratica
- pull:function(S,m){var p=get(),M=MAP[m];if(!M)return;
+ pull:function(S,m){var p=withProf(get()),M=MAP[m],q=prof(),PM=PMAP[m];if(q.citta&&!q.sede)q.sede=q.citta+(q.prov?" ("+q.prov+")":"");if(PM)for(var pk in PM){if(q[PM[pk]]&&!S[pk])S[pk]=q[PM[pk]]}if(!M)return;
   // check list MOD 03.1 caricata nel MOD 03.2 (pre-avviamento e richiesta di collaudo): unità esterne in tabella
   if(m==="032"&&p.vrf){p.vrf.slice(0,10).forEach(function(v,j){var r=j+1;if(S["vi_ue"+r+"_mod"])return;S["vi_ue"+r+"_mod"]=(v.m||[]).join(" + ");if(v.sn&&!S["vi_ue"+r+"_sn"])S["vi_ue"+r+"_sn"]=v.sn;if(v.n&&!S["vi_ue"+r+"_ui"])S["vi_ue"+r+"_ui"]=String(v.n)})}
   if(m==="033"&&p.vrf){if(!S.v_nsis)S.v_nsis=String(Math.min(8,p.vrf.length));p.vrf.slice(0,8).forEach(function(v,j){var s=j+1;if(S["s"+s+"_m1_mod"])return;var ml=v.m.slice(0,4);

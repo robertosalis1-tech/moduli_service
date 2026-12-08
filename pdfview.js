@@ -2,8 +2,8 @@
 // con i pulsanti "← Indietro" e "Condividi", invece di finire in una pagina senza uscita.
 (function(){
 var touch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
-var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-if(!touch&&!standalone)return;
+// su PC (anche con l'app installata) i PDF si aprono nel lettore del browser, dove i moduli vuoti si compilano e si firmano
+if(!touch)return;
 var PJ=null;
 function loadPJ(){if(PJ)return PJ;PJ=new Promise(function(ok,ko){if(window.pdfjsLib){ok(window.pdfjsLib);return}var s=document.createElement("script");s.src="lib/pdf.min.js";s.onload=function(){try{pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js"}catch(e){}ok(window.pdfjsLib)};s.onerror=function(){PJ=null;ko(new Error("lettore PDF non disponibile"))};document.head.appendChild(s)});return PJ}
 var st=document.createElement("style");
@@ -14,12 +14,14 @@ st.textContent="#pdv{position:fixed;inset:0;z-index:99990;background:#525659;dis
 "#pdv button.pri{background:#e20015;border-color:#e20015;color:#fff}"+
 "#pdv .pg{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 8px calc(20px + env(safe-area-inset-bottom))}"+
 "#pdv canvas{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 2px 8px #0005}"+
-"#pdv .msg{color:#fff;text-align:center;padding:30px 16px}";
+"#pdv .msg{color:#fff;text-align:center;padding:30px 16px}"+
+"#pdv .hint{background:#fff8c4;color:#1f2b45;font-size:13.5px;line-height:1.35;padding:9px 12px;border-bottom:1px solid #e0c95a}";
 document.head.appendChild(st);
 async function getBlob(url){var r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);return await r.blob()}
 function nameOf(url,dn){var n=dn||decodeURIComponent((url.split("#")[0].split("?")[0].split("/").pop())||"documento.pdf");return /\.pdf$/i.test(n)?n:n+".pdf"}
-async function show(url,dn){var name=nameOf(url,dn),blob=null;
-  var o=document.createElement("div");o.id="pdv";o.innerHTML='<div class="bar"><button type="button" data-a="x">← Indietro</button><b></b><button type="button" class="pri" data-a="s">Condividi</button></div><div class="pg"><div class="msg">Apertura del PDF…</div></div>';
+async function show(url,dn){var name=nameOf(url,dn),blob=null,blank=!dn&&/\/pdf\/MOD-/i.test(url);
+  var o=document.createElement("div");o.id="pdv";o.innerHTML='<div class="bar"><button type="button" data-a="x">← Indietro</button><b></b><button type="button" class="pri" data-a="s">Condividi</button></div>'+(blank?'<div class="hint">Questa è solo un\'anteprima. Per <b>compilare e firmare</b> tocca <b>Compila in Acrobat</b> e scegli <b>Adobe Acrobat Reader</b> (gratuito): tutti i campi, firme comprese, sono liberi. Su iPhone va bene anche <b>Salva su File</b> → apri il PDF → Modifica.</div>':'')+'<div class="pg"><div class="msg">Apertura del PDF…</div></div>';
+  if(blank)o.querySelector("button.pri").textContent="Compila in Acrobat";
   o.querySelector("b").textContent=name;document.body.appendChild(o);var prevOv=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
   history.pushState({pdv:1},"");
   function close(fromPop){o.remove();document.documentElement.style.overflow=prevOv;window.removeEventListener("popstate",onPop);if(!fromPop&&history.state&&history.state.pdv)history.back()}
