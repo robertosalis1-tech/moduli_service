@@ -204,7 +204,7 @@ function renderQ(q){
  case "prodtab":{const L=arr("linee");if(!L.length)return '<div class="q">'+lab(q)+'<div class="tip">Nessuna linea selezionata nella scheda "Chi risponde".</div></div>';
   const C=[["af","Affidabilità"],["in","Facilità di installazione e avviamento"],["di","Diagnostica e codici di allarme"],["do","Documentazione"]];
   return '<div class="q">'+lab(q)+L.map(l=>{const i=LINEE.indexOf(l);return '<div style="margin:10px 0 4px;font-weight:700;color:var(--blue);font-size:13.5px">'+esc(l)+'</div>'+C.map(c=>'<div class="rrow"><div class="t">'+c[1]+'</div>'+rateBtns("p"+i+"_"+c[0])+'</div>').join("")}).join("")+'</div>'}
- case "send":return '<div class="q"><div class="info">Premendo <b>Invia</b> viene creato un file con le risposte (<b>Questionario_SAT.csv</b>) da inviare a <b>'+MAIL+'</b>. Su telefono si apre la condivisione: scegli la tua app di posta. Su PC il file viene scaricato e si apre una e-mail già pronta: <b>ricordati di allegare il file</b>.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" type="button" onclick="send()">✉ Invia il questionario</button><button class="btn" type="button" onclick="showSum()">Rivedi le risposte</button></div><div id="sumbox"></div></div>';
+ case "send":return '<div class="q"><div class="info">Premendo <b>Invia</b> viene creato un file con le risposte (<b>Questionario_SAT.csv</b>) da inviare a <b>'+MAIL+'</b>. <br><b>Su PC</b> il file viene scaricato e si apre una e-mail già indirizzata a '+MAIL+': <b>allega il file</b> e invia.<br><b>Su telefono</b> si apre la condivisione con il file già allegato: scegli la tua app di posta e nel campo <b>A</b> incolla l\'indirizzo (viene copiato in automatico) oppure scrivi '+MAIL+'.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" type="button" onclick="send()">✉ Invia il questionario</button><button class="btn" type="button" onclick="showSum()">Rivedi le risposte</button></div><div id="sumbox"></div></div>';
  }return "";
 }
 let showMiss=false;
@@ -215,7 +215,7 @@ function secState(s){const Q=allQ(s);const req=Q.filter(q=>q.req||(q.k==="grid"&
 function render(){
  $("#nav").innerHTML=SEC.map((s,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+(i+1)+'. '+s.t+'<i class="'+secState(i)+'"></i></button>').join("");
  $("#prog").style.width=((tab+1)/SEC.length*100)+"%";
- if(sent){$("#main").innerHTML='<div class="card"><div class="done"><div class="big">✓</div><h2 style="color:var(--ok)">Grazie per il tuo contributo!</h2><p>Se il file non è stato allegato in automatico, allegalo all\'e-mail per '+MAIL+'.</p><button class="btn" onclick="sent=false;render()">Torna al questionario</button></div></div>';return}
+ if(sent){$("#main").innerHTML='<div class="card"><div class="done"><div class="big">✓</div><h2 style="color:var(--ok)">Grazie per il tuo contributo!</h2><p>Controlla che l\'e-mail sia indirizzata a <b>'+MAIL+'</b> e che il file sia allegato.</p><button class="btn" onclick="sent=false;render()">Torna al questionario</button></div></div>';return}
  let h=tab===0?'<div class="intro"><b>Ci aiuti a migliorare?</b> Vogliamo sapere cosa pensi della nuova app, dei moduli e del Service in generale. Bastano circa 8 minuti; le domande con <b style="color:var(--red)">*</b> sono obbligatorie, tutte le altre puoi saltarle. Le risposte restano salvate su questo dispositivo finché non le invii.</div>':'';
  h+=SEC[tab].cards.map(c=>{if(c.skip&&cond(c.skip))return '<div class="card"><h2>'+esc(c.h)+'</h2><div class="body"><div class="info">Sezione saltata perché non hai ancora usato l\'app.</div></div></div>';return '<div class="card"><h2>'+esc(c.h)+'</h2><div class="body">'+c.q.map(renderQ).join("")+'</div></div>'}).join("");
  $("#main").innerHTML=h;
@@ -269,9 +269,14 @@ async function send(){
  const blob=new Blob([csv()],{type:"text/csv"});const file=new File([blob],name,{type:"text/csv"});
  const sub="Questionario di gradimento SAT"+(!A.sat?"":" - "+A.sat);
  const txt="Buongiorno,\nin allegato le risposte al questionario di gradimento dell'app Moduli Service e del Service.\n\nSoddisfazione complessiva: "+(A.sv_tot||"-")+"/5\n\nCordiali saluti";
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:sub,text:txt});sent=true;render();return}}catch(e){if(e&&e.name==="AbortError")return}
+ const ua=navigator.userAgent||"";const mobile=/Android|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ /* PC: niente condivisione di sistema (non porta il destinatario): file scaricato + e-mail già indirizzata */
+ if(mobile){
+  try{if(navigator.clipboard)navigator.clipboard.writeText(MAIL).catch(()=>{})}catch(e){}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){toast("Indirizzo copiato: incollalo nel campo A");await navigator.share({files:[file],title:sub+" - per "+MAIL,text:"Destinatario: "+MAIL+"\n\n"+txt});sent=true;render();return}}catch(e){if(e&&e.name==="AbortError")return}
+ }
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>{location.href="mailto:"+encodeURIComponent(MAIL)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(txt+"\n\n(allegare il file appena scaricato: "+name+")")},800);
+ setTimeout(()=>{location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(txt+"\n\n(allegare il file appena scaricato: "+name+")")},800);
  sent=true;render();
 }
 render();
