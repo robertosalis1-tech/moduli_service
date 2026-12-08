@@ -173,6 +173,7 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
       else if(h.t==="checkbox"){var cb=f2.createCheckBox(h.n);cb.addToPage(P2,box);if(h.v)cb.check()}
       else if(h.t==="text"){var tf=f2.createTextField(h.n);if(r.height>20)tf.enableMultiline();if(h.v)tf.setText(String(h.v));tf.addToPage(P2,box);tf.setFontSize(8)}});
     f2.updateFieldAppearances(helv)}catch(e){console.warn("campi BHC",e)}}
+  if(o.mode!=="cart"&&o.code&&window.PR&&PR.get){try{var pp=PR.get();pp._pdf=pp._pdf||{};pp._pdf[o.code]=new Date().toISOString();PR.set(pp)}catch(e){}}
   out.setTitle((o.mode==="cart"?"Cartolina garanzia - ":"")+o.code+" - "+o.title+(o.cliente?" - "+o.cliente:""));out.setAuthor("Bosch Home Comfort Cooling and Heating SAS");out.setCreator("Hitachi Cooling & Heating - app Moduli Service");
   return out.save()}
 // copie semplificate per cliente e installatore (documento con i soli dati compilati) + cartolina completa solo per il cliente.

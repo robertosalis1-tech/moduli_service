@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratiche del SAT</title>
+<style>
+:root{--red:#e60027;--navy:#1f2b45;--blue:#3d7ab8;--mut:#667085;--line:#d5dce7;--bg:#f3f5f8;--ok:#16794a;--okbg:#ddf3e6;--warn:#a86400;--warnbg:#fff1d6;--ko:#c00;--kobg:#ffe1e1;--acc:#0b5cab;--accbg:#e3efff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:#fff;box-shadow:0 1px 4px #0002;position:sticky;top:0;z-index:5}
+.band{background:var(--red);color:#fff;font-size:12px;padding:4px 16px}
+.hd{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.hd img{height:24px}.hd h1{font-size:17px;margin:0;flex:1}.hd h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+main{max-width:900px;margin:auto;padding:14px 16px 70px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;color:var(--navy);text-decoration:none;display:inline-block}
+.btn.sm{padding:5px 10px;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.top b{font-size:17px}
+select{padding:8px 10px;border:1px solid #c9d2df;border-radius:8px;font:inherit;background:#fff}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.k{border-radius:12px;padding:12px}.k span{font-size:13px}.k b{display:block;font-size:28px;line-height:1.1;margin:2px 0}.k small{font-size:12px}
+.k.a{background:var(--accbg);color:var(--acc)}.k.s{background:var(--warnbg);color:var(--warn)}.k.c{background:var(--okbg);color:var(--ok)}
+.lab{font-size:13px;font-weight:700;color:#667085;text-transform:uppercase;letter-spacing:.03em;margin:4px 0 6px}
+.kpi.m .k{padding:9px 12px}.kpi.m .k b{font-size:22px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#e6e9ee;margin-bottom:4px}.bar i{display:block}
+.note{font-size:12.5px;color:var(--mut)}
+.avv{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);border:1px solid #f3c77a;border-radius:10px;padding:10px 12px;font-size:14px;color:#6b4200;margin:14px 0}
+.avv.ok{background:var(--okbg);border-color:#bfe3cc;color:var(--ok)}
+h3{font-size:15px;margin:16px 0 8px}
+.list{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid #eef1f5}.row:first-child{border-top:0}
+.row .g{font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 8px;white-space:nowrap;min-width:64px;text-align:center}
+.g.r{background:var(--kobg);color:var(--ko)}.g.o{background:var(--warnbg);color:var(--warn)}.g.b{background:var(--accbg);color:var(--acc)}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:14.5px}.row .t small{color:var(--mut);font-size:13px}
+.empty{padding:18px;text-align:center;color:var(--mut)}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.hc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.hc b{display:block}.hc small{display:block;color:var(--mut);margin:2px 0 8px}.hc .cta{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:520px){.k b{font-size:24px}.row{flex-wrap:wrap}.row .t{flex-basis:60%}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#e60027"><meta name="apple-mobile-web-app-title" content="Moduli SAT"><script src="pratica.js"></script><script src="pratiche.js"></script>
+</head>
+<body>
+<header><div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Promemoria pratiche per l'ufficio SAT</div>
+<div class="hd"><a class="btn" href="./" style="white-space:nowrap">← Moduli</a><img src="logo.png" alt="Bosch"><h1>Pratiche del SAT<small>Totale annuale e mese · dati solo su questo dispositivo</small></h1></div></header>
+<main>
+<div class="top"><b id="tit">Pratiche del mese</b><select id="mese"></select></div>
+<div class="lab" id="labA">Totale dell'anno</div>
+<div class="kpi"><div class="k a"><span>Aperte</span><b id="ya">0</b><small id="ya2"></small></div><div class="k s"><span>In sospeso</span><b id="ys">0</b><small id="ys2"></small></div><div class="k c"><span>Chiuse</span><b id="yc">0</b><small id="yc2"></small></div></div>
+<div class="lab" id="labM">Mese</div>
+<div class="kpi m"><div class="k a"><span>Aperte</span><b id="na">0</b><small id="na2"></small></div><div class="k s"><span>In sospeso</span><b id="ns">0</b><small id="ns2"></small></div><div class="k c"><span>Chiuse</span><b id="nc">0</b><small id="nc2"></small></div></div>
+<div class="bar" id="bar"></div><div class="note" id="tipi"></div>
+<div class="avv" id="avv"></div>
+<h3>Da chiudere</h3>
+<div class="list" id="list"></div>
+<p class="note">Le pratiche si leggono dall'archivio di questo dispositivo e dalla pratica corrente: salva le pratiche nell'archivio (home → Pratica corrente → Salva) per non perderle di vista. I giorni si contano dalla data della chiamata (o dell'intervento / avviamento).</p>
+<h3>Serve aiuto per chiudere?</h3>
+<div class="help">
+ <div class="hc"><b>Ricambi in ritardo · Claudio Viarengo</b><small>Customer Care: stato degli ordini e disponibilità dei ricambi</small><div class="cta"><a class="btn sm" href="tel:+393427732493">📞 Chiama</a><a class="btn sm" id="mc" href="mailto:claudio.viarengo@bosch-hcgroup.com">✉ Email con la pratica</a></div></div>
+ <div class="hc"><b>Pratica bloccata · Roberto Salis</b><small>Responsabile Service Italia: casi difficili o a rischio contestazione</small><div class="cta"><a class="btn sm" href="tel:+393480034486">📞 Chiama</a><a class="btn sm" id="mr" href="mailto:roberto.salis@bosch-hcgroup.com">✉ Email con la pratica</a></div></div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+let ALL=[];
+function mk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function fmt(n){return n===1?"1 giorno":n+" giorni"}
+function mailBody(r){return `Buongiorno,\nvi scrivo per la pratica ${r.cliente}${r.citta?" - "+r.citta:""} (${r.code} ${r.t}${r.mod?", "+r.mod:""}${r.ser?" matr. "+r.ser:""}), aperta da ${fmt(r.giorni)}: ${r.nota||"in corso"}.\n\n`}
+function setMail(r){const sat=(()=>{try{return PR.prof().sat||""}catch(e){return""}})();
+ const s1="Pratica in ritardo"+(r?" - "+r.cliente:"")+(sat?" - "+sat:""),b1=(r?mailBody(r):"Buongiorno,\n\n")+"Grazie\n"+sat;
+ $("#mc").href="mailto:claudio.viarengo@bosch-hcgroup.com?subject="+encodeURIComponent("Ricambi: "+s1)+"&body="+encodeURIComponent(b1);
+ $("#mr").href="mailto:roberto.salis@bosch-hcgroup.com?subject="+encodeURIComponent(s1)+"&body="+encodeURIComponent(b1)}
+function draw(){const m=$("#mese").value,[y,mm]=m.split("-").map(Number);$("#tit").textContent="Pratiche "+y;
+ $("#labA").textContent="Totale "+y;$("#labM").textContent=MESI[mm-1]+" "+y;
+ const Y=ALL.filter(r=>r.inizio.getFullYear()===y),YA=Y.filter(r=>r.stato==="aperta"),YS=Y.filter(r=>r.stato==="sospeso"),YC=Y.filter(r=>r.stato==="chiusa");
+ $("#ya").textContent=YA.length;$("#ys").textContent=YS.length;$("#yc").textContent=YC.length;
+ const prev=k=>Y.filter(r=>r.stato===k&&mk(r.inizio)<m).length,pa=prev("aperta"),ps=prev("sospeso");
+ $("#ya2").textContent=pa?pa+" dei mesi precedenti":"";$("#ys2").textContent=ps?ps+" dei mesi precedenti":"";
+ const ym=YC.length?YC.reduce((a,r)=>a+r.giorni,0)/YC.length:null;$("#yc2").textContent=ym!=null?"in media in "+ym.toFixed(1).replace(".",",")+" giorni":"";
+ const L=ALL.filter(r=>mk(r.inizio)===m),A=L.filter(r=>r.stato==="aperta"),S=L.filter(r=>r.stato==="sospeso"),C=L.filter(r=>r.stato==="chiusa"),T=L.length||1;
+ $("#na").textContent=A.length;$("#ns").textContent=S.length;$("#nc").textContent=C.length;
+ $("#na2").textContent=A.length?"da completare":"";const so=S.filter(r=>r.giorni>PRATICHE.LIM).length;$("#ns2").textContent=so?so+" oltre i 5 giorni":S.length?"entro i 5 giorni":"";
+ const med=C.length?C.reduce((a,r)=>a+r.giorni,0)/C.length:null;$("#nc2").textContent=med!=null?"in media in "+med.toFixed(1).replace(".",",")+" giorni":"";
+ $("#bar").innerHTML=L.length?`<i style="width:${A.length/T*100}%;background:#0b5cab"></i><i style="width:${S.length/T*100}%;background:#e08a00"></i><i style="width:${C.length/T*100}%;background:#16794a"></i>`:"";
+ const n=t=>L.filter(r=>r.tipo===t).length;$("#tipi").textContent=L.length?MESI[mm-1]+": "+`${L.length===1?"1 pratica":L.length+" pratiche"} nel mese: ${n("avv")===1?"1 avviamento":n("avv")+" avviamenti"}, ${n("gar")} in garanzia, ${n("fg")} fuori garanzia`:"Nessuna pratica in questo mese.";
+ const O=ALL.filter(r=>r.stato!=="chiusa").sort((a,b)=>b.giorni-a.giorni),late=O.filter(r=>r.giorni>PRATICHE.LIM).length;
+ $("#avv").className="avv"+(late?"":" ok");$("#avv").innerHTML=late?`⏱ <span>Chiudi le pratiche entro <b>5 giorni</b> dalla richiesta, quando possibile. ${late===1?"Una pratica ha":late+" pratiche hanno"} superato il limite.</span>`:`✓ <span>Nessuna pratica oltre i 5 giorni. Chiudi le pratiche entro <b>5 giorni</b> dalla richiesta, quando possibile.</span>`;
+ $("#list").innerHTML=O.length?O.map((r,i)=>`<div class="row"><span class="g ${r.giorni>PRATICHE.LIM?"r":r.giorni>=3?"o":"b"}">${fmt(r.giorni)}</span><div class="t"><b>${esc(r.cliente)}${r.citta?" · "+esc(r.citta):""}</b><small>${esc(r.code)} · ${esc(r.t)}${r.mod?" · "+esc(r.mod):""} · ${r.stato==="sospeso"?"in sospeso: ":""}${esc(r.nota)}</small></div>${r.attesaRicambi?`<button class="btn sm" data-c="${i}">Claudio</button>`:""}<a class="btn sm" href="${esc(PRATICHE.apriUrl(r))}">Apri</a></div>`).join(""):`<div class="empty">Nessuna pratica aperta o in sospeso. Ottimo lavoro.</div>`;
+ window._O=O;setMail(O.find(r=>r.giorni>PRATICHE.LIM)||O[0])}
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const r=window._O[+b.dataset.c];setMail(r);location.href=$("#mc").href});
+(async()=>{ALL=await PRATICHE.tutte();const now=new Date(),ms=new Set(ALL.map(r=>mk(r.inizio)));ms.add(mk(now));
+ $("#mese").innerHTML=[...ms].sort().reverse().map(k=>{const[y,m]=k.split("-");return`<option value="${k}">${MESI[m-1]} ${y}</option>`}).join("");$("#mese").value=mk(now);$("#mese").onchange=draw;draw()})();
+</script>
+</body>
+</html>
