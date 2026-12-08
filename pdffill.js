@@ -101,6 +101,9 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
   rm.forEach(function(n){try{form.removeField(F[n].fl)}catch(e){}});
   var helv=await pdf.embedFont(L.StandardFonts.Helvetica),hb=await pdf.embedFont(L.StandardFonts.HelveticaBold);
   try{form.updateFieldAppearances(helv)}catch(e){console.warn(e)}
+  // MOD 06.3: la sezione "Riservato BHC / Hitachi Service" (campi dt_hs_*) resta compilabile nella copia che arriva a BHC
+  var HSF=[];if(o.key==="063"&&o.mode!=="cart")Object.keys(F).forEach(function(n){if(!/^dt_(hs|bb)_/.test(n)||rm.indexOf(n)>=0)return;var f=F[n];
+    f.ws.forEach(function(w,k){var t=f.t,op=null,v="";try{if(t==="combobox"){op=f.fl.getOptions();v=(f.fl.getSelected()||[])[0]||""}else if(t==="text")v=f.fl.getText()||"";else if(t==="checkbox")v=f.fl.isChecked()}catch(e){}HSF.push({n:n,t:t,pg:f.pg[k],r:w.getRectangle(),op:op,v:v})})});
   form.flatten();
   // via i riferimenti ai campi eliminati rimasti nelle pagine
   pdf.getPages().forEach(function(pg){var an=pg.node.lookup(N("Annots"));if(!(an instanceof L.PDFArray))return;var keep=[];
@@ -139,6 +142,7 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
       try{var jd=PDFK.make(box,{title:o.title,code:o.code,cliente:o.cliente,noEnc:true});var ex=await L.PDFDocument.load(jd.output("arraybuffer"));(await out.copyPages(ex,ex.getPageIndices())).forEach(function(pg){out.addPage(pg)})}finally{window.FOTO=FO;box.remove()}}
     if(o.mode!=="cart"&&!o.noPhoto&&FO&&FO.count()>Object.keys(FPL).length&&window.jspdf){var jp=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true});FO.addPages(jp,FPL);jp.deletePage(1);var ph=await L.PDFDocument.load(jp.output("arraybuffer"));(await out.copyPages(ph,ph.getPageIndices())).forEach(function(pg){out.addPage(pg)})}};
   if(o.extraFirst)await addExtra();
+  var VS=out.getPageCount();
   if(ver.length){cp=await out.copyPages(pdf,ver);for(var i=0;i<cp.length;i++){var pg=cp[i];
     if(BH&&BH.inst&&ver[i]===BH.inst.src){var sp=pdf.getPage(ver[i]),sz=sp.getSize(),W=sz.width,H=sz.height,c=BH.inst.clip;pg=out.addPage([W,H]);
       var e1=await out.embedPage(sp,{left:0,right:W,top:H,bottom:H-BH.inst.hdr}),e2=await out.embedPage(sp,{left:0,right:W,top:H-c[0],bottom:H-c[1]});
@@ -164,6 +168,11 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
   if(o.mode!=="cart"&&/^MOD (0[1-5]\.1|06\.4)$/.test(o.code||"")&&o.values){try{var dv={};Object.keys(o.values).forEach(function(k){var v=o.values[k];if(v!==""&&v!=null&&typeof v!=="function")dv[k]=v});out.getInfoDict().set(N("BHCData"),L.PDFHexString.fromText(JSON.stringify({v:1,code:o.code,s:dv})));
     // MOD 06.4: copia dei dati in chiaro (ASCII) per il registro manutenzioni Excel, che la legge senza Acrobat
     if(o.code==="MOD 06.4"){var js=JSON.stringify({v:1,code:o.code,s:dv}).replace(/[\u007f-\uffff]/g,function(c){return "\\u"+("000"+c.charCodeAt(0).toString(16)).slice(-4)});out.catalog.set(N("BHCDataRaw"),out.context.register(out.context.stream("%BHCDATA%"+js+"%BHCEND%")))}}catch(e){console.warn(e)}}
+  if(HSF.length){try{var f2=out.getForm(),seen={};HSF.forEach(function(h){var vi=ver.indexOf(h.pg);if(vi<0||KEEP[h.pg]||seen[h.n])return;seen[h.n]=1;var P2=out.getPage(VS+vi),r=h.r,box={x:r.x,y:r.y,width:r.width,height:r.height,font:helv,backgroundColor:L.rgb(1,0.97,0.77),borderColor:L.rgb(0.45,0.45,0.45),borderWidth:0.6};
+      if(h.t==="combobox"){var dd=f2.createDropdown(h.n);var ops=(h.op||[]).filter(function(x){return x&&x.trim()});if(ops.length)dd.addOptions(ops);dd.enableEditing();if(h.v&&ops.indexOf(h.v)>=0)dd.select(h.v);dd.addToPage(P2,box);dd.setFontSize(8)}
+      else if(h.t==="checkbox"){var cb=f2.createCheckBox(h.n);cb.addToPage(P2,box);if(h.v)cb.check()}
+      else if(h.t==="text"){var tf=f2.createTextField(h.n);if(r.height>20)tf.enableMultiline();if(h.v)tf.setText(String(h.v));tf.addToPage(P2,box);tf.setFontSize(8)}});
+    f2.updateFieldAppearances(helv)}catch(e){console.warn("campi BHC",e)}}
   out.setTitle((o.mode==="cart"?"Cartolina garanzia - ":"")+o.code+" - "+o.title+(o.cliente?" - "+o.cliente:""));out.setAuthor("Bosch Home Comfort Cooling and Heating SAS");out.setCreator("Hitachi Cooling & Heating - app Moduli Service");
   return out.save()}
 // copie semplificate per cliente e installatore (documento con i soli dati compilati) + cartolina completa solo per il cliente.

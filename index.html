@@ -172,7 +172,7 @@ h2.sez{scroll-margin-top:8px}
 <body>
 <header>
   <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Rev. 10/2026</div>
-  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2000</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2200</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
 </header>
 <main>
 <div id="imp"></div>
@@ -180,7 +180,7 @@ h2.sez{scroll-margin-top:8px}
 <div class="inst" id="inst" style="display:none"><b>Installa l'app sul telefono</b> (una volta sola):<br><b>iPhone:</b> apri <b>Safari</b> e scrivi l'indirizzo del sito (non dal link della mail: la finestra con la X non permette l'installazione) → tocca <b>···</b> in basso a destra (sugli iPhone più recenti il tasto <b>≡</b> a sinistra dell'indirizzo) → <b>Condividi</b> → scorri e tocca <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. Su iOS meno recenti il tasto <b>Condividi</b> ⎋ è già in basso.<br><b>Android (Chrome):</b> menu ⋮ → <b>Installa app</b>. Poi apri sempre l'app dall'icona: funziona anche senza rete.</div>
 <div id="regbox" style="margin:12px 0 4px"></div>
 
-<div class="pcard" id="pcard"><div class="pci">📁</div><div class="pct"><b>Pratica corrente</b><span id="pcsum">Nessuna pratica in corso</span></div><div class="pcb"><button class="btn pri" onclick="pratApri()">Dati cliente</button><button class="btn" onclick="archSave()">💾 Salva</button><button class="btn" onclick="nuova()">Nuova (svuota)</button><button class="btn" onclick="pratApri(1)">Archivio</button></div></div>
+<div class="pcard" id="pcard"><div class="pci">📁</div><div class="pct"><b>Pratica corrente</b><span id="pcsum">Nessuna pratica in corso</span></div><div class="pcb"><button class="btn pri" onclick="event.stopPropagation();pratApri()">Dati cliente</button><button class="btn" onclick="archSave()">💾 Salva</button><button class="btn" onclick="nuova()">Nuova (svuota)</button><button class="btn" onclick="event.stopPropagation();pratApri(1)">Archivio</button></div></div>
 <div data-profcard></div>
 <div class="srch"><span>🔎</span><input id="q" type="search" placeholder="Cerca un modulo: es. Yutaki, danno, 06.1, garanzia" autocomplete="off"></div>
 <div class="chips" id="chips"><button class="on" data-f="">Tutti</button><button data-f="inst">🧰 Installatore</button><button data-f="uff">🏢 Ufficio SAT</button><button data-f="tec">🔧 Tecnico SAT</button></div>
@@ -366,7 +366,7 @@ async function pasteCL(){let t="";try{t=await navigator.clipboard.readText()}cat
 const standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(!standalone)document.getElementById("inst").style.display="block";
 draw();drawArch();window.addEventListener("pageshow",()=>{draw();drawArch()});
 {const m=location.hash.match(/^#d=(.+)$/);if(m){history.replaceState(null,"",location.pathname);importPayload(m[1],true)}}
-function pratApri(arch){const b=document.querySelector('.tl .it[data-pan="prat"]');if(!b)return;const p=document.getElementById("pan_prat");if(p&&p.hidden)openPan(b);
+function pratApri(arch){const b=document.querySelector('.tl .it[data-pan="prat"]');if(!b)return;const p=document.getElementById("pan_prat");if(p&&p.hidden){const it=b.closest(".list > .it")||b;if(it.hidden){const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll("#chips button").forEach((x,i)=>x.classList.toggle("on",i===0));try{filt()}catch(e){}}b.click()}
   setTimeout(()=>{const d=document.querySelector("#pan_prat details.pf");if(d&&!arch)d.open=true;const t=arch?document.getElementById("arch"):(d||b);if(t)t.scrollIntoView({behavior:"smooth",block:"center"})},60)}
 </script>
 <script src="matricole.js"></script>

@@ -47,7 +47,10 @@ function open(){var p=g(),o=document.createElement("div");o.id="pfm";
    if(d){n.tecnico=d.nome;if(d.tel)n.tec_tel=d.tel;if(d.email)n.tec_email=d.email;if(d.fgas)n.fgas_pers=d.fgas;if(d.scad)n.fgas_scad=d.scad}
    s(n);close();refresh()}
   if(a==="exp"){var blob=new Blob([JSON.stringify({tipo:"anagrafica_sat",v:1,dati:g()},null,1)],{type:"application/json"}),f=new File([blob],"Anagrafica_SAT.json",{type:"application/json"});
-   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Anagrafica SAT"}).catch(function(){})}else{var l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download="Anagrafica_SAT.json";document.body.appendChild(l);l.click();l.remove()}}});
+   var dl=function(){var l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download="Anagrafica_SAT.json";document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},3000);
+     alert("File Anagrafica_SAT.json scaricato (cartella Download).\nMandalo all'altro dispositivo (email, WhatsApp, chiavetta) e lì apri Anagrafica SAT > Importa.")};
+   var touch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+   if(touch&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Anagrafica SAT",text:"Anagrafica SAT per l'app Moduli Service: aprire l'app > Anagrafica SAT > Importa"}).catch(function(e){if(e&&e.name!=="AbortError")dl()})}else dl()}});
  o.querySelector('input[data-a="imp"]').addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var j=JSON.parse(t);var d=j&&j.tipo==="anagrafica_sat"?j.dati:null;if(!d)throw 0;o.querySelectorAll("input[data-pk]").forEach(function(i){if(d[i.dataset.pk]!=null)i.value=d[i.dataset.pk]});o.querySelector("#pftec").innerHTML=tecList(d).map(tecRow).join("")}).catch(function(){alert("File non valido: serve il file Anagrafica_SAT.json esportato dall'app")})})}
 function refresh(){document.querySelectorAll("[data-profcard]").forEach(card)}
 document.addEventListener("click",function(e){if(e.target.closest("[data-pf]"))open()});

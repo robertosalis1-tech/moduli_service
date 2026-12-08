@@ -3,7 +3,17 @@
 (function(){
 var touch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
 // su PC (anche con l'app installata) i PDF si aprono nel lettore del browser, dove i moduli vuoti si compilano e si firmano
-if(!touch)return;
+if(!touch){
+  // MOD 06.3 vuoto su PC: i riquadri delle foto funzionano solo con Adobe Acrobat Reader (non nel lettore del browser)
+  document.addEventListener("click",function(e){var a=e.target.closest('a[href*="pdf/MOD-06-3"]');if(!a||a.dataset.x||e.ctrlKey||e.shiftKey)return;e.preventDefault();var u=a.getAttribute("href");
+    var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:#0007;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px";
+    var bs="display:inline-block;border:1px solid #c9d2df;border-radius:10px;padding:9px 13px;font-weight:700;text-decoration:none;color:#1f2b45;background:#fff;cursor:pointer;font:700 14px system-ui,Arial";
+    o.innerHTML='<div style="background:#fff;border-radius:14px;max-width:480px;padding:18px 20px;font:15px/1.45 system-ui,Segoe UI,Arial;color:#1f2b45"><b style="font-size:17px">MOD 06.3 - Segnalazione danno da trasporto</b>'+
+     '<p>Per inserire le <b>foto</b> nei riquadri il PDF va aperto con <b>Adobe Acrobat Reader</b> (gratuito): nel lettore del browser si compilano solo i campi. In alternativa si compila nell\'app, caricando shipping confirmation, delivery note o conferma d\'ordine e le foto dal PC.</p>'+
+     '<div style="display:flex;gap:8px;flex-wrap:wrap"><a data-x="dl" style="'+bs+';background:#e20015;border-color:#e20015;color:#fff" href="'+u+'" download="MOD-06-3-Segnalazione-danno-da-trasporto.pdf">Scarica per Acrobat Reader</a><a style="'+bs+'" href="mod-06-3-danno-trasporto.html">Compila nell\'app</a><a data-x="op" style="'+bs+'" href="'+u+'" target="_blank" rel="noopener">Apri nel browser</a><button data-x="x" style="'+bs+'">Chiudi</button></div>'+
+     '<p style="font-size:12.5px;color:#667085;margin:10px 0 0">Scaricato il file: tasto destro → Apri con → Adobe Acrobat Reader.</p></div>';
+    o.addEventListener("click",function(ev){var t=ev.target.closest("[data-x]");if(ev.target===o||(t&&t.dataset.x==="x"))o.remove();else if(t)setTimeout(function(){o.remove()},300)});document.body.appendChild(o)},true);
+  return}
 var PJ=null;
 function loadPJ(){if(PJ)return PJ;PJ=new Promise(function(ok,ko){if(window.pdfjsLib){ok(window.pdfjsLib);return}var s=document.createElement("script");s.src="lib/pdf.min.js";s.onload=function(){try{pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js"}catch(e){}ok(window.pdfjsLib)};s.onerror=function(){PJ=null;ko(new Error("lettore PDF non disponibile"))};document.head.appendChild(s)});return PJ}
 var st=document.createElement("style");
