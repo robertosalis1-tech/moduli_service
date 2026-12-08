@@ -166,13 +166,20 @@ h2.sez{scroll-margin-top:8px}
 .pcard{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line,#d5dce7);border-left:5px solid #007bc0;border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 3px #0001}
 .pcard .pci{font-size:26px}.pcard .pct{flex:1;min-width:180px}.pcard .pct b{display:block;font-size:15px}.pcard .pct span{font-size:13px;color:#667085}
 .pcard .pcb{display:flex;gap:6px;flex-wrap:wrap}.pcard .pcb .btn{padding:7px 11px;font-size:13px}
+#pratm{position:fixed;inset:0;background:#0007;z-index:9998;display:flex;align-items:flex-end;justify-content:center}
+#pratm .in{background:#f3f5f8;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:760px){#pratm{align-items:center}#pratm .in{border-radius:16px}}
+#pratm h3{text-transform:none;letter-spacing:0;margin:4px 0 2px;font-size:18px;color:#1f2b45}#pratm .sub{font-size:13px;color:#667085;margin-bottom:10px}
+#pratm .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px}#pratm label{font-size:12px;font-weight:600;color:#1f2b45}
+#pratm input{width:100%;margin-top:3px;padding:9px;border:1px solid #c9d2df;border-radius:8px;font:inherit;font-size:16px;background:#fff8c4}
+#pratm .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;position:sticky;bottom:-16px;background:#f3f5f8;padding:10px 0}
 </style>
 <script src="pratica.js"></script><script src="profilo.js"></script><script src="pdffill.js"></script><script src="trasf.js"></script><script src="mobile.js"></script>
 </head>
 <body>
 <header>
   <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Rev. 10/2026</div>
-  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2200</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2330</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
 </header>
 <main>
 <div id="imp"></div>
@@ -366,8 +373,16 @@ async function pasteCL(){let t="";try{t=await navigator.clipboard.readText()}cat
 const standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(!standalone)document.getElementById("inst").style.display="block";
 draw();drawArch();window.addEventListener("pageshow",()=>{draw();drawArch()});
 {const m=location.hash.match(/^#d=(.+)$/);if(m){history.replaceState(null,"",location.pathname);importPayload(m[1],true)}}
-function pratApri(arch){const b=document.querySelector('.tl .it[data-pan="prat"]');if(!b)return;const p=document.getElementById("pan_prat");if(p&&p.hidden){const it=b.closest(".list > .it")||b;if(it.hidden){const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll("#chips button").forEach((x,i)=>x.classList.toggle("on",i===0));try{filt()}catch(e){}}b.click()}
-  setTimeout(()=>{const d=document.querySelector("#pan_prat details.pf");if(d&&!arch)d.open=true;const t=arch?document.getElementById("arch"):(d||b);if(t)t.scrollIntoView({behavior:"smooth",block:"center"})},60)}
+function pratApri(arch){
+  if(arch){const b=document.querySelector('.tl .it[data-pan="prat"]'),p=document.getElementById("pan_prat");if(b&&p&&p.hidden)b.click();setTimeout(()=>{const t=document.getElementById("arch");if(t)t.scrollIntoView({behavior:"smooth",block:"center"})},120);return}
+  const p=PR.get(),o=document.createElement("div");o.id="pratm";
+  o.innerHTML='<div class="in"><h3>Dati della pratica corrente</h3><div class="sub">Si scrivono una volta e passano in automatico nei moduli (cliente, installatore, SAT, modelli e matricole).</div><div class="gr">'+
+    F.map(([k,l])=>'<label>'+esc(l)+'<input data-pm="'+k+'"'+(k==="data_avv"?' type="date"':/email/.test(k)?' type="email"':"")+' value="'+esc(p[k]||"")+'"></label>').join("")+
+    '</div><div class="bt"><button class="btn pri" data-a="ok">Fatto</button><button class="btn" data-a="arch">💾 Salva nell\'archivio</button><button class="btn" data-a="new">Nuova pratica (svuota)</button></div></div>';
+  document.body.appendChild(o);const q=o.querySelector("input");if(q)setTimeout(()=>q.focus(),50);
+  o.addEventListener("input",e=>{const t=e.target.closest("[data-pm]");if(!t)return;let v=t.value;if(t.type!=="email"&&t.type!=="date"){const pos=t.selectionStart;v=v.toUpperCase();t.value=v;try{t.setSelectionRange(pos,pos)}catch(x){}}const P=PR.get();P[t.dataset.pm]=v;P._agg=new Date().toISOString();PR.set(P)});
+  o.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(e.target===o||(b&&b.dataset.a==="ok")){o.remove();draw();return}if(!b)return;
+    if(b.dataset.a==="arch"){o.remove();draw();archSave()}if(b.dataset.a==="new"){o.remove();nuova();draw()}})}
 </script>
 <script src="matricole.js"></script>
 <script src="regupd.js"></script>

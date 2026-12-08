@@ -40,6 +40,12 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .sec{display:none}.sec.on{display:block}
 .x{border:0;background:none;color:var(--ko);font-size:18px;cursor:pointer}
 @media(max-width:560px){td{padding:5px 3px}.hide-s{display:none}}
+.boss{border:2px solid #e60027;border-radius:14px;padding:12px 14px;background:#fff5f6;margin-bottom:14px}.boss .tag{display:inline-block;background:#e60027;color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:2px 10px}
+.boss b{display:block;font-size:18px;margin-top:6px}.boss p{margin:4px 0 8px;font-size:14px}.boss .cta{display:flex;gap:8px;flex-wrap:wrap}
+.aree{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.area{border:1.5px solid;border-radius:14px;overflow:hidden}.area .ah{color:#fff;font-weight:700;font-size:13.5px;padding:7px 12px}
+.pp{padding:9px 12px;border-top:1px solid #0001}.pp:first-of-type{border-top:0}.pp b{display:block;font-size:15.5px}.pp small{color:#555}.pp .cta{display:flex;gap:6px;margin-top:6px}.pp .cta a{flex:1;text-align:center;padding:6px 8px;font-size:13px;background:#fff}
+.mm{display:block;margin-top:5px;font-size:12px;color:#667085}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#e60027"><meta name="apple-mobile-web-app-title" content="Moduli SAT">
 </head>
@@ -136,7 +142,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 <div class="sec" id="s_contatti">
 <section class="card"><h2>Chi contattare in Bosch Home Comfort</h2><div class="body">
  <label style="margin-bottom:10px">Cerca per prodotto o argomento<input id="cq" placeholder="es. Yutaki, ricambi, portale, fattura, BMS"></label>
- <div class="ppl" id="ppl"></div>
+ <div id="ppl"></div>
  <p class="note" style="margin-top:12px">Casella generale Service: <a href="mailto:service-italia@bosch-hcgroup.com">service-italia@bosch-hcgroup.com</a>. Per i codici di allarme non presenti nell'app: <a href="https://aircloud-alarmcode.hitachiaircon.com/it/language" target="_blank" rel="noopener">airCloud Alarm Code</a>.</p>
 </div></section>
 </div>
@@ -197,14 +203,29 @@ async function copyR(k){let t;if(k==="R"){t="Rimborso garanzia RAC (Allegato I 2
  try{await navigator.clipboard.writeText(t);alert("Riepilogo copiato.")}catch(e){prompt("Copiare il riepilogo:",t)}}
 parts();rr();
 // ---------- contatti
-const PPL=[
- {n:"Edoardo Sforza",r:"Service Product Specialist",a:["VRF","RAC","Chiller"],k:"vrf set free air365 mini set free rac split multi residenziale triple c chiller samurai rcma rhma",m:"edoardo.sforza@bosch-hcgroup.com",t:"+393486682063"},
- {n:"Giorgio Lentinu",r:"Service Product Specialist",a:["Pompe di calore","Utopia / IVX"],k:"yutaki airh2o pompe di calore yutampo idronico ut utopia ivx commerciale",m:"giorgio.lentinu@bosch-hcgroup.com",t:"+393472766434"},
- {n:"Roberto Salis",r:"Service Coordinator",a:["Chiller","Service Partner","Legal"],k:"chiller samurai service partner sat contratto legal reclami warranty cost",m:"roberto.salis@bosch-hcgroup.com",t:"+393480034486"},
- {n:"Matteo Arosio",r:"Pre sales Technical Support",a:["Controlli e BMS"],k:"controlli bms csnet modbus bacnet knx gateway hc-a64 aircloud",m:"matteo.arosio@bosch-hcgroup.com",t:"+393440492692"},
- {n:"Claudio Viarengo",r:"Customer Care Specialist",a:["Ricambi","Accesso ai portali"],k:"ricambi ordini prodotti finiti portale hi-service accesso password contratti manutenzione",m:"claudio.viarengo@bosch-hcgroup.com",t:"+393427732493"},
- {n:"Marco Giarda",r:"Service Backoffice",a:["Amministrazione"],k:"amministrazione fatture po ordini d'acquisto pagamenti garanzie avviamenti fornitori",m:"marco.giarda@bosch-hcgroup.com",t:"+393499877423"}];
-function ppl(){const q=$("#cq").value.trim().toLowerCase();$("#ppl").innerHTML=PPL.filter(p=>!q||(p.n+" "+p.r+" "+p.a.join(" ")+" "+p.k).toLowerCase().includes(q)).map(p=>`<div class="p">${p.a.map(a=>`<span class="a">${a}</span>`).join("")}<b>${p.n}</b><small>${p.r}</small><div class="cta"><a class="btn" href="tel:${p.t}">📞 Chiama</a><a class="btn" href="mailto:${p.m}">✉ Email</a></div><small style="display:block;margin-top:6px">${p.m} · ${p.t.replace("+39","+39 ")}</small></div>`).join("")||'<p class="note">Nessun referente trovato: scrivere a service-italia@bosch-hcgroup.com.</p>'}
+const P={
+ rs:{n:"Roberto Salis",r:"Responsabile Service Italia",d:"Coordina i tecnici del Service e la rete dei centri assistenza; segue le problematiche di alto livello e i casi che rischiano di trasformarsi in contestazioni o reclami formali.",m:"roberto.salis@bosch-hcgroup.com",t:"+393480034486"},
+ es:{n:"Edoardo Sforza",r:"Service Product Specialist",m:"edoardo.sforza@bosch-hcgroup.com",t:"+393486682063"},
+ gl:{n:"Giorgio Lentinu",r:"Service Product Specialist",m:"giorgio.lentinu@bosch-hcgroup.com",t:"+393472766434"},
+ ma:{n:"Matteo Arosio",r:"Pre sales Technical Support",m:"matteo.arosio@bosch-hcgroup.com",t:"+393440492692"},
+ cv:{n:"Claudio Viarengo",r:"Customer Care Specialist",m:"claudio.viarengo@bosch-hcgroup.com",t:"+393427732493"},
+ mg:{n:"Marco Giarda",r:"Service Backoffice",m:"marco.giarda@bosch-hcgroup.com",t:"+393499877423"}};
+const AREE=[
+ {t:"VRF Set Free / air365 / Mini Set Free",c:"#0b6fb5",bg:"#e6f1fb",p:["es"],k:"vrf set free air365 mini sidesmart unità interne"},
+ {t:"Climatizzazione residenziale RAC",c:"#0f8a7a",bg:"#e1f5ee",p:["es"],k:"rac split multisplit residenziale triple c"},
+ {t:"Chiller Samurai",c:"#3c3489",bg:"#eeedfe",p:["es","rs"],k:"chiller samurai rcma rhma refrigeratori"},
+ {t:"Pompe di calore Yutaki / airH2O / Yutampo",c:"#2f7d1f",bg:"#eaf3de",p:["gl"],k:"yutaki airh2o pompe di calore yutampo idronico acs"},
+ {t:"Commerciale Utopia / IVX / Primairy",c:"#0e7490",bg:"#e0f4f8",p:["gl"],k:"utopia ivx commerciale primairy ut"},
+ {t:"Controlli e BMS",c:"#8a2b6f",bg:"#fbeaf0",p:["ma"],k:"controlli bms csnet modbus bacnet knx gateway hc-a64 aircloud"},
+ {t:"Ricambi e accesso ai portali",c:"#b45309",bg:"#faeeda",p:["cv"],k:"ricambi ordini hi-parts hi-service warranty portale accesso password contratti manutenzione bacheca"},
+ {t:"Amministrazione",c:"#4b5563",bg:"#f1f0ec",p:["mg"],k:"amministrazione fatture po ordini d'acquisto pagamenti fornitori"}];
+const pc=(x,c)=>`<div class="pp"><b>${x.n}</b><small>${x.r}</small><div class="cta"><a class="btn" href="tel:${x.t}" style="border-color:${c};color:${c}">📞 Chiama</a><a class="btn" href="mailto:${x.m}" style="border-color:${c};color:${c}">✉ Email</a></div><small class="mm">${x.m} · ${x.t.replace("+39","+39 ")}</small></div>`;
+function ppl(){const q=$("#cq").value.trim().toLowerCase(),R=P.rs;let h="";
+ const showR=!q||(R.n+" "+R.r+" "+R.d+" responsabile coordinamento contestazioni reclami escalation").toLowerCase().includes(q);
+ if(showR)h+=`<div class="boss"><div class="tag">Responsabile Service Italia</div><b>${R.n}</b><p>${R.d}</p><div class="cta"><a class="btn pri" href="tel:${R.t}">📞 Chiama</a><a class="btn" href="mailto:${R.m}">✉ Email</a></div><small class="mm">${R.m} · ${R.t.replace("+39","+39 ")}</small></div>`;
+ const L=AREE.filter(a=>!q||(a.t+" "+a.k+" "+a.p.map(k=>P[k].n+" "+P[k].r).join(" ")).toLowerCase().includes(q));
+ h+='<div class="aree">'+L.map(a=>`<div class="area" style="border-color:${a.c};background:${a.bg}"><div class="ah" style="background:${a.c}">${a.t}</div>${a.p.map(k=>pc(P[k],a.c)).join("")}</div>`).join("")+'</div>';
+ $("#ppl").innerHTML=(showR||L.length)?h:'<p class="note">Nessun referente trovato: scrivere a service-italia@bosch-hcgroup.com.</p>'}
 $("#cq").addEventListener("input",ppl);ppl();
 </script>
 </body>
