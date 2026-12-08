@@ -174,13 +174,20 @@ h2.sez{scroll-margin-top:8px}
 #pratm input{width:100%;margin-top:3px;padding:9px;border:1px solid #c9d2df;border-radius:8px;font:inherit;font-size:16px;background:#fff8c4}
 #pratm .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;position:sticky;bottom:-16px;background:#f3f5f8;padding:10px 0}
 .pavv{display:flex;gap:10px;align-items:center;background:#fff1d6;border:1px solid #f3c77a;border-left:5px solid #e08a00;border-radius:12px;padding:10px 14px;margin:-4px 0 12px;color:#6b4200;text-decoration:none;font-size:14px}.pavv b{color:#a86400}.pavv span{flex:1}.pavv[hidden]{display:none}
+/* proposta A: tasti separati dallo sfondo, striscia del colore della fase */
+.ph .it{background:#fff;border:1px solid #d5dce7;border-left:5px solid var(--c,#007bc0);box-shadow:0 1px 3px #0000000f}
+.ph .it:hover,.ph .it:focus-visible{border-color:#b9c3d3;border-left-color:var(--c,#007bc0);box-shadow:0 2px 6px #0000001f}
+.ph .it[aria-expanded="true"],.ph .it.on{background:#f7f9fc}
+.band{padding-top:calc(9px + env(safe-area-inset-top));padding-bottom:9px;font-size:12.5px}
+.hbtn{background:#007bc0!important;color:#fff!important;border:0!important;font-weight:700!important;padding:9px 14px!important;box-shadow:0 2px 6px #007bc04d}
+.hbtn:hover{background:#00629a!important}
 </style>
 <script src="pratica.js"></script><script src="profilo.js"></script><script src="pdffill.js"></script><script src="trasf.js"></script><script src="mobile.js"></script>
 </head>
 <body>
 <header>
   <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Rev. 10/2026</div>
-  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2430</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.08-2500</small></h1><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div>
 </header>
 <main>
 <div id="imp"></div>
