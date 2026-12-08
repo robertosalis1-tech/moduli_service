@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Questionario di gradimento SAT</title>
+<style>
+:root{--red:#e60027;--navy:#1f2b45;--blue:#3d7ab8;--txt:#1f2b45;--mut:#667085;--line:#d5dce7;--bg:#f3f5f8;--fld:#fff8c4;--ok:#16794a;--okbg:#ddf3e6;--warn:#a86400;--warnbg:#fff1d6;--ko:#c00;--kobg:#ffe1e1}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px #0002}
+.band{background:var(--red);color:#fff;font-size:12px;padding:4px 16px}
+.hd{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+.hd img{height:24px}
+.hd h1{font-size:17px;margin:0;flex:1;min-width:200px}
+.hd h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;color:var(--navy);text-decoration:none;display:inline-block}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+.navw{background:#fff;border-top:1px solid var(--line)}
+nav{max-width:1100px;margin:auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav button{border:0;background:none;padding:9px 11px;font:inherit;font-size:14px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--navy);border-color:var(--red)}
+nav button i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle;background:#ccd}
+nav button i.ok{background:var(--ok)}nav button i.warn{background:#e0a020}
+.prog{height:4px;background:#e6e9ef}.prog div{height:4px;background:var(--red);width:0;transition:width .3s}
+main{max-width:1100px;margin:auto;padding:14px 16px 90px}
+.intro{background:#fff;border-radius:12px;padding:14px 16px;margin:0 0 14px;box-shadow:0 1px 3px #0001;font-size:14px}
+.intro b{color:var(--navy)}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0001;margin:0 0 14px;overflow:hidden}
+.card>h2{margin:0;padding:9px 14px;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em;background:var(--blue);color:#fff}
+.body{padding:4px 14px 12px}
+.q{padding:10px 0;border-bottom:1px solid #eef1f5}
+.q:last-child{border-bottom:0}
+.q>.l{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.q>.l em{color:var(--red);font-style:normal}
+.q>.l u{text-decoration:none;font-weight:400;color:var(--mut);font-size:12.5px;display:block}
+.q.miss>.l{color:var(--ko)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;padding:8px 9px;border:1px solid #c9d2df;border-radius:8px;font:inherit;background:var(--fld)}
+textarea{min-height:76px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}
+.grid label{display:block;font-size:12px;font-weight:600;color:var(--navy)}
+.grid label input,.grid label select{margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.chip.on{background:#e8eef7;border-color:var(--blue);color:var(--navy);font-weight:600}
+.chip input{width:17px;height:17px;margin:0;accent-color:var(--red)}
+.rate{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rate button{min-width:44px;height:40px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--navy);padding:0 8px}
+.rate button small{display:block;font-size:9.5px;font-weight:500;color:var(--mut);line-height:1}
+.rate button.on{color:#fff;border-color:transparent}
+.rate button.on small{color:#fffc}
+.rate button.on.v1{background:#c62828}.rate button.on.v2{background:#ef6c00}.rate button.on.v3{background:#c9a400}.rate button.on.v4{background:#5a9e3a}.rate button.on.v5{background:#16794a}
+.rate button.na{font-weight:500;font-size:12.5px;color:var(--mut)}
+.rate button.na.on{background:#8a98aa}
+.rrow{display:grid;grid-template-columns:minmax(180px,1.1fr) 2fr;gap:6px 14px;align-items:center;padding:7px 0;border-bottom:1px dashed #e4e8ee}
+.rrow:last-child{border-bottom:0}
+.rrow .t{font-size:14px}
+@media(max-width:640px){.rrow{grid-template-columns:1fr}}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-width:620px}
+.nps button{height:40px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--navy);padding:0}
+.nps button.on.d{background:#c62828;color:#fff;border-color:transparent}.nps button.on.p{background:#c9a400;color:#fff;border-color:transparent}.nps button.on.r{background:#16794a;color:#fff;border-color:transparent}
+.npsl{display:flex;justify-content:space-between;max-width:620px;font-size:11.5px;color:var(--mut);margin-top:3px}
+table{border-collapse:collapse;width:100%}
+th{background:var(--blue);color:#fff;font-size:12px;text-align:left;padding:6px 7px}
+td{border-bottom:1px solid var(--line);padding:6px 6px;font-size:13.5px;vertical-align:middle}
+td select{padding:5px 6px;font-size:13px}
+td .rate button{min-width:34px;height:32px;font-size:13px}
+.scroll{overflow-x:auto}
+.tip{background:#fbe1e1;color:#8a0a0a;font-size:12.5px;font-style:italic;padding:7px 10px;border-radius:8px;margin:10px 0 0}
+.info{background:#e8f1fb;color:#123f6b;font-size:13px;padding:9px 11px;border-radius:8px;margin:10px 0 0}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -1px 4px #0002;z-index:15}
+.foot .in{max-width:1100px;margin:auto;display:flex;gap:10px;padding:9px 16px;align-items:center}
+.foot .in span{flex:1;font-size:12.5px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.sum{font-size:13.5px}
+.sum h3{font-size:13px;text-transform:uppercase;color:var(--blue);margin:14px 0 4px}
+.sum div{padding:2px 0;border-bottom:1px dotted #e4e8ee;display:flex;gap:10px}
+.sum div b{flex:0 0 46%;font-weight:600;color:var(--navy)}
+.done{text-align:center;padding:30px 16px}
+.done .big{font-size:44px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; MOD 07.1 - Rev. 12/2026</div>
+  <div class="hd"><a class="btn sm" href="./" style="white-space:nowrap">← Moduli</a>
+    <img src="logo.png" alt="Bosch">
+    <h1>Questionario di gradimento SAT<small>MOD 07.1 · app Moduli Service · circa 8 minuti</small></h1>
+    <button class="btn sm" onclick="if(confirm('Cancellare tutte le risposte?')){A={};save();tab=0;render()}">Ricomincia</button>
+  </div>
+  <div class="navw"><nav id="nav"></nav></div>
+  <div class="prog"><div id="prog"></div></div>
+</header>
+<main id="main"></main>
+<div class="foot"><div class="in">
+  <button class="btn" id="bPrev" onclick="go(tab-1)">← Indietro</button>
+  <span id="fmsg"></span>
+  <button class="btn pri" id="bNext" onclick="go(tab+1)">Avanti →</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const MAIL="roberto.salis@bosch-hcgroup.com";
+const KEY="bhc_questionario_sat_v1";
+const RL=["Scarso","Insuff.","Suff.","Buono","Ottimo"];
+const LINEE=["Climatizzatori residenziali (RAC / split)","Yutaki (pompe di calore aria-acqua)","Yutampo / Yutaki S-Combi Lite","Utopia / Mini Set Free","VRF Set Free / air365","Chiller Samurai","Controlli centralizzati (CSNET, BMS, airCloud)"];
+const MODULI=[["01.2","Primo avviamento Yutaki"],["02.2","Avviamento Utopia"],["02.3","Avviamento Mini Set Free"],["03.1/03.2","Check list e verifica Set Free"],["03.3","Avviamento Set Free"],["04.1","Avviamento CSNET"],["04.3","Gateway BMS"],["05.2","Avviamento chiller Samurai"],["06.1","Modulo di intervento"],["06.2","Sostituzione compressore"],["06.3","Danno da trasporto"],["06.4","Manutenzione"],["","Verifica garanzia (ricerca matricola)"]];
+
+/* Struttura: ogni sezione = una scheda */
+const SEC=[
+{t:"Chi risponde",cards:[
+ {h:"Dati del centro assistenza",q:[
+  {k:"grid",f:[{id:"sat",l:"Ragione sociale SAT",req:1},{id:"nome",l:"Nome e cognome di chi compila",req:1}]},
+  {k:"grid",f:[{id:"prov",l:"Provincia (sigla)",max:2},{id:"ntec",l:"N. tecnici che usano i moduli",type:"number"}]},
+  {k:"radio",id:"ruolo",l:"Il tuo ruolo",req:1,o:["Titolare / responsabile","Tecnico","Amministrazione / back office"]},
+  {k:"radio",id:"anni",l:"Da quanto tempo siete centro assistenza Hitachi?",o:["Meno di 1 anno","1-3 anni","3-10 anni","Oltre 10 anni"]},
+  {k:"chips",id:"linee",l:"Su quali linee di prodotto lavorate?",u:"Puoi selezionarne più di una: nella scheda Prodotti ti chiederemo un giudizio solo su queste.",req:1,o:LINEE},
+ ]}]},
+{t:"App Moduli Service",cards:[
+ {h:"Uso dell'app",q:[
+  {k:"radio",id:"app_uso",l:"Quanto spesso usi l'app?",req:1,o:["Ogni settimana","Ogni mese","Raramente","Non l'ho ancora usata"]},
+  {k:"chips",id:"app_disp",l:"Da quale dispositivo?",o:["Smartphone Android","iPhone","Tablet","PC / portatile"]},
+  {k:"radio",id:"app_pref",l:"Per compilare i moduli preferisci…",o:["L'app Moduli Service","I PDF compilabili con Acrobat","Il cartaceo","Indifferente"]},
+ ]},
+ {h:"Valuta l'app",skip:"app_uso=Non l'ho ancora usata",q:[
+  {k:"rates",l:"Dai un voto da 1 (scarso) a 5 (ottimo)",r:[["app_facile","Facilità d'uso e navigazione"],["app_veloce","Velocità e stabilità"],["app_campi","Chiarezza di campi e istruzioni"],["app_calc","Calcoli e controlli automatici (campi verdi, avvisi)"],["app_firma","Firma su schermo"],["app_pdf","Generazione e invio del PDF"],["app_dati","Passaggio dati tra moduli (pratica corrente)"],["app_offline","Uso senza connessione in cantiere"]]},
+  {k:"nps",id:"app_nps",l:"Quanto consiglieresti l'app a un collega tecnico?",u:"0 = per niente, 10 = sicuramente"},
+  {k:"chips",id:"app_prob",l:"Hai avuto qualcuno di questi problemi?",o:["Il PDF non si genera","Problemi con l'invio e-mail","La firma non funziona bene","Dati persi o cancellati","App lenta o bloccata","Testi troppo piccoli su telefono","Non trovo il modulo giusto","Nessun problema"]},
+  {k:"txt",id:"app_note",l:"Cosa aggiungeresti o cambieresti nell'app?",area:1},
+ ]}]},
+{t:"Moduli e procedure",cards:[
+ {h:"Moduli che usi",q:[
+  {k:"modtab",l:"Per ogni modulo indica se lo usi e quanto è chiaro e veloce da compilare",u:"Lascia vuoto il voto dei moduli che non usi."},
+  {k:"radio",id:"mod_tempo",l:"Rispetto ai vecchi moduli, il tempo di compilazione è…",o:["Diminuito","Uguale","Aumentato","Non so"]},
+ ]},
+ {h:"Guide, procedure e Service Tool",q:[
+  {k:"rates",l:"Dai un voto da 1 a 5",r:[["doc_guide","Guide SAT (moduli di avviamento, app)"],["doc_ps","Procedure Service (PS) e circolari"],["doc_st","Guida Service Tool e H-LINK Analyzer"],["doc_tec","Documentazione tecnica di prodotto (manuali, schemi)"]]},
+  {k:"radio",id:"st_ha",l:"Avete l'Hitachi Service Tool?",o:["Sì, ne abbiamo almeno uno","No, intendiamo acquistarlo","No"]},
+  {k:"radio",id:"st_obbl",l:"La registrazione con Service Tool a ogni primo avviamento è per voi…",o:["Sostenibile","Sostenibile ma richiede più tempo","Difficile da rispettare"]},
+  {k:"txt",id:"mod_note",l:"Note su moduli e procedure (campi mancanti, passaggi poco chiari…)",area:1},
+ ]}]},
+{t:"Service in generale",cards:[
+ {h:"Rapporto con il Service Bosch / Hitachi",q:[
+  {k:"rates",l:"Dai un voto da 1 a 5",r:[["sv_tel","Supporto tecnico telefonico"],["sv_mail","Tempi di risposta alle e-mail"],["sv_comp","Competenza dei tecnici del Service"],["sv_campo","Supporto in campo (affiancamenti, sopralluoghi)"],["sv_gar","Gestione delle pratiche di garanzia"],["sv_portale","Portale garanzie / FOCUS"],["sv_pag","Tempi di riconoscimento e pagamento interventi"],["sv_ric","Disponibilità dei ricambi"],["sv_ricT","Tempi di consegna dei ricambi"],["sv_form","Formazione e corsi tecnici"],["sv_com","Comunicazione e aggiornamenti (circolari, novità)"]]},
+  {k:"rate1",id:"sv_tot",l:"Soddisfazione complessiva verso il Service",req:1},
+  {k:"nps",id:"sv_nps",l:"Quanto consiglieresti a un'altra azienda di diventare centro assistenza Hitachi?",u:"0 = per niente, 10 = sicuramente"},
+  {k:"radio",id:"sv_trend",l:"Rispetto a 12 mesi fa il Service è…",o:["Migliorato","Uguale","Peggiorato","Non so"]},
+ ]}]},
+{t:"Prodotti e servizi",cards:[
+ {h:"Giudizio sui prodotti",q:[
+  {k:"prodtab",l:"Per ogni linea su cui lavorate, dai un voto da 1 a 5"},
+  {k:"txt",id:"prod_guasto",l:"Qual è il guasto o il problema più ricorrente che riscontrate? Su quale modello?",area:1},
+ ]},
+ {h:"Servizi particolari",q:[
+  {k:"rates",l:"Dai un voto ai servizi che avete usato (N/U = non usato)",r:[["ss_corsi","Corsi in aula / online"],["ss_st","Service Tool e software di diagnosi"],["ss_air","airCloud / app di controllo per il cliente"],["ss_csnet","Supporto per CSNET e integrazioni BMS"],["ss_carica","Calcolatore carica refrigerante VRF"],["ss_danni","Gestione danni da trasporto"],["ss_manut","Contratti di manutenzione"]],na:1},
+  {k:"txt",id:"ss_nuovi",l:"Quali servizi o strumenti vorreste che offrissimo?",area:1},
+ ]}]},
+{t:"Suggerimenti e invio",cards:[
+ {h:"Suggerimenti",q:[
+  {k:"txt",id:"sg_bene",l:"Cosa funziona bene e non dovremmo cambiare?",area:1},
+  {k:"txt",id:"sg_migl",l:"Le tre cose che miglioreresti per prime",area:1},
+  {k:"radio",id:"sg_ric",l:"Possiamo ricontattarti per approfondire le tue risposte?",o:["Sì","No"]},
+  {k:"grid",if:"sg_ric=Sì",f:[{id:"sg_tel",l:"Telefono",type:"tel"},{id:"sg_mail",l:"E-mail",type:"email"}]},
+ ]},
+ {h:"Privacy e invio",q:[
+  {k:"chk",id:"privacy",req:1,l:"Acconsento al trattamento delle risposte da parte di Bosch Home Comfort Cooling and Heating SAS al solo fine di migliorare i servizi di assistenza (Reg. UE 2016/679)."},
+  {k:"send"},
+ ]}]}
+];
+
+let A={},tab=0,sent=false;
+try{A=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){A={}}
+/* precompila i dati SAT dalla pratica corrente dell'app, se presenti */
+try{const p=JSON.parse(localStorage.getItem("bhc_pratica_corrente_v1")||"{}");if(!A.sat&&p.sat)A.sat=p.sat;if(!A.nome&&p.tecnico)A.nome=p.tecnico}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+function cond(c){if(!c)return true;const [k,v]=c.split("=");return v===undefined?!!A[k]:A[k]===v}
+function vis(o){return (!o.if||cond(o.if))&&(!o.ifnot||!A[o.ifnot])}
+function arr(id){return Array.isArray(A[id])?A[id]:[]}
+
+function rateBtns(id,na){let h='<div class="rate" data-r="'+id+'">';for(let v=1;v<=5;v++)h+='<button type="button" class="v'+v+(A[id]==v?' on':'')+'" data-v="'+v+'">'+v+'<small>'+RL[v-1]+'</small></button>';if(na)h+='<button type="button" class="na'+(A[id]==="NU"?' on':'')+'" data-v="NU">N/U</button>';return h+'</div>'}
+function lab(q){return '<div class="l">'+esc(q.l)+(q.req?' <em>*</em>':'')+(q.u?'<u>'+esc(q.u)+'</u>':'')+'</div>'}
+
+function renderQ(q){
+ if(!vis(q))return "";
+ const miss=q.req&&showMiss&&!answered(q)?' miss':'';
+ switch(q.k){
+ case "chk":return '<div class="q'+miss+'"><label class="chip'+(A[q.id]?' on':'')+'" style="border-radius:10px;align-items:flex-start"><input type="checkbox" data-c="'+q.id+'"'+(A[q.id]?' checked':'')+'><span>'+esc(q.l)+(q.req?' <em style="color:var(--red);font-style:normal">*</em>':'')+(q.u?'<br><small style="color:var(--mut);font-weight:400">'+esc(q.u)+'</small>':'')+'</span></label></div>';
+ case "grid":return '<div class="q"><div class="grid">'+q.f.map(f=>'<label class="'+(f.req&&showMiss&&!A[f.id]?'miss':'')+'" style="'+(f.req&&showMiss&&!A[f.id]?'color:var(--ko)':'')+'">'+esc(f.l)+(f.req?' <em style="color:var(--red);font-style:normal">*</em>':'')+'<input type="'+(f.type||"text")+'" data-t="'+f.id+'" value="'+esc(A[f.id])+'"'+(f.max?' maxlength="'+f.max+'" style="text-transform:uppercase"':'')+'></label>').join("")+'</div></div>';
+ case "radio":return '<div class="q'+miss+'">'+lab(q)+'<div class="chips">'+q.o.map(o=>'<label class="chip'+(A[q.id]===o?' on':'')+'"><input type="radio" name="'+q.id+'" data-o="'+q.id+'" value="'+esc(o)+'"'+(A[q.id]===o?' checked':'')+'>'+esc(o)+'</label>').join("")+'</div></div>';
+ case "chips":return '<div class="q'+miss+'">'+lab(q)+'<div class="chips">'+q.o.map(o=>{const on=arr(q.id).includes(o);return '<label class="chip'+(on?' on':'')+'"><input type="checkbox" data-m="'+q.id+'" value="'+esc(o)+'"'+(on?' checked':'')+'>'+esc(o)+'</label>'}).join("")+'</div></div>';
+ case "txt":return '<div class="q">'+lab(q)+(q.area?'<textarea data-t="'+q.id+'">'+esc(A[q.id])+'</textarea>':'<input type="text" data-t="'+q.id+'" value="'+esc(A[q.id])+'">')+'</div>';
+ case "rates":return '<div class="q">'+lab(q)+q.r.map(r=>'<div class="rrow"><div class="t">'+esc(r[1])+'</div>'+rateBtns(r[0],q.na)+'</div>').join("")+'</div>';
+ case "rate1":return '<div class="q'+miss+'">'+lab(q)+rateBtns(q.id)+'</div>';
+ case "nps":{let h='<div class="q">'+lab(q)+'<div class="nps" data-n="'+q.id+'">';for(let v=0;v<=10;v++){const c=v<=6?'d':v<=8?'p':'r';h+='<button type="button" class="'+c+(A[q.id]===v?' on':'')+'" data-v="'+v+'">'+v+'</button>'}return h+'</div><div class="npsl"><span>Per niente</span><span>Sicuramente</span></div></div>'}
+ case "modtab":return '<div class="q">'+lab(q)+'<div class="scroll"><table><tr><th>MOD</th><th>Modulo</th><th>Lo usi?</th><th>Voto chiarezza e velocità</th></tr>'+MODULI.map((m,i)=>{const u="mu_"+i,r="mr_"+i;return '<tr><td style="font-weight:700;color:#1f4f78;white-space:nowrap">'+m[0]+'</td><td>'+esc(m[1])+'</td><td><select data-s="'+u+'"><option></option>'+["Spesso","A volte","Mai"].map(o=>'<option'+(A[u]===o?' selected':'')+'>'+o+'</option>').join("")+'</select></td><td>'+(A[u]==="Mai"?'<span style="color:var(--mut);font-size:12px">—</span>':rateBtns(r))+'</td></tr>'}).join("")+'</table></div></div>';
+ case "prodtab":{const L=arr("linee");if(!L.length)return '<div class="q">'+lab(q)+'<div class="tip">Nessuna linea selezionata nella scheda "Chi risponde".</div></div>';
+  const C=[["af","Affidabilità"],["in","Facilità di installazione e avviamento"],["di","Diagnostica e codici di allarme"],["do","Documentazione"]];
+  return '<div class="q">'+lab(q)+L.map(l=>{const i=LINEE.indexOf(l);return '<div style="margin:10px 0 4px;font-weight:700;color:var(--blue);font-size:13.5px">'+esc(l)+'</div>'+C.map(c=>'<div class="rrow"><div class="t">'+c[1]+'</div>'+rateBtns("p"+i+"_"+c[0])+'</div>').join("")}).join("")+'</div>'}
+ case "send":return '<div class="q"><div class="info">Premendo <b>Invia</b> viene creato un file con le risposte (<b>Questionario_SAT.csv</b>) da inviare a <b>'+MAIL+'</b>. Su telefono si apre la condivisione: scegli la tua app di posta. Su PC il file viene scaricato e si apre una e-mail già pronta: <b>ricordati di allegare il file</b>.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" type="button" onclick="send()">✉ Invia il questionario</button><button class="btn" type="button" onclick="showSum()">Rivedi le risposte</button></div><div id="sumbox"></div></div>';
+ }return "";
+}
+let showMiss=false;
+function answered(q){if(q.k==="chips")return arr(q.id).length>0;if(q.k==="grid")return q.f.every(f=>!f.req||A[f.id]);return A[q.id]!==undefined&&A[q.id]!==""&&A[q.id]!==false}
+function allQ(s){return SEC[s].cards.flatMap(c=>c.skip&&cond(c.skip)?[]:c.q).filter(vis)}
+function secState(s){const Q=allQ(s);const req=Q.filter(q=>q.req||(q.k==="grid"&&q.f.some(f=>f.req)));if(req.some(q=>!answered(q)))return "warn";const any=Q.some(q=>q.k!=="send"&&(q.k==="rates"?q.r.some(r=>A[r[0]]!==undefined):q.k==="grid"?q.f.some(f=>A[f.id]):answered(q)));return any?"ok":""}
+
+function render(){
+ $("#nav").innerHTML=SEC.map((s,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+(i+1)+'. '+s.t+'<i class="'+secState(i)+'"></i></button>').join("");
+ $("#prog").style.width=((tab+1)/SEC.length*100)+"%";
+ if(sent){$("#main").innerHTML='<div class="card"><div class="done"><div class="big">✓</div><h2 style="color:var(--ok)">Grazie per il tuo contributo!</h2><p>Se il file non è stato allegato in automatico, allegalo all\'e-mail per '+MAIL+'.</p><button class="btn" onclick="sent=false;render()">Torna al questionario</button></div></div>';return}
+ let h=tab===0?'<div class="intro"><b>Ci aiuti a migliorare?</b> Vogliamo sapere cosa pensi della nuova app, dei moduli e del Service in generale. Bastano circa 8 minuti; le domande con <b style="color:var(--red)">*</b> sono obbligatorie, tutte le altre puoi saltarle. Le risposte restano salvate su questo dispositivo finché non le invii.</div>':'';
+ h+=SEC[tab].cards.map(c=>{if(c.skip&&cond(c.skip))return '<div class="card"><h2>'+esc(c.h)+'</h2><div class="body"><div class="info">Sezione saltata perché non hai ancora usato l\'app.</div></div></div>';return '<div class="card"><h2>'+esc(c.h)+'</h2><div class="body">'+c.q.map(renderQ).join("")+'</div></div>'}).join("");
+ $("#main").innerHTML=h;
+ $("#bPrev").style.visibility=tab?"visible":"hidden";
+ $("#bNext").classList.toggle("hide",tab===SEC.length-1);
+ $("#fmsg").textContent="Scheda "+(tab+1)+" di "+SEC.length;
+ const on=document.querySelector("#nav button.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
+}
+function go(i){if(i<0||i>=SEC.length)return;tab=i;render();window.scrollTo(0,0)}
+function upd(){save();const y=window.scrollY;render();window.scrollTo(0,y)}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".rate button,.nps button");if(!b)return;
+ const box=b.parentElement;const id=box.dataset.r||box.dataset.n;let v=b.dataset.v;v=v==="NU"?v:+v;
+ A[id]=A[id]===v?undefined:v;if(A[id]===undefined)delete A[id];upd();
+});
+document.addEventListener("change",e=>{
+ const t=e.target,d=t.dataset;
+ if(d.c){A[d.c]=t.checked;upd()}
+ else if(d.o){A[d.o]=t.value;upd()}
+ else if(d.m){const a=arr(d.m).filter(x=>x!==t.value);if(t.checked)a.push(t.value);A[d.m]=a;upd()}
+ else if(d.s){A[d.s]=t.value;upd()}
+});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.t){A[d.t]=e.target.dataset.t==="prov"?e.target.value.toUpperCase():e.target.value;save()}});
+document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.t){const n=$("#nav");if(n)n.innerHTML=SEC.map((s,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+(i+1)+'. '+s.t+'<i class="'+secState(i)+'"></i></button>').join("")}});
+
+/* elenco piatto di tutte le colonne, nello stesso ordine per ogni SAT: così i CSV si incollano uno sotto l'altro in Excel */
+function columns(){
+ const C=[["data","Data invio"],["sat","Ragione sociale SAT"],["nome","Compilatore"]];
+ SEC.forEach(s=>s.cards.forEach(c=>c.q.forEach(q=>{
+  if(q.k==="grid")q.f.forEach(f=>{if(f.id!=="sat"&&f.id!=="nome")C.push([f.id,f.l])});
+  else if(q.k==="rates")q.r.forEach(r=>C.push([r[0],r[1]]));
+  else if(q.k==="modtab")MODULI.forEach((m,i)=>{C.push(["mu_"+i,"MOD "+m[0]+" "+m[1]+" - uso"]);C.push(["mr_"+i,"MOD "+m[0]+" "+m[1]+" - voto"])});
+  else if(q.k==="prodtab")LINEE.forEach((l,i)=>[["af","affidabilità"],["in","installazione"],["di","diagnostica"],["do","documentazione"]].forEach(c=>C.push(["p"+i+"_"+c[0],l+" - "+c[1]])));
+  else if(q.id&&q.k!=="send")C.push([q.id,q.l]);
+ })));
+ return C;
+}
+function val(id){let v=A[id];if(Array.isArray(v))v=v.join(" | ");if(v===true)v="Sì";if(v===false||v===undefined)v="";return String(v)}
+function csv(){const C=columns();A.data=new Date().toLocaleDateString("it-IT");const q=s=>'"'+String(s).replace(/"/g,'""').replace(/\r?\n/g," ")+'"';return "﻿"+C.map(c=>q(c[1])).join(";")+"\r\n"+C.map(c=>q(val(c[0]))).join(";")+"\r\n"}
+function missing(){const m=[];SEC.forEach((s,i)=>allQ(i).forEach(q=>{if(q.k==="grid"){q.f.forEach(f=>{if(f.req&&!A[f.id])m.push([i,f.l])})}else if(q.req&&!answered(q))m.push([i,q.l])}));return m}
+function showSum(){
+ const C=columns();let h='<div class="sum">';let last="";
+ C.forEach(c=>{const v=val(c[0]);if(!v||c[0]==="data")return;h+='<div><b>'+esc(c[1])+'</b><span>'+esc(v)+'</span></div>'});
+ $("#sumbox").innerHTML=h+'</div>';
+}
+async function send(){
+ const m=missing();
+ if(m.length){showMiss=true;go(m[0][0]);toast("Manca: "+(m[0][1].length>60?m[0][1].slice(0,57)+"…":m[0][1]));return}
+ const name="Questionario_SAT"+(!A.sat?"":"_"+A.sat.replace(/[^A-Za-z0-9]+/g,"_").slice(0,30))+".csv";
+ const blob=new Blob([csv()],{type:"text/csv"});const file=new File([blob],name,{type:"text/csv"});
+ const sub="Questionario di gradimento SAT"+(!A.sat?"":" - "+A.sat);
+ const txt="Buongiorno,\nin allegato le risposte al questionario di gradimento dell'app Moduli Service e del Service.\n\nSoddisfazione complessiva: "+(A.sv_tot||"-")+"/5\n\nCordiali saluti";
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:sub,text:txt});sent=true;render();return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>{location.href="mailto:"+encodeURIComponent(MAIL)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(txt+"\n\n(allegare il file appena scaricato: "+name+")")},800);
+ sent=true;render();
+}
+render();
+</script>
+</body>
+</html>
