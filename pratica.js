@@ -9,7 +9,7 @@ var MAP={
  "064":{sat_rs:"sat",sat_tecnico:"tecnico",sat_tel:"sat_tel",sat_email:"sat_email",cl_nome:"cliente",cl_ind:"indirizzo",cl_cap:"cap",cl_citta:"citta",cl_tel:"tel_cli",cl_email:"email_cli",mn_avv_num:"focus66",mn_avv_data:"data_avv",un_refr:"refrigerante",un1_mod:"mod_ui",un1_sn:"ser_ui",un2_mod:"mod_ue",un2_sn:"ser_ue"},"011":{inst_ditta:"installatore",inst_tel:"tel_inst",inst_mail:"email_inst",focus:"focus66",gas:"refrigerante",ue_mod:"mod_ue",ue_sn:"ser_ue",ui_mod:"mod_ui",ui_sn:"ser_ui",cli_tel:"tel_cli",cli_via:"indirizzo",cli_cap:"cap",cli_citta:"citta",cli_mail:"email_cli"},
  "021":{pu_focus:"focus66",pu_cliente:"cliente",pu_installatore:"installatore",pu_indirizzo:"indirizzo"},
  "031":{pr_focus:"focus66",pr_cliente:"cliente",pr_installatore:"installatore",pr_indirizzo:"indirizzo"},
- "032":{vi_cliente:"cliente",vi_installatore:"installatore",vi_nome_tecnico:"tecnico"},
+ "0111":{pv_cliente:"cliente",pv_ind:"indirizzo",pv_citta:"citta",pv_tel:"tel_cli",pv_focus:"focus66",pv_tecnico:"tecnico",pv_sat:"sat",pv_inst:"installatore",pv_refr:"refrigerante",pv_u1_uem:"mod_ue",pv_u1_ues:"ser_ue",pv_u1_uim:"mod_ui",pv_u1_uis:"ser_ui"},"032":{vi_cliente:"cliente",vi_installatore:"installatore",vi_nome_tecnico:"tecnico"},
  "033":{v_cliente:"cliente",v_tel:"tel_cli",v_mail:"email_cli",v_ind:"indirizzo",v_focus:"focus66",v_data:"data_avv",v_inst:"installatore",v_sat:"sat",v_tec:"tecnico",s1_m1_mod:"mod_ue",s1_m1_sn:"ser_ue"},
  "041":{imp_nome:"cliente",focus:"focus66",imp_ind:"indirizzo",inst:"installatore",data_avv:"data_avv",firma_2_nome:"tecnico"},
  "043":{imp_nome:"cliente",focus:"focus66",imp_ind:"indirizzo",inst:"installatore",data_avv:"data_avv",firma_2_nome:"tecnico"},
