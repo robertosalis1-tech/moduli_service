@@ -202,7 +202,7 @@ h2.sez{scroll-margin-top:8px}
 <body>
 <header>
   <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Rev. 10/2026</div>
-  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.10-1000</small></h1><div class="hbx"><a class="btn sm hbtn hbtn2" href="guasti.html?m=uff" title="Prima chiamata dell'utente: domande, matricola, documenti, cartolina e MOD 06.1 per il tecnico">🔎 Ricerca guasto 1° livello</a><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div></div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Moduli Service<small>Avviamenti, interventi e garanzia · versione 2026.12.10-1400</small></h1><div class="hbx"><a class="btn sm hbtn hbtn2" href="guasti.html?m=uff" title="Prima chiamata dell'utente: domande, matricola, documenti, cartolina e MOD 06.1 per il tecnico">🔎 Ricerca guasto 1° livello</a><button class="btn sm hbtn" onclick="showGuide()">📚 Guide utili</button></div></div>
 </header>
 <main>
 <div id="imp"></div>
@@ -273,9 +273,11 @@ h2.sez{scroll-margin-top:8px}
   <div class="tip">i &nbsp;Le matricole vengono lette dalle pratiche salvate su questo telefono (avviamenti, MOD 06.1, cartoline). Il file contiene solo matricola, modello, tipo di evento, data, numero Focus e nome del SAT: <b>nessun dato dell'utente finale</b>. Il Service le confronta con le spedizioni e le aggiunge al registro che trovi in «Verifica garanzia». Inviale almeno una volta al mese.</div>
 </div>
 <div id="tpl_guide"><section id="guidebox"><div class="body pdfs" id="guide"><a href="guide/Condizioni-Generali-di-Garanzia-2026.pdf" target="_blank" rel="noopener">Condizioni Generali di Garanzia Hitachi 2026 (rev. V13_02, versione certificata)<span>PDF</span></a>
+<a href="guide/Condizioni-Generali-di-Vendita.pdf" target="_blank" rel="noopener">Condizioni Generali di Vendita Hitachi Cooling &amp; Heating (v. 2/2026)<span>PDF</span></a>
 <a href="guide/Guida-Installatore-Check-list.pdf" target="_blank" rel="noopener">Guida per l'installatore - Come compilare la check list pre-avviamento (da inviare all'installatore)<span>PDF</span></a>
 <a href="guide/Guida-SAT-App-Moduli-Service.pdf" target="_blank" rel="noopener">Guida SAT - App Moduli Service (installazione, moduli, copie PDF, check list)<span>PDF</span></a>
 <a href="guide/Guida-SAT-Moduli-di-avviamento-Hitachi.pdf" target="_blank" rel="noopener">Guida SAT - Moduli di avviamento Hitachi (quali moduli usare, invio, cartolina, privacy)<span>PDF</span></a>
+<a href="guide/Guida-SAT-Gestione-avviamenti-Focus.pdf" target="_blank" rel="noopener">Guida SAT - Gestione degli avviamenti su Focus (ordini /AUDIT o /W, avviamento, ARG: cosa caricare e quando)<span>PDF</span></a>
 <a href="guide/Guida-SAT-Service-Tool-v3.5.1-e-H-LINK-Analyzer.pdf" target="_blank" rel="noopener">Guida SAT - Service Tool v3.5.1 e H-LINK Analyzer (registrazione obbligatoria a ogni primo avviamento, invio, diagnosi bus H-Link)<span>PDF</span></a>
 <a href="guide/Guida-SAT-CSNET-Manager-2-e-CSNET-Lite.pdf" target="_blank" rel="noopener">Guida SAT - CSNET Manager 2 T10, CSNET Lite e accesso web (programmazione, MOD 04.1)<span>PDF</span></a>
 <a href="guide/Guida-SAT-Gateway-Modbus-e-KNX.pdf" target="_blank" rel="noopener">Guida SAT - Gateway Modbus HC-A64MB e KNX (HC-A16KNX, KNX001, MOD 04.3)<span>PDF</span></a>
@@ -295,6 +297,7 @@ h2.sez{scroll-margin-top:8px}
 </div>
 </main>
 <script>
+try{sessionStorage.removeItem("ms_home")}catch(e){}
 const F=[["cliente","Cliente"],["indirizzo","Indirizzo"],["citta","Città"],["tel_cli","Telefono cliente"],["email_cli","Email cliente"],["installatore","Ditta installatrice"],["tel_inst","Tel. installatore"],["sat","SAT"],["tecnico","Tecnico SAT"],["mod_ue","Modello U.E."],["ser_ue","Matricola U.E."],["mod_ui","Modello U.I."],["ser_ui","Matricola U.I."],["refrigerante","Refrigerante"],["focus66","N° avv. Focus 66"],["data_avv","Data avviamento"]];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 

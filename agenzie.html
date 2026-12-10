@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moduli Agenzie">
+<meta name="theme-color" content="#e60027">
+<link rel="manifest" href="manifest-agenzie.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Area agenzie - Moduli Service Hitachi</title>
+<style>
+
+:root{--red:#e60027;--navy:#1f2b45;--blue:#3d7ab8;--txt:#1f2b45;--mut:#667085;--line:#d5dce7;--bg:#f3f5f8;--fld:#fff8c4;--ok:#16794a;--okbg:#ddf3e6;--warn:#a86400;--warnbg:#fff1d6;--ko:#c00;--kobg:#ffe1e1;--na:#eceef1}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px #0002}
+.band{background:var(--red);color:#fff;font-size:12px;padding:4px 16px}
+.hd{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+.hd img{height:24px}
+.hd h1{font-size:17px;margin:0;flex:1;min-width:200px}
+.hd h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;color:var(--navy)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+nav{max-width:1100px;margin:auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav button{border:0;background:none;padding:9px 11px;font:inherit;font-size:14px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--navy);border-color:var(--red)}
+nav button i{font-style:normal;display:inline-block;min-width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle;background:#ccd}
+nav button i.ok{background:var(--ok)}nav button i.warn{background:#e0a020}nav button i.ko{background:var(--ko)}
+main{max-width:1100px;margin:auto;padding:14px 16px 80px}
+.pane{display:none}.pane.on{display:block}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0001;margin:0 0 14px;overflow:hidden}
+.card>h2{margin:0;padding:9px 14px;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em;background:var(--blue);color:#fff}
+.card.na{opacity:.55}.card.na>h2{background:#8a98aa}
+.card .na-msg{padding:16px;color:var(--mut);font-style:italic;background:var(--na)}
+.body{padding:12px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
+label{display:block;font-size:12px;font-weight:600;color:var(--navy)}
+label u{text-decoration:none;color:var(--mut);font-weight:400}
+input,select,textarea{width:100%;margin-top:3px;padding:8px 9px;border:1px solid #c9d2df;border-radius:8px;font:inherit;background:var(--fld)}
+.calc{background:var(--okbg)!important;border-color:#bfe3cc!important;font-weight:600;color:var(--txt)}
+.calc.warn{background:var(--warnbg)!important;color:var(--warn)}.calc.ko{background:var(--kobg)!important;color:var(--ko)}.calc.ok{color:var(--ok)}
+input.warn{background:#ffd99a!important;border-color:#e0a020}
+input.ko,select.ko{color:var(--ko);border:2px solid var(--ko)!important;background:var(--kobg)!important;font-weight:700}input.warn,select.warn{border:2px solid #e0a020!important;background:var(--warnbg)!important}input.ok{color:var(--ok)}
+textarea{min-height:80px}
+input.off{background:#d9dbe0!important;border-color:#d9dbe0}
+.fcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.fcs button{border:3px solid transparent;border-radius:10px;padding:2px;background:#fff;cursor:pointer}
+.fcs button.on{border-color:#1a73d9;box-shadow:0 0 0 3px #1a73d933}
+.fcs img{width:100%;display:block}
+.mors{position:relative;margin-top:10px}
+.mors img{width:100%;display:block}
+.mors i{position:absolute;top:-2px;bottom:-2px;border:2.5px solid;border-radius:4px}
+.mors i.in{border-color:#1a73d9;background:#1a73d914}.mors i.sn{border-color:#8a2be2;background:#8a2be214}.mors i.out{border-color:#f27300;background:#f2730014}
+.leg{margin-top:8px;font-size:13px}.leg span{display:inline-block;border-radius:12px;padding:3px 9px;margin:2px;font-weight:600}.leg .in{background:#e3efff;color:#0b4fa0}.leg .out{background:#ffeedd;color:#a24c00}.leg .sn{background:#f1e6fd;color:#5b1a9e}
+.tip{background:#fbe1e1;color:#8a0a0a;font-size:12.5px;font-style:italic;padding:7px 10px;border-radius:8px;margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer;background:#fff}
+.chip input{width:18px;height:18px;margin:0;accent-color:var(--red)}
+.dips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 24px}
+.dip{display:flex;align-items:center;gap:10px}
+.dip b{width:120px;font-size:13px;font-weight:600}
+.dip .sw{display:flex;gap:4px}
+.dip .sw span{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--mut)}
+.dip .sw button{width:24px;height:30px;border:1.5px solid #1f4f78;border-radius:4px;background:#0ff;cursor:pointer;padding:0;position:relative}
+.dip .sw button.on{background:#1f2b45}
+.dip .sw button::after{content:"";position:absolute;left:4px;right:4px;height:9px;background:#fff;border-radius:2px;bottom:3px}
+.dip .sw button.on::after{top:3px;bottom:auto}
+.dip.na{opacity:.35;pointer-events:none}
+table{border-collapse:collapse;width:100%}
+th{background:var(--blue);color:#fff;font-size:12px;text-align:left;padding:6px 7px}
+td{border-bottom:1px solid var(--line);padding:3px 5px;font-size:13px}
+td input{margin:0;padding:5px 6px}
+td.code{font-weight:700;color:#1f4f78;white-space:nowrap}
+tr.sub td{background:#e3ebf6;font-style:italic;font-weight:600;color:#1f4f78}
+td.na input{background:var(--na);border-color:var(--na)}
+.scroll{overflow-x:auto}
+.ck{display:grid;grid-template-columns:30px 1fr repeat(3,48px);align-items:center;border-bottom:1px solid var(--line);padding:5px 0;gap:4px}
+.ck .n{font-weight:700;color:var(--blue);text-align:center}.ck .t{font-size:13.5px}.ck .imp{color:var(--red);font-weight:700;font-size:11px}
+.ck input{width:20px;height:20px;justify-self:center;accent-color:var(--red)}
+.ck.na{opacity:.4;pointer-events:none}
+.ckh{font-size:12px;font-weight:700;color:var(--mut);border-bottom:2px solid var(--line)}.ckh span{text-align:center}
+.esito{padding:12px 14px;border-radius:10px;font-weight:700;font-size:16px}
+.esito.ok{background:var(--okbg);color:var(--ok)}.esito.warn{background:var(--warnbg);color:var(--warn)}.esito.ko{background:var(--kobg);color:var(--ko)}.esito.none{background:var(--na);color:var(--mut)}
+.esito ul{margin:6px 0 0;padding-left:18px;font-weight:500;font-size:14px}
+.pill{display:inline-block;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;background:var(--na);color:var(--mut)}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ko{background:var(--kobg);color:var(--ko)}
+.sig{border:1px dashed #9aa6b8;border-radius:10px;background:#fff;touch-action:none;width:100%;height:140px;display:block}
+.navb{display:flex;justify-content:space-between;margin-top:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;z-index:50}
+.toast.on{opacity:1}
+#print{display:none}
+@media print{
+  header,main,.toast{display:none!important}
+  #print{display:block;font:9.5pt/1.3 Helvetica,Arial,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print .pband{background:#e60027;color:#fff;font-size:8pt;padding:3pt 6pt;margin:4pt 0}
+  #print h1{font-size:15pt;margin:2pt 0}
+  #print h2{font-size:10pt;background:#3d7ab8;color:#fff;padding:3pt 6pt;margin:9pt 0 3pt;text-transform:uppercase}
+  #print table{width:100%;border-collapse:collapse;margin:2pt 0 5pt}
+  #print th{background:#e3ebf6;color:#1f2b45;border:1px solid #aab;font-size:7.5pt;padding:2pt 3pt;text-align:left}
+  #print td{border:1px solid #ccd;font-size:8pt;padding:2pt 4pt}
+  #print .pb{page-break-before:always}
+  #print .es{padding:5pt;font-weight:700;border:1px solid #999}
+  @page{size:A4;margin:11mm}
+}
+
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.band{padding-top:calc(4px + env(safe-area-inset-top))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;box-shadow:0 1px 3px #0002;padding:14px;text-decoration:none;color:var(--navy);border:2px solid transparent}
+.tile:active,.tile:hover{border-color:var(--red)}
+.tile .ic{flex:0 0 52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#007bc0,#00884a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.tile b{display:block;font-size:15px}.tile small{color:var(--mut);font-size:12.5px}
+h3{margin:18px 2px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.pdfs a{display:flex;justify-content:space-between;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line);color:var(--navy);text-decoration:none;font-size:14px}
+.pdfs a span{color:var(--mut);font-size:12px;white-space:nowrap}
+.inst{background:#fff7ec;border:1px solid #f0c27a;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+header{position:static!important}
+details.pf summary{cursor:pointer;font-weight:700;color:var(--blue);margin-top:10px}
+.sum{font-size:14px;color:var(--navy)}.sum b{font-weight:700}
+.cl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:linear-gradient(135deg,#007bc0,#00884a);color:#fff;border:0;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;margin:0}
+.big span{font-size:24px;line-height:1}.big b{font-size:15.5px}.big small{opacity:.9;font-size:12.5px;color:#fff}
+h2.sez{display:flex;align-items:center;gap:10px;margin:26px 0 4px;padding:10px 14px;border-radius:12px;background:var(--navy,#003e69);color:#fff;font-size:17px}h2.sez span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--navy,#003e69);font-weight:800;font-size:15px}.modo{display:grid;gap:6px;font-size:13px;color:var(--navy)}.modo label.chk span{font-weight:500}
+.sendp{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f7fafd;display:grid;gap:10px}
+.sendp label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--navy)}.sendp label.chk{flex-direction:row;align-items:center;gap:10px;font-weight:500}.sendp label.chk input{width:22px;height:22px;flex:0 0 22px;margin:0}
+.sendp select,.sendp input[type=email]{padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fffbe0}
+.arch .it{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.arch .it div{flex:1}.arch .it small{color:var(--mut);display:block}.arch .it button{padding:7px 10px;font-size:13px}.arch .cur{background:#e8f5ee;border-radius:8px;padding-left:6px}
+#imp{display:none;background:#e8f5ee;border:1px solid #9fd3b5;color:#0b4d2b;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+
+h2.sez{scroll-margin-top:8px}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 4px}
+.jump a{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px}
+.jump a b{font-size:22px}.jump a:hover{border-color:var(--red)}
+.where{background:#eef4fb;border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0 4px;font-size:13px;color:var(--navy)}
+.where>b{display:block;margin-bottom:3px}.where em{font-style:normal;font-weight:700;color:var(--blue);margin-right:4px}.where a{color:var(--blue);font-weight:600}
+.tile .ic{flex-direction:column;gap:0;line-height:1}.tile .ic .em{font-size:22px}.tile .ic .nr{font-size:10.5px;font-weight:800;opacity:.95;margin-top:3px}
+.hbtn{margin-left:auto;white-space:nowrap}
+
+/* home a percorso: anagrafica SAT, ricerca, filtri per ruolo, fasi della pratica */
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:4px 12px;margin:0 0 10px;box-shadow:0 1px 3px #0001}
+.srch input{border:0;background:none;margin:0;padding:9px 2px;font-size:16px;outline:0}
+.chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:0 0 6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;color:var(--navy);font-weight:600}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tl{position:relative;margin:12px 0 0 10px;padding-left:24px;border-left:3px solid #cfd6e1}
+.ph{margin:0 0 20px}
+.pht{margin:0 0 8px;font-size:16px;position:relative;color:var(--navy);text-transform:none;letter-spacing:0}
+.pht::before{content:"";position:absolute;left:-34px;top:1px;width:17px;height:17px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.pht small{font-weight:400;color:var(--mut);font-size:13px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.it{display:flex;gap:12px;align-items:center;width:100%;background:#fff;border:1px solid transparent;border-radius:12px;padding:11px 12px;font:inherit;text-align:left;color:var(--navy);cursor:pointer;box-shadow:0 1px 2px #0001;text-decoration:none;min-height:56px}
+.it:hover{border-color:#c9d2df}.it.open{border-color:var(--blue);box-shadow:0 0 0 2px #3d7ab833}
+.it .e{font-size:22px;width:30px;text-align:center;flex:none}
+.it .t{flex:1;min-width:0}.it .t b{display:block;font-size:14.5px}.it .t small{color:var(--mut);font-size:12.5px}
+.it .nr{font-size:11px;font-weight:800;color:#1f4f78;background:#e6f2fa;border-radius:6px;padding:2px 6px;flex:none}
+.who{font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;flex:none;text-transform:uppercase}
+.w1{background:#fde3e7;color:#a3001b}.w2{background:#e6f2fa;color:#004f7c}.w3{background:#e3e7ee;color:#1f2b45}
+.pan{grid-column:1/-1;background:#fff;border-radius:12px;padding:12px 14px;border:2px solid var(--blue);margin:-2px 0 4px}
+.pan .pdfs a{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);color:var(--navy);text-decoration:none;font-size:14px}
+.noq{background:#fff;border-radius:12px;padding:16px;color:var(--mut);text-align:center}
+@media(max-width:560px){.tl{margin-left:6px;padding-left:18px}.pht::before{left:-28px}.list{grid-template-columns:1fr}.who{display:none}}
+.pcard{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line,#d5dce7);border-left:5px solid #007bc0;border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 3px #0001}
+.pcard .pci{font-size:26px}.pcard .pct{flex:1;min-width:180px}.pcard .pct b{display:block;font-size:15px}.pcard .pct span{font-size:13px;color:#667085}
+.pcard .pcb{display:flex;gap:6px;flex-wrap:wrap}.pcard .pcb .btn{padding:7px 11px;font-size:13px}
+#pratm{position:fixed;inset:0;background:#0007;z-index:9998;display:flex;align-items:flex-end;justify-content:center}
+#pratm .in{background:#f3f5f8;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:760px){#pratm{align-items:center}#pratm .in{border-radius:16px}}
+#pratm h3{text-transform:none;letter-spacing:0;margin:4px 0 2px;font-size:18px;color:#1f2b45}#pratm .sub{font-size:13px;color:#667085;margin-bottom:10px}
+#pratm .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px}#pratm label{font-size:12px;font-weight:600;color:#1f2b45}
+#pratm input{width:100%;margin-top:3px;padding:9px;border:1px solid #c9d2df;border-radius:8px;font:inherit;font-size:16px;background:#fff8c4}
+#pratm .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;position:sticky;bottom:-16px;background:#f3f5f8;padding:10px 0}
+.pk{background:linear-gradient(160deg,#1f2b45,#13203a);color:#fff;border-radius:16px;padding:14px 16px 12px;margin:0 0 12px;box-shadow:0 3px 10px #13203a40}
+.pk .pkh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#b9c4d8}.pk .pkh span{flex:1}
+.pk .pkx{background:#ffffff1f;color:#fff;border:1px solid #ffffff38;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.pk .pkt{display:block;font-size:17px;font-weight:800;margin:4px 0 10px;line-height:1.25}.pk .pkt small{display:block;font-size:12.5px;font-weight:400;color:#b9c4d8;margin-top:2px}
+.pk .pks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.pk .pks div{text-align:center;font-size:11.5px;color:#c9d2e3}.pk .pks i{display:block;height:6px;border-radius:4px;background:#ffffff2e;margin-bottom:6px}
+.pk .pks .ok i{background:#20b26b}.pk .pks .wip i{background:#f5b82e}.pk .pks .ok,.pk .pks .wip{color:#fff;font-weight:600}
+.pk .pkn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;color:#1f2b45;border:0;border-radius:12px;padding:11px 13px;font-size:14px;cursor:pointer;font-family:inherit}
+.pk .pkn b{color:#e60027}.pk .pkn .ar{background:#007bc0;color:#fff;border-radius:6px;width:24px;height:24px;display:grid;place-items:center;font-size:14px;flex:none}.pk .pkn span:nth-child(2){flex:1}
+.pk .pkn.fine b{color:#128a50}.pk .pkn.fine .ar{background:#20b26b}
+.pk .pkb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pk .pkb button{flex:1;min-width:90px;background:transparent;color:#dfe6f2;border:1px solid #ffffff38;border-radius:9px;padding:7px 8px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.pavv{display:flex;gap:10px;align-items:center;background:#fff1d6;border:1px solid #f3c77a;border-left:5px solid #e08a00;border-radius:12px;padding:10px 14px;margin:-4px 0 12px;color:#6b4200;text-decoration:none;font-size:14px}.pavv b{color:#a86400}.pavv span{flex:1}.pavv[hidden]{display:none}
+/* proposta A: tasti separati dallo sfondo, striscia del colore della fase */
+.ph .it{background:#fff;border:1px solid #d5dce7;border-left:5px solid var(--c,#007bc0);box-shadow:0 1px 3px #0000000f}
+.ph .it:hover,.ph .it:focus-visible{border-color:#b9c3d3;border-left-color:var(--c,#007bc0);box-shadow:0 2px 6px #0000001f}
+.ph .it[aria-expanded="true"],.ph .it.on{background:#f7f9fc}
+.band{padding-top:calc(9px + env(safe-area-inset-top));padding-bottom:9px;font-size:12.5px}
+.hbtn{background:#007bc0!important;color:#fff!important;border:0!important;font-weight:700!important;padding:9px 14px!important;box-shadow:0 2px 6px #007bc04d}
+.hbtn:hover{background:#00629a!important}
+.hbx{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hbx .hbtn{margin-left:0}
+.hbtn2{background:#e60027!important;box-shadow:0 2px 6px #e6002740!important;text-decoration:none}.hbtn2:hover{background:#b8001f!important}
+@media(max-width:520px){.hd{flex-wrap:wrap}.hbx{width:100%;justify-content:stretch}.hbx .hbtn{flex:1;text-align:center}}
+
+</style>
+<style>.agi{background:#fff;border:1px solid #dde3ec;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13.5px;line-height:1.45;color:#1f2b45}.agi b{color:#1f2b45}.agv{padding:10px 14px;font-size:13px;color:#667085;font-style:italic}.it .ac{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}.it .ac a{text-decoration:none;white-space:nowrap}.it.doc{cursor:default}@media(max-width:600px){.it.doc{flex-wrap:wrap}.it.doc .t{flex:1 1 60%}.it.doc .ac{width:100%;justify-content:flex-start;padding-left:42px}}
+.pt{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}.pt th{background:#1f4f78;color:#fff;text-align:left;padding:7px 8px}.pt td{padding:7px 8px;border-top:1px solid #e3e8ef;vertical-align:top}.pt .y{color:#127a3a;font-weight:800}.pt .n{color:#a3001b;font-weight:800}
+.ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.cp{background:#fff;border:1px solid #d5dce7;border-left:5px solid var(--c);border-radius:12px;padding:10px 12px}.cp b{display:block}.cp small{color:#667085;display:block}.cp .ar{font-size:12px;font-weight:700;color:var(--c);margin-bottom:3px}.cp .ac{display:flex;gap:6px;margin-top:6px}.cp .ac a{text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="band"><b>Bosch Home Comfort Cooling and Heating SAS</b> &nbsp;|&nbsp; Hitachi Cooling &amp; Heating &nbsp;|&nbsp; Area agenzie</div>
+  <div class="hd"><img src="logo.png" alt="Bosch"><h1>Area agenzie<small>Moduli e guide per le agenzie · versione 2026.12.10-1500</small></h1></div>
+</header>
+<main>
+<div class="inst" id="inst" style="display:none"><b>Installa l'area agenzie sul telefono</b> (una volta sola):<br><b>iPhone:</b> apri <b>Safari</b> e scrivi l'indirizzo del sito (non dal link della mail: la finestra con la X non permette l'installazione) → tocca <b>···</b> in basso a destra (sugli iPhone più recenti il tasto <b>≡</b> a sinistra dell'indirizzo) → <b>Condividi</b> → scorri e tocca <b>Aggiungi alla schermata Home</b> → <b>Aggiungi</b>. Su iOS meno recenti il tasto <b>Condividi</b> ⎋ è già in basso.<br><b>Android (Chrome):</b> menu ⋮ → <b>Installa app</b>. Poi apri sempre l'app dall'icona: funziona anche senza rete.</div>
+<div class="agi">In questa pagina trovi i <b>moduli</b> e le <b>guide</b> del Service Hitachi dedicati alle agenzie. I moduli si compilano nell'app, anche da telefono: i dati restano sul tuo dispositivo e non vengono inviati a nessun sito. Il PDF generato va inviato per email come indicato nel modulo.</div>
+<div class="tl" id="tl">
+<div class="ph" style="--c:#e60027"><h3 class="pht">Prima dell'avviamento <small>· check list da inviare all'installatore</small></h3><div class="list"><div class="it doc"><span class="e">📋</span><span class="t"><b>Check list Yutaki / airH2O</b><small>Pompe di calore, Yutampo / Triple C, airH2O 800 R290</small></span><span class=nr>01.1</span><span class="ac"><a class="btn sm" href="pdf/MOD-01-1-Check-list-pre-avviamento-Yutaki-airH2O.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-01-1-Check-list-pre-avviamento-Yutaki-airH2O.pdf','Check list Yutaki / airH2O')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">📋</span><span class="t"><b>Prenotazione avviamento Utopia / Mini Set Free</b><small>Compilata dalla ditta installatrice</small></span><span class=nr>02.1</span><span class="ac"><a class="btn sm" href="pdf/MOD-02-1-Prenotazione-avviamento-Utopia-Mini-Set-Free.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-02-1-Prenotazione-avviamento-Utopia-Mini-Set-Free.pdf','Prenotazione avviamento Utopia / Mini Set Free')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">📋</span><span class="t"><b>Check list VRF Set Free</b><small>Vuoto, prova di tenuta, collegamenti, elenco unità</small></span><span class=nr>03.1</span><span class="ac"><a class="btn sm" href="pdf/MOD-03-1-Check-list-pre-avviamento-VRF-Set-Free.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-03-1-Check-list-pre-avviamento-VRF-Set-Free.pdf','Check list VRF Set Free')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">📋</span><span class="t"><b>Check list chiller Samurai</b><small>Posizionamento, circuito idraulico, parte elettrica</small></span><span class=nr>05.1</span><span class="ac"><a class="btn sm" href="pdf/MOD-05-1-Check-list-pre-avviamento-chiller-Samurai.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-05-1-Check-list-pre-avviamento-chiller-Samurai.pdf','Check list chiller Samurai')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">📘</span><span class="t"><b>Guida per l'installatore</b><small>Come compilare la check list pre-avviamento</small></span><span class="ac"><a class="btn sm" href="guide/Guida-Installatore-Check-list.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('guide/Guida-Installatore-Check-list.pdf','Guida per l\'installatore')">✉ Invia link</a></span></div></div></div>
+<div class="ph" style="--c:#6d28d9"><h3 class="pht">Privacy <small>· informative da far firmare</small></h3><div class="list"><div class="it doc"><span class="e">🔒</span><span class="t"><b>Informativa privacy per l'utente finale</b><small>Presa visione e consensi facoltativi</small></span><span class=nr>09.1</span><span class="ac"><a class="btn sm" href="pdf/MOD-09-1-Informativa-privacy-utente-finale.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-09-1-Informativa-privacy-utente-finale.pdf','Informativa privacy per l\'utente finale')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">🔒</span><span class="t"><b>Informativa privacy per l'installatore</b><small>Dichiarazioni e consenso al questionario</small></span><span class=nr>09.2</span><span class="ac"><a class="btn sm" href="pdf/MOD-09-2-Informativa-privacy-installatore.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-09-2-Informativa-privacy-installatore.pdf','Informativa privacy per l\'installatore')">✉ Invia link</a></span></div></div></div>
+<div class="ph" style="--c:#18837e"><h3 class="pht">Cartoline garanzia <small>· da inviare a distributore, installatore o utente finale</small></h3><div class="list"><div class="it doc"><span class="e">🛡️</span><span class="t"><b>Cartolina garanzia Heating Solution airH2O</b><small>Yutaki / airH2O</small></span><span class=nr>01.3</span><span class="ac"><a class="btn sm" href="pdf/MOD-01-3-Cartolina-garanzia-Heating-Solution-airH2O.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-01-3-Cartolina-garanzia-Heating-Solution-airH2O.pdf','Cartolina garanzia Heating Solution airH2O')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">🛡️</span><span class="t"><b>Cartolina garanzia Yutampo e Triple C</b><small></small></span><span class=nr>01.4</span><span class="ac"><a class="btn sm" href="pdf/MOD-01-4-Cartolina-garanzia-Yutampo-e-Triple-C.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-01-4-Cartolina-garanzia-Yutampo-e-Triple-C.pdf','Cartolina garanzia Yutampo e Triple C')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">🛡️</span><span class="t"><b>Cartolina garanzia Utopia e IVX</b><small></small></span><span class=nr>02.4</span><span class="ac"><a class="btn sm" href="pdf/MOD-02-4-Cartolina-garanzia-Utopia-e-IVX.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-02-4-Cartolina-garanzia-Utopia-e-IVX.pdf','Cartolina garanzia Utopia e IVX')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">🛡️</span><span class="t"><b>Cartolina garanzia VRF Set Free</b><small>Anche Mini Set Free</small></span><span class=nr>03.4</span><span class="ac"><a class="btn sm" href="pdf/MOD-03-4-Cartolina-garanzia-VRF-Set-Free.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-03-4-Cartolina-garanzia-VRF-Set-Free.pdf','Cartolina garanzia VRF Set Free')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">🛡️</span><span class="t"><b>Cartolina garanzia Samurai</b><small></small></span><span class=nr>05.3</span><span class="ac"><a class="btn sm" href="pdf/MOD-05-3-Cartolina-garanzia-Samurai.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-05-3-Cartolina-garanzia-Samurai.pdf','Cartolina garanzia Samurai')">✉ Invia link</a></span></div></div></div>
+<div class="ph" style="--c:#f59e0b"><h3 class="pht">Alla consegna della merce <small>· se c'è un danno da trasporto</small></h3><div class="list"><a class="it" href="mod-06-3-danno-trasporto.html"><span class="e">📦</span><span class="t"><b>Danno da trasporto: compila nell'app</b><small>Carica shipping confirmation, bolla o fattura: si compila da solo. Foto e PDF da inviare</small></span><span class="nr">06.3</span></a>
+<div class="it doc"><span class="e">📄</span><span class="t"><b>Modulo 06.3 vuoto in PDF</b><small>Compilabile con Acrobat Reader</small></span><span class=nr>06.3</span><span class="ac"><a class="btn sm" href="pdf/MOD-06-3-Segnalazione-danno-da-trasporto.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('pdf/MOD-06-3-Segnalazione-danno-da-trasporto.pdf','Modulo 06.3 vuoto in PDF')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">📗</span><span class="t"><b>Procedura danni da trasporto per le agenzie</b><small>Chi fa cosa, riserva specifica, foto, tempi</small></span><span class="ac"><a class="btn sm" href="guide/Procedura-Agenzie-Danni-da-trasporto.pdf" target="_blank" rel="noopener">Apri</a></span></div></div></div>
+<div class="ph" style="--c:#1f4f78"><h3 class="pht">Condizioni <small>· garanzia e vendita</small></h3><div class="list"><div class="it doc"><span class="e">📜</span><span class="t"><b>Condizioni Generali di Garanzia 2026</b><small>Rev. V13_02, versione certificata</small></span><span class="ac"><a class="btn sm" href="guide/Condizioni-Generali-di-Garanzia-2026.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('guide/Condizioni-Generali-di-Garanzia-2026.pdf','Condizioni Generali di Garanzia 2026')">✉ Invia link</a></span></div>
+<div class="it doc"><span class="e">📜</span><span class="t"><b>Condizioni Generali di Vendita</b><small>Hitachi Cooling & Heating, v. 2/2026</small></span><span class="ac"><a class="btn sm" href="guide/Condizioni-Generali-di-Vendita.pdf" target="_blank" rel="noopener">Apri</a><a class="btn sm" href="#" onclick="return sendLink('guide/Condizioni-Generali-di-Vendita.pdf','Condizioni Generali di Vendita')">✉ Invia link</a></span></div></div></div>
+<div class="ph" style="--c:#007bc0"><h3 class="pht">Guide <small>· per le agenzie</small></h3><div class="list"><div class="it doc"><span class="e">📱</span><span class="t"><b>Guida all'area agenzie dell'app</b><small>Moduli, invio dei link, danno da trasporto, contatti</small></span><span class="ac"><a class="btn sm" href="guide/Guida-Agenzie-App-Moduli-Service.pdf" target="_blank" rel="noopener">Apri</a></span></div>
+<div class="it doc"><span class="e">🌐</span><span class="t"><b>Guida al portale Focus (Field Service)</b><small>Elenco SAT, candidature, ordini di primo avviamento</small></span><span class="ac"><a class="btn sm" href="guide/Guida-Agenzie-Portale-Focus.pdf" target="_blank" rel="noopener">Apri</a></span></div>
+<div class="it doc"><span class="e">🤝</span><span class="t"><b>Guida alle candidature dei partner</b><small>Candidatura su Focus, documenti da raccogliere, fasi e stato della pratica</small></span><span class="ac"><a class="btn sm" href="guide/Guida-Agenzie-Candidature-partner.pdf" target="_blank" rel="noopener">Apri</a></span></div></div></div>
+<div class="ph" style="--c:#8a2b6f"><h3 class="pht">Profili partner <small>· differenze tra SAT, HTI e HPP</small></h3><div style="overflow-x:auto"><table class="pt"><tr><th>Profilo</th><th>Chi è</th><th>Condizioni</th><th>Avv. DH / DHMO</th><th>Avv. PAC</th><th>Avv. Set Free</th></tr><tr><td><b>SAT</b></td><td>Centro assistenza dedicato alle riparazioni; corsi sui prodotti del contratto</td><td>Avviamenti e garanzia per le gamme del contratto</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td></tr><tr><td><b>SAT PLUS</b></td><td>I centri assistenza più storici e con maggiore esperienza</td><td>Come SAT</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td></tr><tr><td><b>HTI</b></td><td>Installatore partner, auto-assistenza sulle proprie installazioni RAC (split e multisplit). Formazione 8 ore</td><td>Manodopera in garanzia non rimborsata; sconto 35% ricambi fuori garanzia</td><td><span class="n">✘</span></td><td><span class="n">✘</span></td><td><span class="n">✘</span></td></tr><tr><td><b>HTI PLUS</b></td><td>Installatore partner, auto-assistenza sulle proprie installazioni DH (commerciale e pompe di calore). Formazione 24 ore</td><td>Manodopera in garanzia non rimborsata; sconto 35% ricambi fuori garanzia</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="n">✘</span></td></tr><tr><td><b>HPP</b></td><td>Hitachi Priority Partner: auto-assistenza sulle proprie installazioni, fino alla gamma VRF</td><td>Manodopera in garanzia rimborsata; sconto 40% ricambi fuori garanzia; formazione obbligatoria</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td></tr></table></div><div class="agv" style="font-style:normal">È molto importante indirizzare il cliente verso l'accordo più adatto. Gli installatori partner hanno contatto diretto con Marketing per l'uso del logo e gli indumenti Hitachi; l'auto-assistenza è abilitata dopo la formazione e la verifica dei documenti. La candidatura si inserisce dal portale Focus e non comporta l'approvazione automatica.</div></div>
+<div class="ph" style="--c:#4b5563" id="contatti"><h3 class="pht">Chi contattare <small>· Service Hitachi Cooling &amp; Heating</small></h3><div class="ct"><div class="cp" style="--c:#1f4f78"><div class="ar">Service Italia e Contact Center</div><b>service-italia@bosch-hcgroup.com</b><small>Contact Center 02 94751456, lun-ven 9-18</small><div class="ac"><a class="btn sm" href="tel:+390294751456">📞 Chiama</a><a class="btn sm" href="mailto:service-italia@bosch-hcgroup.com">✉ Email</a></div></div><div class="cp" style="--c:#e60027"><div class="ar">Coordinamento Service, rete SAT, reclami</div><b>Roberto Salis</b><small>Responsabile Service Italia</small><div class="ac"><a class="btn sm" href="tel:+393480034486">📞 Chiama</a><a class="btn sm" href="mailto:roberto.salis@bosch-hcgroup.com">✉ Email</a></div><small>roberto.salis@bosch-hcgroup.com · +39 3480034486</small></div><div class="cp" style="--c:#0b6fb5"><div class="ar">VRF Set Free, RAC residenziale, chiller Samurai</div><b>Edoardo Sforza</b><small>Service Product Specialist</small><div class="ac"><a class="btn sm" href="tel:+393486682063">📞 Chiama</a><a class="btn sm" href="mailto:edoardo.sforza@bosch-hcgroup.com">✉ Email</a></div><small>edoardo.sforza@bosch-hcgroup.com · +39 3486682063</small></div><div class="cp" style="--c:#2f7d1f"><div class="ar">Pompe di calore Yutaki / airH2O, Utopia / IVX</div><b>Giorgio Lentinu</b><small>Service Product Specialist</small><div class="ac"><a class="btn sm" href="tel:+393472766434">📞 Chiama</a><a class="btn sm" href="mailto:giorgio.lentinu@bosch-hcgroup.com">✉ Email</a></div><small>giorgio.lentinu@bosch-hcgroup.com · +39 3472766434</small></div><div class="cp" style="--c:#8a2b6f"><div class="ar">Controlli e BMS, pre-vendita tecnica</div><b>Matteo Arosio</b><small>Pre sales Technical Support</small><div class="ac"><a class="btn sm" href="tel:+393440492692">📞 Chiama</a><a class="btn sm" href="mailto:matteo.arosio@bosch-hcgroup.com">✉ Email</a></div><small>matteo.arosio@bosch-hcgroup.com · +39 3440492692</small></div><div class="cp" style="--c:#b45309"><div class="ar">Ricambi, portali, contratti di manutenzione</div><b>Claudio Viarengo</b><small>Customer Care Specialist</small><div class="ac"><a class="btn sm" href="tel:+393427732493">📞 Chiama</a><a class="btn sm" href="mailto:claudio.viarengo@bosch-hcgroup.com">✉ Email</a></div><small>claudio.viarengo@bosch-hcgroup.com · +39 3427732493</small></div><div class="cp" style="--c:#4b5563"><div class="ar">Amministrazione e PO</div><b>Marco Giarda</b><small>Service Backoffice</small><div class="ac"><a class="btn sm" href="tel:+393499877423">📞 Chiama</a><a class="btn sm" href="mailto:marco.giarda@bosch-hcgroup.com">✉ Email</a></div><small>marco.giarda@bosch-hcgroup.com · +39 3499877423</small></div></div></div>
+</div>
+</main>
+<script>
+function sendLink(u,t){const url=new URL(u,location.href).href;const b="Buongiorno,\nle inviamo il documento \""+t+"\" di Hitachi Cooling & Heating, da aprire e scaricare a questo link:\n"+url+"\n\nI moduli si compilano e firmano con Adobe Acrobat Reader (gratuito), anche da telefono.\n\nCordiali saluti";location.href="mailto:?subject="+encodeURIComponent("Hitachi Cooling & Heating - "+t)+"&body="+encodeURIComponent(b);return false}
+</script>
+<script>
+try{sessionStorage.setItem("ms_home","agenzie.html")}catch(e){}
+(function(){const sa=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(!sa)document.getElementById("inst").style.display="block"})();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+<script src="mobile.js"></script>
+</body>
+</html>
