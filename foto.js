@@ -68,6 +68,7 @@ function addPages(d,skip){skip=skip||{};var src=list.filter(function(f){return !
     d.setFont("helvetica","normal");d.setFontSize(7);d.setTextColor(110,118,130);d.text(String(f.t||""),PW-MG,top+4,{align:"right"});
     try{d.addImage(f.data,"JPEG",MG+(CW-w)/2,top+7,w,h)}catch(e){}}}
 function check(){var m=missing();if(!m.length)return true;return confirm("Promemoria foto - mancano:\n\n- "+m.join("\n- ")+"\n\nLe foto si aggiungono con il pulsante 📷 Foto in basso a destra.\n\nGenerare comunque il PDF?")}
-window.FOTO={addPages:addPages,list:function(){return list.map(function(f){return {id:f.id,cat:catOf(f),data:f.data,w:f.w,h:f.h,note:f.note}})},count:function(){return list.length},missing:missing,check:check,open:open};
+function addScan(fr,re,note){if(!fr||!fr.data)return;var cat=CATS.filter(function(c){return re&&re.test(c)})[0]||CATS[CATS.length-1];list.push({id:Date.now()+"_s",cat:cat,note:note||"",data:fr.data,w:fr.w,h:fr.h,t:new Date().toLocaleString("it-IT")});store().then(function(){draw();btn();toast("✓ Foto della targhetta salvata nel modulo ("+cat+")")})}
+window.FOTO={add:addScan,addPages:addPages,list:function(){return list.map(function(f){return {id:f.id,cat:catOf(f),data:f.data,w:f.w,h:f.h,note:f.note}})},count:function(){return list.length},missing:missing,check:check,open:open};
 load().then(btn);
 })();

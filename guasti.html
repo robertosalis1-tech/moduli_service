@@ -84,7 +84,7 @@ body.m-uff .only-tec{display:none}body:not(.m-uff) .only-uff{display:none}
  <div class="fams" id="fams"></div>
  <div class="row" style="margin-top:10px">
   <label>Modello (facoltativo)<select id="model"></select></label>
-  <label class="only-tec">Modello U.E. della pratica<input id="mod_ue" placeholder="es. RAS-10FSXNPE" autocomplete="off"></label>
+  <label class="only-tec">Modello U.E. della pratica<input id="mod_ue" data-scan="model" placeholder="es. RAS-10FSXNPE" autocomplete="off"></label>
  </div>
  <p class="note" id="famnote"></p>
 </div></section>
@@ -177,5 +177,6 @@ function setMode(m,user){document.body.classList.toggle("m-uff",m==="uff");docum
 $("#mode").onclick=e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m,true)};
 setMode(new URLSearchParams(location.search).get("m")||(()=>{try{return localStorage.getItem("bhc_guasti_mode")}catch(e){}})()||"tec");
 </script>
+<script src="scan.js"></script>
 </body>
 </html>
