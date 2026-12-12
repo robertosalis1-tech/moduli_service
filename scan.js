@@ -65,14 +65,21 @@ function zxLoad(){if(zx)return zx;zx=new Promise(function(ok,ko){function prep()
 var OPT={formats:["QRCode","DataMatrix","Code128","Code39","Code93","EAN-13","EAN-8","ITF","Codabar","UPC-A"],tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,maxNumberOfSymbols:8};
 var cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
 function grab(el,b,sc){var w=el.videoWidth||el.naturalWidth||el.width,h=el.videoHeight||el.naturalHeight||el.height;if(!w||!h)return null;b=b||[0,0,1,1];
-  var sx=b[0]*w,sy=b[1]*h,sw=(b[2]-b[0])*w,sh=(b[3]-b[1])*h,k=sc||Math.min(1,1600/Math.max(sw,sh));cv.width=Math.max(1,Math.round(sw*k));cv.height=Math.max(1,Math.round(sh*k));
-  cx.drawImage(el,sx,sy,sw,sh,0,0,cv.width,cv.height);return cx.getImageData(0,0,cv.width,cv.height)}
+  var sx=b[0]*w,sy=b[1]*h,sw=(b[2]-b[0])*w,sh=(b[3]-b[1])*h,k=sc?Math.min(sc,3000/Math.max(sw,sh)):Math.min(1,1600/Math.max(sw,sh));cv.width=Math.max(1,Math.round(sw*k));cv.height=Math.max(1,Math.round(sh*k));
+  cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality="high";cx.drawImage(el,sx,sy,sw,sh,0,0,cv.width,cv.height);var id=cx.getImageData(0,0,cv.width,cv.height);
+  if(sc){/* zone ingrandite: contrasto automatico (etichette chiare o in controluce) */var d=id.data,lo=255,hi=0,n=d.length,st=Math.max(4,(n>>14)<<2);for(var p=0;p<n;p+=st){var l=(d[p]*3+d[p+1]*6+d[p+2])/10;if(l<lo)lo=l;if(l>hi)hi=l}
+    if(hi-lo>20&&hi-lo<230){var f=255/(hi-lo);for(p=0;p<n;p+=4){d[p]=(d[p]-lo)*f;d[p+1]=(d[p+1]-lo)*f;d[p+2]=(d[p+2]-lo)*f}}}
+  return id}
 async function leggi(el,zone){var Z=await zxLoad(),out=[],seen={};
-  for(var i=0;i<zone.length;i++){var id=grab(el,zone[i][0],zone[i][1]);if(!id)continue;var r=[];try{r=await Z.readBarcodes(id,OPT)}catch(e){}
-    r.forEach(function(x){if(x.isValid!==false&&x.text&&!seen[x.text]){seen[x.text]=1;out.push(parse(x.text,x.format))}})}
+  for(var i=0;i<zone.length;i++){var id=grab(el,zone[i][0],zone[i][1]);if(!id)continue;var r=[];try{r=await Z.readBarcodes(id,zone[i][2]?Object.assign({},OPT,{binarizer:zone[i][2]}):OPT)}catch(e){}
+    r.forEach(function(x){if(x.isValid!==false&&x.text&&!seen[x.text]){seen[x.text]=1;out.push(parse(x.text,x.format))}});
+    if(zone.length>2&&out.some(function(c){return /^(QR|matricola Bosch|etichetta imballo)/.test(c.info)}))break}
   return out}
 var ZVIDEO=[[[0,0,1,1]]];
-var ZFOTO=(function(){var z=[[[0,0,1,1]]];[[0,0,.6,.6],[.4,0,1,.6],[0,.4,.6,1],[.4,.4,1,1],[.2,.2,.8,.8]].forEach(function(b){z.push([b,2])});return z})();
+/* foto: immagine intera, poi zone sovrapposte ingrandite (2x2 e 3x3): i QR piccoli delle targhe si leggono solo ingranditi */
+var ZFOTO=(function(){var z=[[[0,0,1,1]]];[[0,0,.6,.6],[.4,0,1,.6],[0,.4,.6,1],[.4,.4,1,1],[.2,.2,.8,.8]].forEach(function(b){z.push([b,2])});
+  for(var i=0;i<3;i++)for(var j=0;j<3;j++){var x=i*.3,y=j*.3;z.push([[x,y,Math.min(1,x+.4),Math.min(1,y+.4)],3])}
+  z.push([[0,0,1,1],2]);return z})();
 
 /* ---------------- interfaccia */
 var css=document.createElement("style");
@@ -181,5 +188,5 @@ function giro(root){(root||document).querySelectorAll("input[data-n],input[data-
 var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;giro()})}).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){giro()});else giro();
 
-window.SCAN={open:apri,parse:parse,prod:prod,verifica:verifica,attach:attacca,regLoad:regLoad,regRec:regRec};
+window.SCAN={_leggiFoto:async function(src){var im=new Image();im.src=src;await im.decode();return (await leggi(im,ZFOTO)).map(function(c){return c.raw})},open:apri,parse:parse,prod:prod,verifica:verifica,attach:attacca,regLoad:regLoad,regRec:regRec};
 })();
