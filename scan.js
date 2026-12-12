@@ -12,6 +12,7 @@ var PG=location.pathname.split("/").pop()||"index.html";
 var MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 var MODRX=/^(RAS|RWM|RWD|RAK|RAD|RAC|RAF|RAM|RAI|RCI|RCD|RPI|RPK|RPC|RPF|RCUP|RCME|RHUE|ATW|YUT|AHP|DHW|TAW|PC-|PSC|HC-|SPX|CSNET)/i;
 var AVVPG=/^mod-(01-2|02-ut|03-3|04-1|05-2)/.test(PG);
+var CLPG=/^cl-|^mod-0\d-1-1-|^mod-03-2/.test(PG);
 function $(s,r){return (r||document).querySelector(s)}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(x){return String(x||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
@@ -144,8 +145,10 @@ async function verifica(inp,o,c){
   var p=prod(sn),t=[],cls="";if(p)t.push("Prodotta a "+p.txt);if(c&&c.fab)t.push("codice prodotto "+c.fab);
   if(o.mode==="comp"){setInfo(inp,t.join(" · "),"");return}
   var ok=await regLoad();var mod=o.modelInput?o.modelInput.value:"";var r=ok?regRec(sn,mod||(c&&c.model)):null;
-  if(r&&r.corta){t.push("matricola corta: per il controllo nel registro serve il modello");cls="warn"}
-  else if(r&&r.nf){t.push("non trovata nel registro BHC (unità nuova o registro da aggiornare)");cls="warn"}
+  if(r&&r.corta){t.push("matricola corta: per il controllo nel registro serve il modello");cls=CLPG?"":"warn"}
+  else if(r&&r.nf){var rd=window.REG_INFO&&window.REG_INFO.data?" (aggiornato al "+window.REG_INFO.data+")":"";
+    /* le spedizioni nel registro si aggiornano solo periodicamente: per le unità nuove è normale non trovarle, non è un errore */
+    t.push(CLPG?"non ancora nel registro BHC"+rd+": normale per le unità spedite di recente, si può proseguire":"non ancora nel registro BHC"+rd+": normale per le unità spedite di recente");cls=""}
   else if(r){var s=[];if(r.mod)s.push(r.mod);if(r.usc)s.push("spedita "+fd(r.usc));if(r.avv)s.push("avviata "+fd(r.avv)+(r.satn?" da "+r.satn:""));if(r.focus)s.push("N. avviamento "+r.focus);t.push("Registro BHC: "+s.join(", "));cls="ok";
     if(mod&&r.mod&&!stessoMod(mod,r.mod)){t.push("⚠ modello diverso da quello del registro ("+r.mod+")");cls="ko"}
     else if(!mod&&r.mod&&o.modelInput&&!o.modelInput.value){o.modelInput.value=r.mod;["input","change"].forEach(function(ev){o.modelInput.dispatchEvent(new Event(ev,{bubbles:true}))})}
