@@ -22,7 +22,14 @@ COPYR.ms=COPYR.ut;
 COPYR["041"]={cli:{re:/^(v\d+_val|bms\d_val|sat_)/,drop:[9]},inst:{re:/^sat_/}};
 // gli esiti dei controlli restano anche nelle copie ridotte (si tolgono solo i valori)
 var COPYK=/_(es|esito)(_u\d+)?$/;
+// dati della ditta installatrice e del SAT che il modello PDF non ha nei suoi campi: pagina allegata al verbale
+// a: [{h, rows:[[etichetta, valore],...]}]
+function anagHTML(a){var e=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},h="";
+  (a||[]).forEach(function(s){var r=(s.rows||[]).filter(function(x){return x&&x[1]!=null&&String(x[1]).trim()!==""});if(!r.length)return;
+    h+="<h2>"+e(s.h)+"</h2><table>"+r.map(function(x){return "<tr><th>"+e(x[0])+"</th><td>"+e(x[1])+"</td></tr>"}).join("")+"</table>"});
+  return h?"<h1>Allegato - Ditta installatrice e Centro assistenza</h1>"+h:""}
 async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
+  if(o.anag&&o.mode!=="cart"){var ah=anagHTML(o.anag);if(ah)o.extraHTML=ah+(o.extraHTML||"")}
   var meta=await ensure(o.key),L=PDFLib,N=L.PDFName.of;
   var pdf=await L.PDFDocument.load(b64(meta.b64),{updateMetadata:false}),ctx=pdf.context,form=pdf.getForm(),pages=pdf.getPages();
   var S=o.values||{},sig=o.sig||{};
@@ -254,5 +261,5 @@ window.pdfCli=function(f){window.PDFFILL_COPY="cli";var r;try{r=f()}catch(e){win
 window.pdfInst=function(f){window.PDFFILL_COPY="inst";var r;try{r=f()}catch(e){window.PDFFILL_COPY="";throw e}return Promise.resolve(r).finally(function(){window.PDFFILL_COPY=""})};
 window.PDFFILL_COPYR=COPYR;window.PDFFILL_COPYK=COPYK;
 window.pdfBHC=function(f){window.PDFFILL_BHC=1;var r;try{r=f()}catch(e){window.PDFFILL_BHC=0;throw e}return Promise.resolve(r).finally(function(){window.PDFFILL_BHC=0})};
-window.PDFFILL={simpleCopy:simpleCopy,privPage:privPage,privHTML:privHTML,esitoSint:esitoSint,unitsPages:unitsPages,make:make,share:share,shareBytes:shareBytes,merge:merge,tpl:ensure,b64:b64,prefill:prefill,readFields:readFields,readData:readData};
+window.PDFFILL={anagHTML:anagHTML,simpleCopy:simpleCopy,privPage:privPage,privHTML:privHTML,esitoSint:esitoSint,unitsPages:unitsPages,make:make,share:share,shareBytes:shareBytes,merge:merge,tpl:ensure,b64:b64,prefill:prefill,readFields:readFields,readData:readData};
 })();

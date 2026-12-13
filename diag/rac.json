@@ -1,1 +1,823 @@
-{"fam":"rac","title":"RAC / multi / Triple C / Yutampo","models":["Split e multisplit RAK / RAC / RAM","Triple C","Yutampo"],"src":"Service manual RAC Hitachi, Triple C, Yutampo SMIT0135","note":"L2 = 2 lampeggi del LED dell'unità esterna; Y = codice sul comando Yutampo / Triple C.","items":[{"t":"LED U.E. 1 lampeggio a unità ferma: arresto per reset / attesa avvio compressore","s":["Attendere il riavvio del compressore (ritardo di protezione).","Se persiste: controllare il cavo di collegamento U.I. - U.E. (sezione, serraggio, ordine dei conduttori).","Se il cavo è corretto e il problema resta: sostituire il PCB principale U.E."],"cat":"LED / codice","k":"L1"},{"t":"LED U.E. 2 lampeggi: interruzione per picco di corrente","s":["Verificare che i rubinetti di servizio siano completamente aperti.","Verificare il connettore del compressore sul PCB inverter.","Misurare l'isolamento del compressore verso terra (megaohmmetro).","Se l'isolamento è corretto eseguire l'autodiagnosi [SELF-CHECK]: tasto TEST U.E. premuto oltre 5 s, leggere i lampeggi di LD301.","SELF-CHECK 1 lampeggio = parte elettrica OK, sostituire il compressore; 2 o 7 lampeggi = verificare connettore compressore, poi sostituire PCB inverter."],"cat":"LED / codice","k":"L2"},{"t":"LED U.E. 3 lampeggi: rotazione anomala a bassa velocità del compressore","s":["Verificare connettore e cavi del compressore.","Misurare l'isolamento del compressore.","Eseguire l'autodiagnosi [SELF-CHECK] (tasto TEST U.E. oltre 5 s) e seguire il risultato."],"cat":"LED / codice","k":"L3"},{"t":"LED U.E. 4 lampeggi: errore di commutazione","s":["Verificare connettore e cavi del compressore.","Misurare l'isolamento del compressore.","Eseguire l'autodiagnosi [SELF-CHECK] e seguire il risultato."],"cat":"LED / codice","k":"L4"},{"t":"LED U.E. 5 lampeggi: interruzione per limite inferiore di sovraccarico","s":["Verificare che intorno all'unità esterna non ci siano ostacoli o ricircolo d'aria.","Verificare valvola solenoide, valvola di espansione e valvola di ritegno (bobine inserite, connettori CN1011-CN1015, CN2021-CN2022).","Verificare il PCB relè e il ciclo frigorifero (carica)."],"cat":"LED / codice","k":"L5"},{"t":"LED U.E. 9 lampeggi: tipo di unità interna non compatibile (mono / multi)","s":["Verificare che le unità interne collegate siano compatibili con l'unità esterna (mono o multi).","Sostituire l'unità interna non compatibile."],"cat":"LED / codice","k":"L9"},{"t":"LED U.E. 10 lampeggi: tensione di alimentazione anomala (oltre ±10% della nominale)","s":["Misurare la tensione di alimentazione a vuoto e sotto carico.","Fornire la tensione corretta (230 V ±10%); verificare sezione e serraggio dei cavi."],"cat":"LED / codice","k":"L10"},{"t":"LED U.E. 11 lampeggi: ventilatore fermo (vento forte o rotore bloccato)","s":["Con vento forte il ventilatore riparte da solo quando il vento cala.","Rimuovere eventuali ostacoli che bloccano l'elica.","Controllare il motore del ventilatore U.E. e il suo connettore."],"cat":"LED / codice","k":"L11"},{"t":"LED U.E. 12 lampeggi: tensione continua (DC) anomala","s":["Verificare l'inserimento dei connettori CN1033 e CN25.","Se il problema resta sostituire PCB principale e PCB inverter."],"cat":"LED / codice","k":"L12"},{"t":"LED U.E. 13 lampeggi: errore di lettura EEPROM","s":["Sostituire il PCB inverter; se non si risolve sostituire il PCB principale."],"cat":"LED / codice","k":"L13"},{"t":"LED U.E. 14 lampeggi: arresto per carico elevato","s":["Verificare che i rubinetti di servizio siano aperti.","Rimuovere ostacoli intorno all'unità esterna.","Pulire i filtri dell'unità interna."],"cat":"LED / codice","k":"L14"},{"t":"LED termistori U.E. (LD1352): termistore anomalo","s":["Contare i lampeggi per individuare il termistore (1 OH, 2 DEF, 3 aria esterna, poi tubi liquido / gas delle varie U.I.).","Inserire bene il connettore; misurare la resistenza; sostituire il termistore se interrotto o in corto.","Se il termistore è OK sostituire il PCB inverter."],"cat":"LED / codice","k":"T"},{"t":"LED U.I. (LD1401-1405) 1 lampeggio: errore di comunicazione U.I. - U.E.","s":["Verificare il cavo di collegamento (interrotto o collegato in modo errato).","Controllare i fusibili F1007-F1011 (5 A) dopo aver verificato il cavo.","Se il problema resta sostituire PCB principale e PCB inverter."],"cat":"LED / codice","k":"C1"},{"t":"Yutampo / Triple C 03: Trasmissione anomala tra serbatoio (U.I.) e unità esterna","cat":"LED / codice","k":"Y03"},{"t":"Yutampo / Triple C 16: Anomalia termistore serbatoio ACS (THMDHWT): corto o interrotto","cat":"LED / codice","k":"Y16"},{"t":"Yutampo / Triple C 71: Protezione sovratemperatura serbatoio (acqua oltre 86 °C)","cat":"LED / codice","k":"Y71"},{"t":"Yutampo / Triple C 80: Comunicazione assente tra PCB e comando LCD (PC-ARFTE) per 90 s","cat":"LED / codice","k":"Y80"},{"t":"Yutampo / Triple C 204: Unità interna non risponde al comando principale per più di 3 minuti","cat":"LED / codice","k":"Y204"},{"t":"Yutampo / Triple C 205: Allarme centrale: nessun messaggio per più di 30 s","cat":"LED / codice","k":"Y205"},{"t":"Yutampo / Triple C P102: Protezione U.E.: interruzione per picco di corrente (LED301 lampeggia 2 volte)","cat":"LED / codice","k":"YP102"}]}
+{
+"fam": "rac",
+"title": "RAC / multi / Triple C / Yutampo",
+"models": [
+"Split a parete RAK / RAC (serie Q, R, P, S, X, N, G, H, E…)",
+"Cassette / canalizzabili / console RAI, RAD, RAF",
+"Multi RAM (serie A e B, NP, NYP, QH5)",
+"Unità esterne RAC / RAM (WEA-WED, WPA-WPE, WSA-WSE, WXA-WXE, YH, QH…)",
+"Triple C",
+"Yutampo"
+],
+"src": "Service manual RAC Hitachi, schede «Alarm codes» indoor / outdoor (Hitachi Air Conditioning Products Malaysia), messaggi di errore RAC single split e multi serie A / B, Triple C, Yutampo SMIT0135",
+"note": "T3 = 3 lampeggi del LED timer dell'unità interna (comando: ERROR 003 00); L2 = 2 lampeggi di LD301 dell'unità esterna (comando: ERROR 002 01); 71-83 = termistori U.E. dei multi (LD302 / LD352); C1-C5 = comunicazione con l'unità interna n. dei multi (LD304); Y = codice sul comando Yutampo / Triple C.",
+"items": [
+{
+"k": "T1",
+"t": "Timer U.I. 1 lampeggio: Valvola a 4 vie (inversione) anomala · ERROR 001 00",
+"cat": "Unità interna (LED timer)",
+"c": "Valvola 4 vie guasta o bobina scollegata; termistore scambiatore U.I. o suo circuito guasto. Scatta se in raffreddamento la T dello scambiatore U.I. supera 40 °C o in riscaldamento resta sotto 5 °C (ignorata nei primi 3 min, segnalata alla 3a volta).",
+"s": [
+"Verificare il modo di funzionamento e che lo scambiatore U.I. si scaldi in riscaldamento / si raffreddi in raffreddamento.",
+"Controllare bobina e connettore della valvola 4 vie sulla scheda U.E. (tensione alla bobina in riscaldamento).",
+"Misurare il termistore scambiatore U.I. a connettore scollegato e confrontarlo con la tabella.",
+"Valvola che non commuta con bobina alimentata: sostituire la valvola 4 vie; termistore fuori valore: sostituirlo; altrimenti scheda U.I."
+],
+"v": "Valori termistori U.I. (aria / scambiatore): 0 °C ≈ 33 kΩ, 10 °C ≈ 20 kΩ, 20 °C ≈ 12 kΩ, 25 °C ≈ 10 kΩ, 30 °C ≈ 8 kΩ, 40 °C ≈ 6 kΩ",
+"p": "Valvola 4 vie / bobina, termistore scambiatore U.I., PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: ERROR 001 00"
+},
+{
+"k": "T2",
+"t": "Timer U.I. 2 lampeggi: Unità esterna in funzionamento forzato (tasto di servizio / prova)",
+"cat": "Unità interna (LED timer)",
+"c": "Non è un guasto: sull'unità esterna è stato premuto il tasto TEST / servizio o è in corso il bilanciamento dopo il funzionamento forzato.",
+"s": [
+"Verificare il tasto / interruttore di prova sulla scheda U.E.",
+"Premere di nuovo il tasto per uscire dal funzionamento forzato e attendere il riavvio.",
+"Se resta segnalato con tasto rilasciato: controllare la scheda U.E."
+],
+"v": "",
+"p": "PCB U.E. (solo se il tasto non è premuto)",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: nessun codice"
+},
+{
+"k": "T3",
+"t": "Timer U.I. 3 lampeggi: Errore di comunicazione U.I. - U.E. · ERROR 003 00",
+"cat": "Unità interna (LED timer)",
+"c": "Il segnale dall'unità esterna si interrompe per più di 2,5 s (la comunicazione era già avvenuta): cavo di collegamento 1-2-3 (modelli vecchi C-D 35 V CC), morsetti invertiti o allentati, interfaccia U.I. o U.E., disturbi elettromagnetici.",
+"s": [
+"Verificare alimentazione U.E. (interruttore, fusibili) e LED della scheda U.E.",
+"Controllare il cavo di collegamento: sezione, continuità, ordine dei conduttori 1-2-3 e serraggio dei morsetti su U.I. e U.E.",
+"Modelli con linea C-D: misurare circa 35 V CC tra C e D (polarità corretta).",
+"Allontanare il cavo da linee di potenza / inverter; verificare la messa a terra.",
+"Cavo corretto e problema presente: sostituire la scheda di interfaccia U.I. o la scheda U.E. secondo la misura."
+],
+"v": "Linea C-D (modelli vecchi): circa 35 V CC",
+"p": "Cavo di collegamento, PCB U.I., PCB U.E.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: ERROR 003 00"
+},
+{
+"k": "T4",
+"t": "Timer U.I. 4 lampeggi: Anomalia dell'unità esterna · ERROR xxx 01",
+"cat": "Unità interna (LED timer)",
+"c": "L'unità esterna ha segnalato un guasto: il codice preciso si legge dai lampeggi di LD301 sulla scheda U.E. o sul comando (ERROR 0nn 01).",
+"s": [
+"Leggere i lampeggi di LD301 sulla scheda U.E. (o premere INFO sul telecomando / leggere il comando cablato: ERROR xxx 01).",
+"Selezionare il codice U.E. corrispondente (L2…L16, 71…83) e seguirne i passi."
+],
+"v": "",
+"p": "Vedi codice dell'unità esterna",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: ERROR xxx 01"
+},
+{
+"k": "T5",
+"t": "Timer U.I. 5 lampeggi: Ventilatore inferiore bloccato (console a pavimento) / relè di potenza (serie Premium PSA)",
+"cat": "Unità interna (LED timer)",
+"c": "Console a pavimento: motore ventilatore inferiore sotto 100 giri/min (2 volte in 30 min): motore bloccato o guasto, driver motore. Serie Premium PSA: relè di potenza difettoso.",
+"s": [
+"Togliere tensione e verificare che la ventola inferiore giri libera (corpi estranei, cuscinetti).",
+"Verificare connettore e alimentazione del motore sulla scheda U.I.",
+"Motore bloccato o avvolgimenti anomali: sostituire il motore; motore integro: scheda U.I.",
+"Serie PSA: verificare il relè di potenza sulla scheda U.I. e sostituirlo / sostituire la scheda."
+],
+"v": "",
+"p": "Motore ventilatore inferiore, PCB U.I., relè di potenza",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T6",
+"t": "Timer U.I. 6 lampeggi: Livello acqua di condensa alto (cassette / canalizzabili) · ERROR 006 00",
+"cat": "Unità interna (LED timer)",
+"c": "Interruttore a galleggiante aperto per più di 2 s: pompa condensa guasta, tubo di scarico ostruito o in contropendenza, prevalenza eccessiva (max 300 mm dal fondo dell'unità), galleggiante o circuito pompa guasti.",
+"s": [
+"Togliere tensione e verificare il livello dell'acqua nella bacinella.",
+"Versare acqua in bacinella e verificare che la pompa scarichi (in raffreddamento la pompa lavora sempre).",
+"Controllare pendenza e pulizia del tubo di scarico e che la risalita sia entro 300 mm subito dopo l'unità.",
+"Misurare il galleggiante (5 V = normale, 0 V = intervento) e il connettore sulla scheda.",
+"Pompa ferma con tensione presente: sostituire la pompa; nessuna tensione: scheda U.I."
+],
+"v": "Galleggiante: 5 V normale, 0 V intervento",
+"p": "Pompa condensa, galleggiante, PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: ERROR 006 00"
+},
+{
+"k": "T7",
+"t": "Timer U.I. 7 lampeggi: Interruttore di prova pompa condensa in posizione TEST",
+"cat": "Unità interna (LED timer)",
+"c": "Non è un guasto: l'interruttore «Drain pump test» sulla scheda U.I. è rimasto su TEST.",
+"s": [
+"Riportare l'interruttore di prova pompa su NORMAL.",
+"Togliere e ridare tensione e verificare che la segnalazione sparisca."
+],
+"v": "",
+"p": "—",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: nessun codice"
+},
+{
+"k": "T8",
+"t": "Timer U.I. 8 lampeggi: Serranda / deflettore inferiore anomalo (console a pavimento) · ERROR 008 00",
+"cat": "Unità interna (LED timer)",
+"c": "Il finecorsa della serranda non cambia stato 2 s dopo l'avvio: serranda bloccata, motore serranda o circuito di comando guasti.",
+"s": [
+"Verificare che la serranda (uscita aria inferiore) si muova libera e non sia ostruita.",
+"Controllare il finecorsa e il connettore del motore serranda.",
+"Sostituire il motore serranda o la scheda U.I. secondo la verifica."
+],
+"v": "",
+"p": "Motore serranda, finecorsa, PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: ERROR 008 00"
+},
+{
+"k": "T9",
+"t": "Timer U.I. 9 lampeggi: Termistore U.I. anomalo (aria ambiente o scambiatore) · ERROR 009 00",
+"cat": "Unità interna (LED timer)",
+"c": "Termistore interrotto (< 0,04 V) o in corto (> 4,96 V), connettore scollegato, circuito sulla scheda U.I.",
+"s": [
+"Verificare che i connettori dei termistori siano inseriti sulla scheda U.I.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Controllare il cavo e il posizionamento della sonda sullo scambiatore.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.I."
+],
+"v": "Valori termistori U.I. (aria / scambiatore): 0 °C ≈ 33 kΩ, 10 °C ≈ 20 kΩ, 20 °C ≈ 12 kΩ, 25 °C ≈ 10 kΩ, 30 °C ≈ 8 kΩ, 40 °C ≈ 6 kΩ",
+"p": "Termistore aria / scambiatore U.I., PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: ERROR 009 00"
+},
+{
+"k": "T10",
+"t": "Timer U.I. 10 lampeggi: Motore ventilatore U.I. bloccato o lento (sovracorrente motore DC) · ERROR 010 00",
+"cat": "Unità interna (LED timer)",
+"c": "Ventola bloccata o con cuscinetti danneggiati, motore guasto, driver del motore sulla scheda U.I. (sotto 100 giri/min 2 volte in 30 min o retroazione assente).",
+"s": [
+"Togliere tensione e verificare che la turbina giri libera (polvere, corpi estranei, cuscinetti).",
+"Attenzione motore DC: scollegare il connettore del motore solo con tensione completamente assente, altrimenti si danneggiano motore o scheda.",
+"Verificare connettore e cablaggio del motore.",
+"Turbina libera e motore con avvolgimenti anomali: sostituire il motore; altrimenti la scheda U.I."
+],
+"v": "",
+"p": "Motore ventilatore U.I., PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: ERROR 010 00"
+},
+{
+"k": "T11",
+"t": "Timer U.I. 11 lampeggi: Ionizzatore / filtro al plasma anomalo",
+"cat": "Unità interna (LED timer)",
+"c": "Solo modelli con ionizzatore: modulo ionizzatore o filtro guasto o non collegato, circuito di comando.",
+"s": [
+"Verificare che il filtro / modulo ionizzatore sia montato e collegato correttamente.",
+"Pulire il filtro al plasma secondo il manuale.",
+"Se persiste: sostituire il modulo ionizzatore o la scheda di comando."
+],
+"v": "",
+"p": "Ionizzatore, filtro al plasma",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T12",
+"t": "Timer U.I. 12 lampeggi: Morsetti di collegamento invertiti o difettosi / U.E. in CHECK MODE",
+"cat": "Unità interna (LED timer)",
+"c": "Cablaggio 1-2-3 / terra invertito o allentato, scheda U.E. difettosa (l'alimentazione del sistema deve sempre arrivare dall'esterna), oppure U.E. in modalità di controllo della scheda inverter.",
+"s": [
+"Verificare l'ordine dei conduttori 1-2-3 e terra su U.I. e U.E.",
+"Verificare che l'alimentazione sia collegata all'unità esterna come da schema.",
+"Controllare che la scheda inverter U.E. non sia in CHECK MODE (vedi manuale del modello).",
+"Cablaggio corretto: verificare la scheda U.E."
+],
+"v": "",
+"p": "Cavo di collegamento, PCB U.E.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T13",
+"t": "Timer U.I. 13 lampeggi: Errore EEPROM U.I.",
+"cat": "Unità interna (LED timer)",
+"c": "Dati dell'EEPROM non leggibili (checksum o nessuna risposta): scheda elettronica U.I. difettosa.",
+"s": [
+"Togliere e ridare tensione dopo 3 minuti.",
+"Se l'errore resta: sostituire la scheda U.I. (con EEPROM corretta per il modello)."
+],
+"v": "",
+"p": "PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: nessun codice"
+},
+{
+"k": "T14",
+"t": "Timer U.I. 14 lampeggi: Termistore scambiatore U.I. anomalo (modelli ON/OFF)",
+"cat": "Unità interna (LED timer)",
+"c": "Termistore scambiatore interrotto o in corto, circuito della scheda U.I.",
+"s": [
+"Misurare il termistore a connettore scollegato (tabella).",
+"Sonda fuori valore: sostituirla; altrimenti scheda U.I."
+],
+"v": "Valori termistori U.I. (aria / scambiatore): 0 °C ≈ 33 kΩ, 10 °C ≈ 20 kΩ, 20 °C ≈ 12 kΩ, 25 °C ≈ 10 kΩ, 30 °C ≈ 8 kΩ, 40 °C ≈ 6 kΩ",
+"p": "Termistore scambiatore U.I., PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T15",
+"t": "Timer U.I. 15 lampeggi: Termistore aria ambiente U.I. anomalo (modelli ON/OFF)",
+"cat": "Unità interna (LED timer)",
+"c": "Termistore ambiente interrotto o in corto, circuito della scheda U.I.",
+"s": [
+"Misurare il termistore a connettore scollegato (tabella).",
+"Sonda fuori valore: sostituirla; altrimenti scheda U.I."
+],
+"v": "Valori termistori U.I. (aria / scambiatore): 0 °C ≈ 33 kΩ, 10 °C ≈ 20 kΩ, 20 °C ≈ 12 kΩ, 25 °C ≈ 10 kΩ, 30 °C ≈ 8 kΩ, 40 °C ≈ 6 kΩ",
+"p": "Termistore ambiente U.I., PCB U.I.",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T17",
+"t": "Timer U.I. 17 lampeggi: Scheda ausiliaria «Switch PWB» difettosa",
+"cat": "Unità interna (LED timer)",
+"c": "Scheda ausiliaria dei tasti / interruttori guasta o scollegata.",
+"s": [
+"Verificare cablaggio e connettore della scheda ausiliaria.",
+"Sostituire la scheda ausiliaria."
+],
+"v": "",
+"p": "Scheda ausiliaria (switch PWB)",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T18",
+"t": "Timer U.I. 18 lampeggi: Unità di pulizia automatica difettosa",
+"cat": "Unità interna (LED timer)",
+"c": "Gruppo di pulizia automatica del filtro bloccato o guasto.",
+"s": [
+"Verificare che il filtro e il meccanismo di pulizia si muovano liberi.",
+"Controllare motore e finecorsa della pulizia automatica; sostituire il gruppo."
+],
+"v": "",
+"p": "Gruppo pulizia automatica",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T19",
+"t": "Timer U.I. 19 lampeggi: Elemento Peltier difettoso (ionizzatore a vapore acqueo)",
+"cat": "Unità interna (LED timer)",
+"c": "Elemento Peltier dello ionizzatore guasto.",
+"s": [
+"Verificare il connettore del modulo.",
+"Sostituire il modulo ionizzatore."
+],
+"v": "",
+"p": "Modulo ionizzatore (Peltier)",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "T20",
+"t": "Timer U.I. 20 lampeggi: Sensore di movimento / presenza difettoso",
+"cat": "Unità interna (LED timer)",
+"c": "Sensore di presenza guasto o scollegato (solo alcuni modelli).",
+"s": [
+"Verificare connettore e pulizia della finestra del sensore.",
+"Sostituire il sensore di movimento."
+],
+"v": "",
+"p": "Sensore di movimento",
+"d": "LED timer U.I. (lampeggi ripetuti ogni 2 s); comando cablato SPX-RDC o telecomando con tasto INFO: —"
+},
+{
+"k": "L1",
+"t": "LD301 U.E. 1 lampeggio: Riavvio (reset) dell'unità esterna",
+"cat": "Unità esterna (LED LD301)",
+"c": "Normale una volta all'accensione. Se compare durante il funzionamento: contatto allentato sull'alimentazione, calo della tensione 5 V della CPU, circuito di reset.",
+"s": [
+"Normale dopo il ritorno della tensione: attendere il riavvio del compressore (ritardo di protezione 3 min).",
+"Se compare durante il funzionamento: controllare serraggio dei morsetti di alimentazione e del cavo U.I. - U.E.",
+"Verificare la tensione di rete durante l'avvio (cali).",
+"Se persiste con alimentazione corretta: sostituire la scheda principale U.E."
+],
+"v": "",
+"p": "PCB principale U.E. (solo se ricorrente)",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: —"
+},
+{
+"k": "L2",
+"t": "LD301 U.E. 2 lampeggi: Picco di corrente del compressore (Ip) · ERROR 002 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Corrente del compressore troppo alta: compressore smagnetizzato o guasto, collegamenti U-V-W, modulo di potenza (IPM / scheda inverter), circuito di misura della corrente. Se lampeggiano insieme LD301 e LD302 (codice 52): modulo di potenza o scheda di controllo.",
+"s": [
+"Verificare che i rubinetti di servizio siano completamente aperti.",
+"Controllare il connettore e i cavi U-V-W del compressore sulla scheda inverter.",
+"Misurare la resistenza degli avvolgimenti (tre valori uguali) e l'isolamento verso terra (megaohmmetro, > 1 MΩ).",
+"Se l'isolamento è corretto eseguire l'autodiagnosi [SELF-CHECK]: tasto TEST U.E. premuto oltre 5 s e leggere i lampeggi di LD301 (1 lampeggio = parte elettrica OK → compressore; 2 o 7 lampeggi = connettore compressore, poi PCB inverter)."
+],
+"v": "",
+"p": "Compressore, PCB inverter / modulo di potenza",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 002 01"
+},
+{
+"k": "L3",
+"t": "LD301 U.E. 3 lampeggi: Rotazione anomala a bassa velocità del compressore · ERROR 003 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Posizione del rotore non rilevata correttamente: compressore o collegamenti difettosi, cuscinetti del compressore danneggiati, modulo di potenza o scheda di controllo.",
+"s": [
+"Verificare connettore e ordine dei cavi U-V-W del compressore.",
+"Misurare avvolgimenti e isolamento del compressore.",
+"Se l'isolamento è corretto eseguire l'autodiagnosi [SELF-CHECK]: tasto TEST U.E. premuto oltre 5 s e leggere i lampeggi di LD301 (1 lampeggio = parte elettrica OK → compressore; 2 o 7 lampeggi = connettore compressore, poi PCB inverter)."
+],
+"v": "",
+"p": "Compressore, PCB inverter",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 003 01"
+},
+{
+"k": "L4",
+"t": "LD301 U.E. 4 lampeggi: Errore di commutazione all'avvio del compressore · ERROR 004 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Il compressore non passa dall'avvio sincrono al controllo per posizione: compressore bloccato o non collegato, collegamenti U-V-W errati, tubazioni ostruite, modulo di potenza o scheda principale.",
+"s": [
+"Verificare collegamenti e connettore del compressore.",
+"Verificare che rubinetti e tubazioni non siano ostruiti (pressioni a unità ferma equilibrate).",
+"Misurare avvolgimenti e isolamento.",
+"Se l'isolamento è corretto eseguire l'autodiagnosi [SELF-CHECK]: tasto TEST U.E. premuto oltre 5 s e leggere i lampeggi di LD301 (1 lampeggio = parte elettrica OK → compressore; 2 o 7 lampeggi = connettore compressore, poi PCB inverter)."
+],
+"v": "",
+"p": "Compressore, PCB inverter",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 004 01"
+},
+{
+"k": "L5",
+"t": "LD301 U.E. 5 lampeggi: Arresto per sovraccarico (limite inferiore) · ERROR 005 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Il sovraccarico resta anche dopo la riduzione dei giri: scambiatore sporco, temperature esterne estreme, motore ventilatore U.E. guasto, valvola di espansione (E-valve) difettosa o scollegata, rubinetti non aperti, sensore gas caldo, circuito di misura della corrente.",
+"s": [
+"Pulire lo scambiatore U.E. ed eliminare ostacoli o ricircolo d'aria; pulire i filtri U.I.",
+"Verificare che il ventilatore U.E. giri alla velocità corretta.",
+"Verificare l'apertura completa dei rubinetti di servizio.",
+"Controllare bobina e connettore della valvola di espansione elettronica.",
+"Verificare posizione e valore del termistore gas caldo / testa compressore."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Motore ventilatore U.E., valvola di espansione, PCB U.E.",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 005 01"
+},
+{
+"k": "L6",
+"t": "LD301 U.E. 6 lampeggi: Surriscaldamento del compressore (termistore testa / OH) · ERROR 006 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Temperatura della testa del compressore troppo alta (oltre circa 110 °C): carica di refrigerante scarsa o perdita, rubinetti non aperti, tubazione schiacciata, valvola di espansione difettosa o scollegata, ventilatore U.E., termistore OH o collegamenti U-V-W invertiti.",
+"s": [
+"Verificare l'apertura dei rubinetti di servizio e che le tubazioni non siano schiacciate.",
+"Cercare perdite e verificare la carica (pesare se necessario).",
+"Controllare la valvola di espansione elettronica (bobina, connettore).",
+"Misurare il termistore testa compressore e verificarne il fissaggio.",
+"Verificare l'ordine U-V-W del compressore."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore testa compressore, valvola di espansione, carica refrigerante",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 006 01"
+},
+{
+"k": "L7",
+"t": "LD301 U.E. 7 lampeggi: Termistore U.E. anomalo · ERROR 007 01 / 071-073",
+"cat": "Unità esterna (LED LD301)",
+"c": "Termistore interrotto o in corto o non collegato (aria esterna, scambiatore / sbrinamento, testa compressore). Nei multi si legge quale dai lampeggi di LD302 (codici 71-83).",
+"s": [
+"Individuare il termistore (multi: lampeggi di LD302 / LD352 o codice 71-83).",
+"Verificare il connettore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore U.E., PCB U.E.",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 007 01 / 071-073"
+},
+{
+"k": "L8",
+"t": "LD301 U.E. 8 lampeggi: Accelerazione insufficiente del compressore all'avvio · ERROR 008 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Il compressore non raggiunge i giri richiesti all'avvio: compressore o cuscinetti danneggiati, tubazioni ostruite, modulo attivo / modulo di potenza difettoso, tensione di rete o del circuito intermedio troppo bassa. Nei multi serie B: errore di comunicazione con la scheda inverter (CN21 / CN22).",
+"s": [
+"Misurare la tensione di rete all'avvio del compressore.",
+"Controllare collegamenti e connettore del compressore.",
+"Multi serie B: verificare il cavo tra scheda di controllo e scheda inverter (CN21 / CN22).",
+"Se l'isolamento è corretto eseguire l'autodiagnosi [SELF-CHECK]: tasto TEST U.E. premuto oltre 5 s e leggere i lampeggi di LD301 (1 lampeggio = parte elettrica OK → compressore; 2 o 7 lampeggi = connettore compressore, poi PCB inverter)."
+],
+"v": "",
+"p": "Compressore, PCB inverter, modulo attivo",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 008 01"
+},
+{
+"k": "L9",
+"t": "LD301 U.E. 9 lampeggi: Errore di comunicazione U.E. / unità interna non compatibile · ERROR 009 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "L'unità esterna non riceve il segnale dalla interna: cavo 1-2-3 (o C-D 35 V CC), schede di comunicazione, disturbi. Nei multi: collegata una unità interna di serie singola (vedi LED LD401-LD405).",
+"s": [
+"Verificare il cavo di collegamento 1-2-3 / terra (ordine, serraggio, continuità).",
+"Modelli vecchi: misurare 35 V CC tra C e D.",
+"Multi: verificare che tutte le unità interne siano della serie multi compatibile con l'esterna.",
+"Cablaggio corretto: sostituire la scheda di comunicazione U.I. o U.E."
+],
+"v": "",
+"p": "Cavo di collegamento, PCB U.E., PCB U.I.",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 009 01"
+},
+{
+"k": "L10",
+"t": "LD301 U.E. 10 lampeggi: Tensione di alimentazione / circuito intermedio (DC) fuori limiti · ERROR 010 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Tensione di rete errata o fuori tolleranza (±10%), contatto allentato, circuito raddrizzatore, circuito di misura della tensione, scheda inverter (multi serie B: collegamento CN25 - CN23).",
+"s": [
+"Misurare la tensione di rete con unità ferma e in funzione (tolleranza ±10%).",
+"Controllare serraggio dei morsetti e sezione della linea.",
+"Verificare il raddrizzatore e la tensione DC del circuito intermedio.",
+"Multi serie B: verificare il collegamento CN25 - CN23.",
+"Rete corretta: sostituire la scheda inverter / di controllo."
+],
+"v": "",
+"p": "PCB inverter, raddrizzatore",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 010 01"
+},
+{
+"k": "L11",
+"t": "LD301 U.E. 11 lampeggi: Surriscaldamento del modulo di potenza / ventilatore U.E. temporaneamente lento · ERROR 011 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Singoli: temperatura della scheda inverter troppo alta (scambiatore o alette di raffreddamento sporche, IPM con scarso contatto termico, vento contrario). Multi serie B: ventilatore U.E. temporaneamente lento per vento forte (riparte da solo).",
+"s": [
+"Pulire scambiatore U.E. e alette del dissipatore dell'inverter.",
+"Verificare la pasta termica / il fissaggio del modulo IPM sul dissipatore.",
+"Verificare il ventilatore U.E. e l'esposizione a vento contrario.",
+"Se persiste: sostituire la scheda inverter."
+],
+"v": "",
+"p": "PCB inverter (IPM), motore ventilatore U.E.",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 011 01"
+},
+{
+"k": "L12",
+"t": "LD301 U.E. 12 lampeggi: Ventilatore U.E. lento o bloccato · ERROR 012 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Ventola sotto l'80% dei giri richiesti o ferma: cuscinetti danneggiati, rotazione impedita, vento contrario forte, motore o scheda guasti, alimentazione al motore interrotta.",
+"s": [
+"Togliere tensione e verificare che l'elica giri libera.",
+"Attenzione motore DC: scollegare il connettore solo con tensione completamente assente.",
+"Misurare gli avvolgimenti del motore (tre valori uguali, nessun corto verso massa).",
+"Motore integro: sostituire la scheda di comando / inverter; motore guasto: sostituirlo."
+],
+"v": "",
+"p": "Motore ventilatore U.E., PCB U.E.",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 012 01"
+},
+{
+"k": "L13",
+"t": "LD301 U.E. 13 lampeggi: Errore EEPROM U.E. · ERROR 013 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Dati non leggibili dalla memoria della scheda U.E. Nei multi serie B: se lampeggia 13 volte anche LD301 sostituire la scheda inverter, altrimenti la scheda di controllo principale.",
+"s": [
+"Togliere e ridare tensione dopo 3 minuti.",
+"Se resta: sostituire la scheda indicata (inverter o controllo)."
+],
+"v": "",
+"p": "PCB U.E.",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 013 01"
+},
+{
+"k": "L14",
+"t": "LD301 U.E. 14 lampeggi: Convertitore attivo / tensione DC anomala · ERROR 014 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Tensione del modulo attivo troppo alta o tensione DC errata: modulo di potenza o reattore, compressore con assorbimento elevato, trasformatore di corrente (CT), circuito di misura, tensione di rete alta.",
+"s": [
+"Misurare la tensione AC di rete e la tensione DC del circuito intermedio.",
+"Controllare reattore e collegamenti del modulo attivo.",
+"Tensioni corrette: sostituire la scheda inverter; verificare anche il compressore (assorbimento)."
+],
+"v": "",
+"p": "PCB inverter / modulo attivo, reattore",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 014 01"
+},
+{
+"k": "L15",
+"t": "LD301 U.E. 15 lampeggi: Circuito attivo anomalo / scheda inverter difettosa · ERROR 015 01",
+"cat": "Unità esterna (LED LD301)",
+"c": "Circuito del modulo attivo anomalo o tensione del circuito intermedio troppo alta: scheda inverter difettosa, circuito di misura della tensione.",
+"s": [
+"Verificare la tensione di rete e i collegamenti alla scheda inverter.",
+"Sostituire la scheda inverter."
+],
+"v": "",
+"p": "PCB inverter",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: ERROR 015 01"
+},
+{
+"k": "L16",
+"t": "LD301 U.E. 16 lampeggi: Arresto per sovraccarico (scambiatore / filtri)",
+"cat": "Unità esterna (LED LD301)",
+"c": "Scambiatore o filtro dell'aria (interno o esterno) sporchi o ostruiti; stesse cause dell'arresto per sovraccarico (5 lampeggi).",
+"s": [
+"Pulire filtri U.I. e scambiatori U.I. e U.E.",
+"Verificare ventilatori e ricircolo dell'aria.",
+"Se persiste seguire i passi del codice L5."
+],
+"v": "",
+"p": "—",
+"d": "LED LD301 sulla scheda U.E. (il timer U.I. lampeggia 4 volte); comando: —"
+},
+{
+"k": "71",
+"t": "Termistore testa compressore (OH) anomalo (multi: LD302 / LD352 1 lampeggio) · ERROR 071 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore testa compressore (OH) interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore testa compressore (OH), PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "72",
+"t": "Termistore scambiatore U.E. (sbrinamento) anomalo (multi: LD302 / LD352 2 lampeggi) · ERROR 072 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore scambiatore U.E. (sbrinamento) interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore scambiatore U.E. (sbrinamento), PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "73",
+"t": "Termistore aria esterna anomalo (multi: LD302 / LD352 3 lampeggi) · ERROR 073 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore aria esterna interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore aria esterna, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "74",
+"t": "Termistore linea liquido / iniezione attacco 1 anomalo (multi: LD302 / LD352 4 lampeggi) · ERROR 074 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea liquido / iniezione attacco 1 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea liquido / iniezione attacco 1, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "75",
+"t": "Termistore linea aspirazione (gas) attacco 1 anomalo (multi: LD302 / LD352 5 lampeggi) · ERROR 075 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea aspirazione (gas) attacco 1 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea aspirazione (gas) attacco 1, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "76",
+"t": "Termistore linea liquido / iniezione attacco 2 anomalo (multi: LD302 / LD352 6 lampeggi) · ERROR 076 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea liquido / iniezione attacco 2 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea liquido / iniezione attacco 2, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "77",
+"t": "Termistore linea aspirazione (gas) attacco 2 anomalo (multi: LD302 / LD352 7 lampeggi) · ERROR 077 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea aspirazione (gas) attacco 2 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea aspirazione (gas) attacco 2, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "78",
+"t": "Termistore linea liquido / iniezione attacco 3 anomalo (multi: LD302 / LD352 8 lampeggi) · ERROR 078 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea liquido / iniezione attacco 3 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea liquido / iniezione attacco 3, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "79",
+"t": "Termistore linea aspirazione (gas) attacco 3 anomalo (multi: LD302 / LD352 9 lampeggi) · ERROR 079 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea aspirazione (gas) attacco 3 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea aspirazione (gas) attacco 3, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "80",
+"t": "Termistore linea liquido / iniezione attacco 4 anomalo (multi: LD302 / LD352 10 lampeggi) · ERROR 080 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea liquido / iniezione attacco 4 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea liquido / iniezione attacco 4, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "81",
+"t": "Termistore linea aspirazione (gas) attacco 4 anomalo (multi: LD302 / LD352 11 lampeggi) · ERROR 081 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea aspirazione (gas) attacco 4 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea aspirazione (gas) attacco 4, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "82",
+"t": "Termistore linea liquido / iniezione attacco 5 anomalo (multi: LD302 / LD352 12 lampeggi) · ERROR 082 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea liquido / iniezione attacco 5 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea liquido / iniezione attacco 5, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "83",
+"t": "Termistore linea aspirazione (gas) attacco 5 anomalo (multi: LD302 / LD352 13 lampeggi) · ERROR 083 01",
+"cat": "Unità esterna multi (termistori)",
+"c": "Termistore linea aspirazione (gas) attacco 5 interrotto o in corto, connettore scollegato, scheda U.E.",
+"s": [
+"Con LD301 acceso fisso contare i lampeggi di LD302 (serie B: LD352) per individuare il termistore.",
+"Verificare il connettore del termistore sulla scheda U.E.",
+"Misurare la resistenza a connettore scollegato e confrontarla con la tabella.",
+"Sonda fuori valore: sostituirla; sonda corretta: sostituire la scheda U.E."
+],
+"v": "Termistori U.E. aria / scambiatore: -15 °C ≈ 12,6 kΩ, 0 °C ≈ 6,1 kΩ, 15 °C ≈ 3,2 kΩ, 25 °C ≈ 2,2 kΩ, 50 °C ≈ 0,86 kΩ. Testa compressore (OH): 25 °C ≈ 34 kΩ, 50 °C ≈ 11 kΩ, 75 °C ≈ 4,1 kΩ, 100 °C ≈ 1,7 kΩ, 118 °C ≈ 1,0 kΩ",
+"p": "Termistore linea aspirazione (gas) attacco 5, PCB U.E.",
+"d": "LD302 / LD352 U.E. lampeggiante con LD301 acceso"
+},
+{
+"k": "C1",
+"t": "Multi: LED LD304 (o LD401) 1 lampeggio - comunicazione con l'unità interna n. 1",
+"cat": "Unità esterna multi (comunicazione)",
+"c": "Cavo C-D / 1-2-3 verso l'unità interna 1 non collegato correttamente, circuito di comunicazione, alimentazione 35 V CC, disturbi. Lampeggia anche se l'attacco non è usato (non è un guasto).",
+"s": [
+"Verificare se all'attacco 1 è collegata una unità interna (se non usato la segnalazione è normale).",
+"Controllare il cavo di collegamento dell'unità 1: continuità, ordine dei conduttori, serraggio.",
+"Misurare la tensione di comunicazione (35 V CC sui modelli con linea C-D).",
+"Cablaggio corretto: sostituire la scheda di comunicazione U.I. o la scheda U.E."
+],
+"v": "Linea C-D: circa 35 V CC",
+"p": "Cavo di collegamento, PCB U.I., PCB U.E.",
+"d": "LED LD304 (o LD401-LD405) sulla scheda dell'unità esterna multi"
+},
+{
+"k": "C2",
+"t": "Multi: LED LD304 (o LD402) 2 lampeggi - comunicazione con l'unità interna n. 2",
+"cat": "Unità esterna multi (comunicazione)",
+"c": "Cavo C-D / 1-2-3 verso l'unità interna 2 non collegato correttamente, circuito di comunicazione, alimentazione 35 V CC, disturbi. Lampeggia anche se l'attacco non è usato (non è un guasto).",
+"s": [
+"Verificare se all'attacco 2 è collegata una unità interna (se non usato la segnalazione è normale).",
+"Controllare il cavo di collegamento dell'unità 2: continuità, ordine dei conduttori, serraggio.",
+"Misurare la tensione di comunicazione (35 V CC sui modelli con linea C-D).",
+"Cablaggio corretto: sostituire la scheda di comunicazione U.I. o la scheda U.E."
+],
+"v": "Linea C-D: circa 35 V CC",
+"p": "Cavo di collegamento, PCB U.I., PCB U.E.",
+"d": "LED LD304 (o LD401-LD405) sulla scheda dell'unità esterna multi"
+},
+{
+"k": "C3",
+"t": "Multi: LED LD304 (o LD403) 3 lampeggi - comunicazione con l'unità interna n. 3",
+"cat": "Unità esterna multi (comunicazione)",
+"c": "Cavo C-D / 1-2-3 verso l'unità interna 3 non collegato correttamente, circuito di comunicazione, alimentazione 35 V CC, disturbi. Lampeggia anche se l'attacco non è usato (non è un guasto).",
+"s": [
+"Verificare se all'attacco 3 è collegata una unità interna (se non usato la segnalazione è normale).",
+"Controllare il cavo di collegamento dell'unità 3: continuità, ordine dei conduttori, serraggio.",
+"Misurare la tensione di comunicazione (35 V CC sui modelli con linea C-D).",
+"Cablaggio corretto: sostituire la scheda di comunicazione U.I. o la scheda U.E."
+],
+"v": "Linea C-D: circa 35 V CC",
+"p": "Cavo di collegamento, PCB U.I., PCB U.E.",
+"d": "LED LD304 (o LD401-LD405) sulla scheda dell'unità esterna multi"
+},
+{
+"k": "C4",
+"t": "Multi: LED LD304 (o LD404) 4 lampeggi - comunicazione con l'unità interna n. 4",
+"cat": "Unità esterna multi (comunicazione)",
+"c": "Cavo C-D / 1-2-3 verso l'unità interna 4 non collegato correttamente, circuito di comunicazione, alimentazione 35 V CC, disturbi. Lampeggia anche se l'attacco non è usato (non è un guasto).",
+"s": [
+"Verificare se all'attacco 4 è collegata una unità interna (se non usato la segnalazione è normale).",
+"Controllare il cavo di collegamento dell'unità 4: continuità, ordine dei conduttori, serraggio.",
+"Misurare la tensione di comunicazione (35 V CC sui modelli con linea C-D).",
+"Cablaggio corretto: sostituire la scheda di comunicazione U.I. o la scheda U.E."
+],
+"v": "Linea C-D: circa 35 V CC",
+"p": "Cavo di collegamento, PCB U.I., PCB U.E.",
+"d": "LED LD304 (o LD401-LD405) sulla scheda dell'unità esterna multi"
+},
+{
+"k": "C5",
+"t": "Multi: LED LD304 (o LD405) 5 lampeggi - comunicazione con l'unità interna n. 5",
+"cat": "Unità esterna multi (comunicazione)",
+"c": "Cavo C-D / 1-2-3 verso l'unità interna 5 non collegato correttamente, circuito di comunicazione, alimentazione 35 V CC, disturbi. Lampeggia anche se l'attacco non è usato (non è un guasto).",
+"s": [
+"Verificare se all'attacco 5 è collegata una unità interna (se non usato la segnalazione è normale).",
+"Controllare il cavo di collegamento dell'unità 5: continuità, ordine dei conduttori, serraggio.",
+"Misurare la tensione di comunicazione (35 V CC sui modelli con linea C-D).",
+"Cablaggio corretto: sostituire la scheda di comunicazione U.I. o la scheda U.E."
+],
+"v": "Linea C-D: circa 35 V CC",
+"p": "Cavo di collegamento, PCB U.I., PCB U.E.",
+"d": "LED LD304 (o LD401-LD405) sulla scheda dell'unità esterna multi"
+},
+{
+"t": "Yutampo / Triple C 03: Trasmissione anomala tra serbatoio (U.I.) e unità esterna",
+"cat": "LED / codice",
+"k": "Y03"
+},
+{
+"t": "Yutampo / Triple C 16: Anomalia termistore serbatoio ACS (THMDHWT): corto o interrotto",
+"cat": "LED / codice",
+"k": "Y16"
+},
+{
+"t": "Yutampo / Triple C 71: Protezione sovratemperatura serbatoio (acqua oltre 86 °C)",
+"cat": "LED / codice",
+"k": "Y71"
+},
+{
+"t": "Yutampo / Triple C 80: Comunicazione assente tra PCB e comando LCD (PC-ARFTE) per 90 s",
+"cat": "LED / codice",
+"k": "Y80"
+},
+{
+"t": "Yutampo / Triple C 204: Unità interna non risponde al comando principale per più di 3 minuti",
+"cat": "LED / codice",
+"k": "Y204"
+},
+{
+"t": "Yutampo / Triple C 205: Allarme centrale: nessun messaggio per più di 30 s",
+"cat": "LED / codice",
+"k": "Y205"
+},
+{
+"t": "Yutampo / Triple C P102: Protezione U.E.: interruzione per picco di corrente (LED301 lampeggia 2 volte)",
+"cat": "LED / codice",
+"k": "YP102"
+}
+]
+}

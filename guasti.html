@@ -104,8 +104,8 @@ const FAM=[
  {k:"vrf",e:"🏢",t:"VRF",d:"Set Free, air365 Max, Mini Set Free",m06:"VRF Set Free / air365 Max"},
  {k:"ut",e:"❄️",t:"Utopia / IVX",d:"Commerciale, Mini Set Free",m06:"Utopia / IVX / Mini Set Free"},
  {k:"yu",e:"💧",t:"Yutaki / airH2O",d:"Pompe di calore, Yutampo",m06:"Yutaki / airH2O"},
- {k:"ch",e:"🧊",t:"Chiller Samurai-M",d:"RCMA / RHMA AN-AX",m06:""},
- {k:"rac",e:"🏠",t:"RAC / Triple C",d:"Split, multi, LED U.E.",m06:"RAC / multi / Triple C / Yutampo"}];
+ {k:"ch",e:"🧊",t:"Chiller Samurai-M",d:"RCMA / RHMA AN-AX",m06:"Chiller Samurai-M"},
+ {k:"rac",e:"🏠",t:"RAC / Triple C",d:"Split, multi: timer U.I., LED U.E., ERROR sul comando",m06:"RAC / multi / Triple C / Yutampo"}];
 const KEY="bhc_guasti_v1",DB={};let st={fam:"",model:"",code:"",tab:"c",res:{}};
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
@@ -130,7 +130,8 @@ $("#model").onchange=e=>{st.model=e.target.value;save()};
 function renderTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===st.tab))}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.tab=b.dataset.t;save();renderTabs();renderList()};
 const lbl=i=>i.lbl||(i.sym?"":i.k);
-function renderList(){const d=DB[st.fam];if(!d)return;const q=$("#q").value.trim().toLowerCase();
+function racQ(q){const m=/err\w*\s*0*(\d{1,3})\s*[-\/]?\s*(0[01])?/i.exec(q);if(!m)return q;const n=+m[1];return (m[2]==="00"?"t"+n:n>=71&&n<=83?String(n):"l"+n)}
+function renderList(){const d=DB[st.fam];if(!d)return;let q=$("#q").value.trim().toLowerCase();if(st.fam==="rac")q=racQ(q);
  let L=d.items.filter(i=>st.tab==="s"?i.sym:!i.sym);
  if(q){const qq=q.replace(/^0+(?=.)/,"");L=L.filter(i=>{const k=i.k.toLowerCase();return k===q||k.replace(/^0+(?=.)/,"")===qq||k.startsWith(q)||(i.t+" "+(i.c||"")+" "+(i.cat||"")).toLowerCase().includes(q)});
   L.sort((a,b)=>(b.k.toLowerCase()===q)-(a.k.toLowerCase()===q))}

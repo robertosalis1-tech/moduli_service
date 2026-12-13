@@ -17,16 +17,16 @@ function $(s,r){return (r||document).querySelector(s)}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(x){return String(x||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
 
-/* ---------------- matricola Bosch: 80202 + mese (A=gennaio ... L=dicembre) + anno (una cifra) */
-function prod(sn){var m=/^80202([A-L])(\d)\d{7}$/.exec(norm(sn));if(!m)return null;var mo=m[1].charCodeAt(0)-65,y=2020+ +m[2],now=new Date().getFullYear();if(y>now)y-=10;return{mese:mo,anno:y,txt:MESI[mo]+" "+y}}
+/* ---------------- matricola Bosch: 80202 + mese (A-H = gennaio-agosto, poi K=settembre L=ottobre M=novembre N=dicembre: I e J non si usano) + anno (una cifra) */
+function prod(sn){var m=/^80202([A-HK-N])(\d)\d{7}$/.exec(norm(sn));if(!m)return null;var mo="ABCDEFGHKLMN".indexOf(m[1]),y=2020+ +m[2],now=new Date().getFullYear();if(y>now)y-=10;return{mese:mo,anno:y,txt:MESI[mo]+" "+y}}
 
 /* ---------------- interpretazione dei codici letti */
 function modelloDa(raw){var n=norm(raw);var R=window.REGML||window.REGM;if(R){for(var i=0;i<R.length;i++)if(norm(R[i])===n)return R[i]}
   var m=/^(RA[A-Z]|RP[A-Z]|RC[A-Z])(.+)$/.exec(n);return m?m[1]+"-"+m[2]:raw}
 function parse(t,fmt){t=String(t||"").trim();var n=norm(t),r={raw:t,fmt:fmt||"",kind:"other",serial:"",model:"",info:""};
-  var q=/^(\d{4})(7E[0-9A-Z]{6})(80202[A-L]\d{8})$/.exec(n);
+  var q=/^(\d{4})(7E[0-9A-Z]{6})(80202[A-HK-N]\d{8})$/.exec(n);
   if(q){r.kind="serial";r.serial=q[3];r.fab=q[2];r.anno=q[1];r.info="QR targa Bosch · codice prodotto "+q[2];return r}
-  var s=/80202[A-L]\d{8}/.exec(n);if(s){r.kind="serial";r.serial=s[0];r.info="matricola Bosch";return r}
+  var s=/80202[A-HK-N]\d{8}/.exec(n);if(s){r.kind="serial";r.serial=s[0];r.info="matricola Bosch";return r}
   var c=/^(RA[A-Z]|RP[A-Z]|RC[A-Z])([A-Z0-9]{3,}?)(\d{6})$/.exec(n);
   if(c&&n.length>=12){r.kind="serial";r.serial=c[3];r.model=modelloDa(c[1]+c[2]);r.info="etichetta imballo · modello e matricola";return r}
   if(/^\d{13}$/.test(n)||/^\d{8}$/.test(n)&&/EAN/i.test(fmt)){r.kind="ean";r.info="codice EAN del prodotto";return r}
