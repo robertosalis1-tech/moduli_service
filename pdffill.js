@@ -6,9 +6,9 @@ function loadScript(src,msg){return new Promise(function(ok,ko){var s=document.c
 async function ensure(key){if(!window.PDFLib)await loadScript("lib/pdf-lib.min.js","libreria PDF mancante (lib/pdf-lib.min.js)");window.TPL=window.TPL||{};
   if(!TPL[key])await loadScript("pdf-tpl/"+key.replace(".","-")+".js","modello PDF non trovato (pdf-tpl/"+key.replace(".","-")+".js): caricare su GitHub anche la cartella pdf-tpl");return TPL[key]}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-var PT=function(s){return window.PDFK?PDFK.PT(s):String(s)};
+var PT=function(s){if(window.PDFK)return PDFK.PT(s);return String(s==null?"":s).replace(/☒|☑|✔|✓/g,"[X]").replace(/☐/g,"[ ]").replace(/■/g,"#").replace(/□/g,"o").replace(/≥/g,">=").replace(/≤/g,"<=").replace(/≈/g,"~").replace(/[→⇒]/g,"->").replace(/←/g,"<-").replace(/[ΩΩ]/g,"Ohm").replace(/[–—]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,"...").replace(/Δ/g,"delta ").replace(/[^\n\x20-\xFF€]/g,"")};
 var iso=function(v){return /^\d{4}-\d\d-\d\d$/.test(v)?v.split("-").reverse().join("/"):v};
-function jsText(L,o){try{if(!o)return"";if(o instanceof L.PDFString||o instanceof L.PDFHexString)return o.decodeText();if(o instanceof L.PDFRawStream)return new TextDecoder("latin1").decode(L.decodePDFRawStream(o).decode())}catch(e){}return""}
+function jsText(L,o){try{if(!o)return"";if(o instanceof L.PDFString||o instanceof L.PDFHexString)return o.decodeText();if(o instanceof L.PDFRawStream){var u=L.decodePDFRawStream(o).decode();return u[0]===254&&u[1]===255?new TextDecoder("utf-16be").decode(u.subarray(2)):new TextDecoder("latin1").decode(u)}}catch(e){}return""}
 // copie ridotte: campi da non riportare (re) e pagine da togliere (drop, indici del modello) per cliente / installatore
 var COPYR={
  yu:{cli:{re:/^(press_|p_d[ce]|p_sc|p_tsat|t_liq_prova|t_est_prova|g[HL]_|hlink_|corr_l|cosfi|tens_|pot_el|carica_|refr_|gm_agg|vuoto_|lung_precar|casc_dsw|casc_rsw|casc_ycc|RSW|ue\d?_dsw|ui_dsw|ui_ssw|dip_sum|antilegionella|fc_bivalenza|diff_on_pdc|tempo_|attesa_re|impost_pdc|controllo_pdc|setpoint_max|pcb_|seg_|ctl_|uspec|versione_sw|Input_|Output_|sonda_|mt_|sg_off|smart_|r290_c_|yt_w|tc_w|tc_gm|tc_cc|tc_agg)/,drop:[6,7,8,9]},
