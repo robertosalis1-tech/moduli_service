@@ -50,6 +50,8 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
     else if(f.t==="radiobutton"){V[n]=v!=null?String(v):(f.fl.getSelected()||"Off")}
     else if(v!=null&&typeof v!=="object"){V[n]=iso(String(v))}
     else{try{V[n]=f.t==="text"?(f.fl.getText()||""):f.t==="combobox"||f.t==="listbox"?((f.fl.getSelected()||[])[0]||""):""}catch(e){V[n]=""}}});
+  // stato di visibilita' salvato dall'app: azzerato perche' il calcolo ricrei sempre colonne e sistemi visibili
+  if("v_state" in V)V.v_state="";
   // --- script a livello documento (funzioni comuni) e calcoli, nell'ordine del modulo, in uno spazio separato dalla pagina
   var docJS="";try{var nm=pdf.catalog.lookup(N("Names"));var jsT=nm&&nm.lookup(N("JavaScript"));var arr=jsT&&jsT.lookup(N("Names"));
     if(arr)for(var i=1;i<arr.size();i+=2){var code=jsText(L,arr.lookup(i).lookup(N("JS")));if(code&&!/^\s*var REG_INFO/.test(code))docJS+=code+"\n;"}}catch(e){}
