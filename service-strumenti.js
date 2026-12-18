@@ -40,7 +40,7 @@ var STRUMENTI = [
   { cat: "c", n: "Labour Cost MASTER", s: "Report mensile Italy RAC e file EU", tipo: "Excel macro", agg: "04/12/2026", url: "" },
   { cat: "c", n: "Dashboard Service", s: "KPI del Service con istruzioni", tipo: "Excel macro", agg: "11/12/2026", url: "" },
   { cat: "c", n: "Offerte ricambi Bosch V10.04", s: "Preventivi ricambi FY2026", tipo: "HTML + Excel", agg: "28/10/2026", url: "" },
-  { cat: "c", n: "Concessioni commerciali", s: "No Warranty: richiesta, autorizzazione, PO", tipo: "Excel macro", agg: "10/10/2026", url: "" },
+  { cat: "c", n: "Concessioni commerciali", s: "No Warranty: richiesta, autorizzazione R. Salis, PO; funziona anche nel browser", tipo: "HTML + Excel", agg: "18/12/2026", url: "", nuovo: true },
   { cat: "p", n: "Candidature partner V10.02", s: "Attivazione e disattivazione SAT e HPP", tipo: "HTML + Excel", agg: "07/12/2026", url: "" },
   { cat: "p", n: "Gestione danni da trasporto", s: "Compila modulo, registro e procedura V06", tipo: "HTML + Excel", agg: "26/10/2026", url: "" },
   { cat: "p", n: "Registro manutenzioni Yutaki", s: "Richieste MOD 06.4 e rinnovi", tipo: "Excel macro", agg: "07/12/2026", url: "" },
