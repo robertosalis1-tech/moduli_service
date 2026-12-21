@@ -5,8 +5,8 @@
    Se url e' vuoto la tessera mostra "Link da inserire".
    Le cartelle SharePoint si inseriscono in SP qui sotto. */
 var SP = {
-  serviceItalia: "",      // cartella SharePoint "Service Italia"
-  satPartner: ""          // cartella SharePoint "SAT Partner Hitachi"
+  serviceItalia: "https://teams.microsoft.com/l/channel/19%3A4364afe2a68e4ef4b37c7b6d9d29c28f%40thread.tacv2/General?groupId=c200ad07-9ba1-455d-bb8f-049652e09166&tenantId=a1f1e214-7ded-45b6-81a1-9e8ae3459641",      // cartella SharePoint "Service Italia"
+  satPartner: "https://teams.microsoft.com/l/channel/19%3Af56hOhyByEym4Yh7v605utvhC_AHLOVYhKhxt8tx7wQ1%40thread.tacv2/General?groupId=3b32da97-c1ec-4b40-af77-0fd0cbac28b5&tenantId=a1f1e214-7ded-45b6-81a1-9e8ae3459641"          // cartella SharePoint "SAT Partner Hitachi"
 };
 var LINK = [
   { n: "Moduli Service SAT", s: "App dei moduli per i centri assistenza", url: "./", c: "#e60027", ic: "doc" },
@@ -27,21 +27,21 @@ var CAT = [
   { id: "s", n: "Guide SAT", c: "#6d28d9", bg: "#efe9fb", ic: "doc" }
 ];
 var STRUMENTI = [
-  { cat: "g", n: "Abbinamento avviamenti", s: "Registro avviamenti: abbina matricole, ordini del B&B e check list; da fatturare o gia' pagato", tipo: "HTML + Excel", agg: "16/12/2026", url: "", nuovo: true },
-  { cat: "g", n: "Garanzie e Avviamenti BHC", s: "Carica i file del mese, cerca per matricola, ordine, cliente o foto della targhetta", tipo: "HTML", agg: "13/12/2026", url: "" },
-  { cat: "g", n: "Database garanzie", s: "Il database unico generato dalla pagina", tipo: "Excel", agg: "13/12/2026", url: "" },
-  { cat: "g", n: "Calcolatore avviamenti", s: "Costi e compensi degli avviamenti per SAT", tipo: "HTML + Excel", agg: "09/12/2026", url: "" },
+  { cat: "g", n: "Abbinamento avviamenti", s: "Registro avviamenti: abbina matricole, ordini del B&B e check list; da fatturare o gia' pagato", tipo: "HTML + Excel", agg: "16/12/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/GARANZIE%20E%20AVVIAMENTI/abbina-avviamenti.html?d=w4f2c371b9d19442cadd832f41485d73c&csf=1&web=1&e=7hV41T", nuovo: true },
+  { cat: "g", n: "Garanzie e Avviamenti BHC", s: "Carica i file del mese, cerca per matricola, ordine, cliente o foto della targhetta", tipo: "HTML", agg: "13/12/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/GARANZIE%20E%20AVVIAMENTI/Database_Avviamenti_3.html?d=wbff1cc2b91d946ce8729f5d2129d6330&csf=1&web=1&e=Udak1n" },
+  { cat: "g", n: "Database garanzie", s: "Il database unico generato dalla pagina", tipo: "Excel", agg: "16/12/2026", url: "https://apps.jci.com/:x:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/GARANZIE%20E%20AVVIAMENTI/Registro%20unico%20garanzie%202026-12-12.xlsx?d=w686f0ff85b764725aea3e896ed1e9108&csf=1&web=1&e=tn41tn" },
+  { cat: "g", n: "Calcolatore avviamenti", s: "Costi e compensi degli avviamenti per SAT", tipo: "HTML + Excel", agg: "16/12/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/GARANZIE%20E%20AVVIAMENTI/Calcolatore_Avviamenti_Web.html?d=w554ea71aef404618915a45f31c515adc&csf=1&web=1&e=X7Rwc7" },
   { cat: "g", n: "Verifica garanzia SAT", s: "Stato garanzia e giorni residui dalla matricola", tipo: "HTML", agg: "09/12/2026", url: "verifica-garanzia.html" },
-  { cat: "d", n: "Diagnosi air365 Max", s: "79 codici di allarme con procedura passo passo", tipo: "HTML + Excel", agg: "17/10/2026", url: "" },
-  { cat: "d", n: "Yutaki Hydro Simulator v3.4", s: "Circuito frigo, primario e secondario, con guida", tipo: "HTML + PDF", agg: "13/11/2026", url: "" },
-  { cat: "d", n: "Service Log Analyzer", s: "Grafici dai log del Service Tool, VRF e idronico", tipo: "HTML + Excel", agg: "11/11/2026", url: "" },
-  { cat: "d", n: "Calcolatore Yutaki", s: "Portate, volumi e dati di progetto", tipo: "Excel", agg: "08/12/2026", url: "" },
+  { cat: "d", n: "Diagnosi air365 Max", s: "79 codici di allarme con procedura passo passo", tipo: "HTML + Excel", agg: "17/10/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/DIAGNOSTICA/diagnosi_hitachi.html?d=wa1ec0ac030f149208ae44a72753539bc&csf=1&web=1&e=n5VhlJ" },
+  { cat: "d", n: "Yutaki Hydro Simulator v3.4", s: "Circuito frigo, primario e secondario, con guida", tipo: "HTML + PDF", agg: "13/11/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/DIAGNOSTICA/Yutaki_Hydro_Simulator_v3.4.html?d=w50ca7008e00546d394f945f768af7362&csf=1&web=1&e=uREUsL" },
+  { cat: "d", n: "Service Log Analyzer", s: "Grafici dai log del Service Tool, VRF e idronico", tipo: "HTML + Excel", agg: "11/11/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/DIAGNOSTICA/Report_Log_Service.html?d=wc877893701d64e9f914c246aae32efdf&csf=1&web=1&e=2gS1dM" },
+  { cat: "d", n: "Calcolatore Yutaki", s: "Portate, volumi e dati di progetto", tipo: "Excel", agg: "08/12/2026", url: "https://apps.jci.com/:x:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/DIAGNOSTICA/Yutaki_Calcolatore.xlsx?d=wc40f842441d64f20b7c03ef2fd8932ec&csf=1&web=1&e=h9aqB2" },
   { cat: "d", n: "Ricerca guasti e strumenti tascabili", s: "Codici di allarme, P-T, SH/SC, F-gas, rimborsi", tipo: "App", agg: "", url: "guasti.html" },
-  { cat: "c", n: "Rilevatore sostituzioni v3", s: "Unita' sostituite, danni WT/WF e manodopera", tipo: "HTML + Excel", agg: "13/11/2026", url: "" },
-  { cat: "c", n: "Labour Cost MASTER", s: "Report mensile Italy RAC e file EU", tipo: "Excel macro", agg: "04/12/2026", url: "" },
-  { cat: "c", n: "Dashboard Service", s: "KPI del Service con istruzioni", tipo: "Excel macro", agg: "11/12/2026", url: "" },
-  { cat: "c", n: "Offerte ricambi Bosch V10.04", s: "Preventivi ricambi FY2026", tipo: "HTML + Excel", agg: "28/10/2026", url: "" },
-  { cat: "c", n: "Concessioni commerciali", s: "No Warranty: richiesta, autorizzazione R. Salis, PO; funziona anche nel browser", tipo: "HTML + Excel", agg: "18/12/2026", url: "", nuovo: true },
+  { cat: "c", n: "Rilevatore sostituzioni v3", s: "Unita' sostituite, danni WT/WF e manodopera", tipo: "HTML + Excel", agg: "13/11/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/GARANZIE%20E%20AVVIAMENTI/Rilevatore_Sostituzioni_3.html?d=wcbbdd8a8df1b4ad98e99deba352b0145&csf=1&web=1&e=2oXiOv" },
+  { cat: "c", n: "Labour Cost MASTER", s: "Report mensile Italy RAC e file EU", tipo: "Excel macro", agg: "04/12/2026", url: "https://apps.jci.com/:x:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/COSTI%20SERVICE/Labour%20Cost%20MASTER.xlsm?d=w606783bd06dc47798f2249ae2fa8105a&csf=1&web=1&e=XWXgvd" },
+  { cat: "c", n: "Dashboard Service", s: "KPI del Service con istruzioni", tipo: "Excel macro", agg: "11/12/2026", url: "https://apps.jci.com/:x:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/COSTI%20SERVICE/Labour%20Cost%20MASTER.xlsm?d=w606783bd06dc47798f2249ae2fa8105a&csf=1&web=1&e=p6Qnuf" },
+  { cat: "c", n: "Offerte ricambi Bosch V10.04", s: "Preventivi ricambi FY2026", tipo: "HTML + Excel", agg: "28/10/2026", url: "https://apps.jci.com/:u:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/RICAMBI/Offerte_Ricambi_Bosch_V10_04_1.html?d=w37e54c6db6da4301b5dc4fe5af54733c&csf=1&web=1&e=cRXzVE" },
+  { cat: "c", n: "Concessioni commerciali", s: "No Warranty: richiesta, autorizzazione R. Salis, PO; funziona anche nel browser", tipo: "HTML + Excel", agg: "18/12/2026", url: "https://apps.jci.com/:x:/r/sites/ServiceItalia/Shared%20Documents/07%20-%20STRUMENTI%20UTILI%20SERVICE/GESTIONE%20PO/Concessioni%20Commerciali%20V%2002_00.xlsm?d=w1fff230cf99a4effac95aa920fc6a9fd&csf=1&web=1&e=d5Dnal", nuovo: true },
   { cat: "s", n: "App Moduli Service", s: "installazione, moduli, copie PDF, check list", tipo: "PDF", agg: "", url: "guide/Guida-SAT-App-Moduli-Service.pdf" },
   { cat: "s", n: "Moduli di avviamento Hitachi", s: "quali moduli usare, invio, cartolina, privacy", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Moduli-di-avviamento-Hitachi.pdf" },
   { cat: "s", n: "Gestione degli avviamenti su Focus", s: "ordini /AUDIT o /W, avviamento, ARG: cosa caricare e quando", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Gestione-avviamenti-Focus.pdf" },
