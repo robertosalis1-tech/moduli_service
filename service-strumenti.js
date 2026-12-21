@@ -23,7 +23,8 @@ var CAT = [
   { id: "g", n: "Garanzie e avviamenti", c: "#e60027", bg: "#fde8eb", ic: "shield" },
   { id: "d", n: "Diagnosi e tecnica", c: "#007bc0", bg: "#e3f1fa", ic: "tool" },
   { id: "c", n: "Costi, ricambi e report", c: "#1f2b45", bg: "#e6e9f0", ic: "chart" },
-  { id: "p", n: "Partner, danni e reclami", c: "#0b7a55", bg: "#e2f4ec", ic: "users" }
+  { id: "p", n: "Partner, danni e reclami", c: "#0b7a55", bg: "#e2f4ec", ic: "users" },
+  { id: "s", n: "Guide SAT", c: "#6d28d9", bg: "#efe9fb", ic: "doc" }
 ];
 var STRUMENTI = [
   { cat: "g", n: "Abbinamento avviamenti", s: "Registro avviamenti: abbina matricole, ordini del B&B e check list; da fatturare o gia' pagato", tipo: "HTML + Excel", agg: "16/12/2026", url: "", nuovo: true },
@@ -41,6 +42,19 @@ var STRUMENTI = [
   { cat: "c", n: "Dashboard Service", s: "KPI del Service con istruzioni", tipo: "Excel macro", agg: "11/12/2026", url: "" },
   { cat: "c", n: "Offerte ricambi Bosch V10.04", s: "Preventivi ricambi FY2026", tipo: "HTML + Excel", agg: "28/10/2026", url: "" },
   { cat: "c", n: "Concessioni commerciali", s: "No Warranty: richiesta, autorizzazione R. Salis, PO; funziona anche nel browser", tipo: "HTML + Excel", agg: "18/12/2026", url: "", nuovo: true },
+  { cat: "s", n: "App Moduli Service", s: "installazione, moduli, copie PDF, check list", tipo: "PDF", agg: "", url: "guide/Guida-SAT-App-Moduli-Service.pdf" },
+  { cat: "s", n: "Moduli di avviamento Hitachi", s: "quali moduli usare, invio, cartolina, privacy", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Moduli-di-avviamento-Hitachi.pdf" },
+  { cat: "s", n: "Gestione degli avviamenti su Focus", s: "ordini /AUDIT o /W, avviamento, ARG: cosa caricare e quando", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Gestione-avviamenti-Focus.pdf" },
+  { cat: "s", n: "Service Tool v3.5.1 e H-LINK Analyzer", s: "registrazione obbligatoria a ogni primo avviamento, invio, diagnosi bus H-Link", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Service-Tool-v3.5.1-e-H-LINK-Analyzer.pdf" },
+  { cat: "s", n: "CSNET Manager 2 T10, CSNET Lite e accesso web", s: "programmazione, MOD 04.1", tipo: "PDF", agg: "", url: "guide/Guida-SAT-CSNET-Manager-2-e-CSNET-Lite.pdf" },
+  { cat: "s", n: "Gateway Modbus HC-A64MB e KNX", s: "HC-A16KNX, KNX001, MOD 04.3", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Gateway-Modbus-e-KNX.pdf" },
+  { cat: "s", n: "Richiesta di garanzia ricambi", s: "portale garanzie, dati obbligatori, MOD 06.2", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Richiesta-di-garanzia-ricambi.pdf" },
+  { cat: "s", n: "Interventi in garanzia: OT, rapporto e fatturazione SAT", s: "Guida per i centri assistenza", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Interventi-in-garanzia-OT-rapporto-fatturazione.pdf" },
+  { cat: "s", n: "Primo avviamento e sicurezza airH2O 800M R290", s: "Yutaki M R290, MOD 01.1, 01.1.1, 01.2", tipo: "PDF", agg: "21/12/2026", url: "guide/Guida-SAT-Avviamento-airH2O-800M-R290.pdf", nuovo: true },
+  { cat: "s", n: "Avviamento sistemi Set Free e Utopia", s: "Guida per i centri assistenza", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Avviamento-Set-Free-e-Utopia.pdf" },
+  { cat: "s", n: "Telecomando airHome: ripristino impostazioni", s: "Guida per i centri assistenza", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Telecomando-airHome-ripristino-impostazioni.pdf" },
+  { cat: "s", n: "Rete IPv4: configurazione del computer", s: "Guida per i centri assistenza", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Rete-IPv4-configurazione-computer.pdf" },
+  { cat: "s", n: "Troubleshooting Wi-Fi", s: "Guida per i centri assistenza", tipo: "PDF", agg: "", url: "guide/Guida-SAT-Troubleshooting-Wi-Fi.pdf" },
   { cat: "p", n: "Candidature partner V10.02", s: "Attivazione e disattivazione SAT e HPP", tipo: "HTML + Excel", agg: "07/12/2026", url: "" },
   { cat: "p", n: "Gestione danni da trasporto", s: "Compila modulo, registro e procedura V06", tipo: "HTML + Excel", agg: "26/10/2026", url: "" },
   { cat: "p", n: "Registro manutenzioni Yutaki", s: "Richieste MOD 06.4 e rinnovi", tipo: "Excel macro", agg: "07/12/2026", url: "" },
