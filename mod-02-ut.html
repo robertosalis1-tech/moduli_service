@@ -555,12 +555,12 @@ function schCfg(){const N=nue(),U=nui(),rows=[],ad=[];let tot=0;const L=typeof L
 if(window.SCHEMA)SCHEMA.mount(schCfg);
 
 // ===== 12-2026: i dati non compilati sono solo un avviso (mai non conformità né "da completare") e non bloccano l'avviamento.
-const MISSP="Dati non indicati (avviso, non bloccano l'avviamento): ";
+const MISSP="Promemoria - dati non indicati (non bloccano l'avviamento): ";
 function missAsWarn(){let es=C.esito_auto||"";if(!es)return;const parts=String(C.esito_motivi||"").split(" | ").filter(Boolean).map(p=>p.replace(/^Mancano: /,MISSP));
   const hasM=parts.some(p=>p.startsWith(MISSP)),hasW=parts.some(p=>p.startsWith("Da verificare"));
-  if(es==="DA COMPLETARE")es=hasW?"CONFORME CON RISERVA":"CONFORME CON AVVISI";else if(es==="CONFORME"&&hasM)es="CONFORME CON AVVISI";
-  if(/AVVISI|RISERVA/.test(es)&&!/NON/.test(es)){COL.esito_auto=["RGB",0.75,0.45,0];COL["esito_auto#bg"]=["RGB",1,0.93,0.78]}
-  C.esito_auto=es;C.esito_motivi=parts.join(" | ")}
+  if(es==="DA COMPLETARE")es=hasW?"CONFORME CON SUGGERIMENTI DI MIGLIORIA":"CONFORME CON PROMEMORIA";else if(es==="CONFORME CON RISERVA")es="CONFORME CON SUGGERIMENTI DI MIGLIORIA";else if(es==="CONFORME"&&hasM)es="CONFORME CON PROMEMORIA";
+  if(!/NON/.test(es)){COL.esito_auto=["RGB",0,0.45,0.15];COL["esito_auto#bg"]=["RGB",0.88,0.95,0.89]}
+  C.esito_auto=es;C.esito_motivi=parts.map(p=>p.replace(/^Da verificare:?\s*/,"Suggerimenti / migliorie: ")).join(" | ")}
 const _runCalcM=runCalc;runCalc=function(){_runCalcM();try{missAsWarn()}catch(e){console.error(e)}};
 load();PR.pull(S,"ut");renderAll();
 </script>
