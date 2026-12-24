@@ -9,7 +9,7 @@ function nmod(s){const m=/(\d)/.exec(V("s"+s+"_nmod"));return m?+m[1]:1}
 function uiN(s){return Math.max(1,Math.min(64,parseInt(V("s"+s+"_ui_dich"))||parseInt(V("s"+s+"_aa"))||1))}
 function systems(){const r=[];for(let s=1;s<=8;s++)if(present(s))r.push(s);return r}
 function modsOf(s){const r=[];for(let k=1;k<=nmod(s);k++)r.push(V("s"+s+"_m"+k+"_mod"));return r}
-function cyc(s){const v=V("s"+s+"_cyc");return v!==""?Math.max(0,Math.min(63,parseInt(v)||0)):s-1}
+function cyc(s){const v=V("s"+s+"_cyc");return v!==""?Math.max(0,Math.min(63,parseInt(v)||0)):(parseInt(V("sch_cyc0"))||0)+s-1}
 function termOn(s){const sys=systems(),one=V("v_hlink")!=="Linee H-LINK separate per ogni sistema";const o=V("s"+s+"_term");if(o)return /^ON/.test(o);return one?s===sys[0]:true}
 const tubi=s=>/3 tubi/.test(V("s"+s+"_tipo"))?3:2;
 // CH-Box dei sistemi a recupero di calore (PMIT0628): s{s}_chn, s{s}_ch{k}_mod / _sn / _loc ; U.I.: s{s}_ui{i}_ch = "CH1" o "CH1.2"

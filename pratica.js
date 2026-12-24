@@ -58,17 +58,27 @@ window.PR={get:get,set:set,prof:prof,profSet:profSet,
   // check list MOD 03.1 caricata nel MOD 03.2 (pre-avviamento e richiesta di collaudo): unità esterne in tabella
   if(m==="032"&&p.vrf){p.vrf.slice(0,10).forEach(function(v,j){var r=j+1;if(S["vi_ue"+r+"_mod"])return;S["vi_ue"+r+"_mod"]=(v.m||[]).join(" + ");if(v.sn&&!S["vi_ue"+r+"_sn"])S["vi_ue"+r+"_sn"]=v.sn;if(v.n&&!S["vi_ue"+r+"_ui"])S["vi_ue"+r+"_ui"]=String(v.n)})}
   if(m==="033"&&p.vrf){if(!S.v_nsis)S.v_nsis=String(Math.min(8,p.vrf.length));p.vrf.slice(0,8).forEach(function(v,j){var s=j+1;if(S["s"+s+"_m1_mod"])return;var ml=v.m.slice(0,4);
-    S["s"+s+"_nmod"]=String(ml.length);ml.forEach(function(x,k){S["s"+s+"_m"+(k+1)+"_mod"]=x});if(ml.length===1&&v.sn&&!S["s"+s+"_m1_sn"])S["s"+s+"_m1_sn"]=v.sn;
+    S["s"+s+"_nmod"]=String(ml.length);ml.forEach(function(x,k){S["s"+s+"_m"+(k+1)+"_mod"]=x});if(ml.length===1&&v.sn&&!S["s"+s+"_m1_sn"])S["s"+s+"_m1_sn"]=v.sn;(v.msn||[]).forEach(function(x,k){if(x&&k<4&&!S["s"+s+"_m"+(k+1)+"_sn"])S["s"+s+"_m"+(k+1)+"_sn"]=x});if(v.cy!=null&&!S["s"+s+"_cyc"])S["s"+s+"_cyc"]=v.cy;
     if(v.z&&!S["s"+s+"_nome"])S["s"+s+"_nome"]=v.z;if(v.n&&!S["s"+s+"_ui_dich"])S["s"+s+"_ui_dich"]=String(v.n);
     (v.ui||[]).forEach(function(u,k){if(u&&!S["s"+s+"_ui"+(k+1)+"_mod"])S["s"+s+"_ui"+(k+1)+"_mod"]=u});
     (v.loc||[]).forEach(function(u,k){if(u&&!S["s"+s+"_ui"+(k+1)+"_loc"])S["s"+s+"_ui"+(k+1)+"_loc"]=u});(v.ad||[]).forEach(function(u,k){if(u&&!S["s"+s+"_ui"+(k+1)+"_ind"])S["s"+s+"_ui"+(k+1)+"_ind"]=u});
     if(v.hr){if(!S["s"+s+"_tipo"])S["s"+s+"_tipo"]="Recupero di calore (3 tubi)";if(v.ch&&v.ch.length&&!S["s"+s+"_chn"]){S["s"+s+"_chn"]=String(v.ch.length);v.ch.forEach(function(b,q){var p0="s"+s+"_ch"+(q+1)+"_";if(b.m)S[p0+"mod"]=b.m;if(b.sn)S[p0+"sn"]=b.sn;if(b.loc)S[p0+"loc"]=b.loc})}
       (v.uich||[]).forEach(function(x,k){if(x&&!S["s"+s+"_ui"+(k+1)+"_ch"])S["s"+s+"_ui"+(k+1)+"_ch"]=x})}})}
   if((m==="011"||m==="yu")&&p.imp){for(var a in p.imp){var t=a;if(m==="yu"&&/^imp_io_/.test(a)){t=a.slice(7);if(S[t]&&S[t]!=="Disabilitato")continue;S[t]=p.imp[a];continue}if(m==="yu"&&/^imp_io_/.test(a))continue;if(S[t]===undefined||S[t]==="")S[t]=p.imp[a]}}if(m==="033"){if(p.cc&&p.cc.length&&!S.sch_cc_n){S.sch_cc_n=String(Math.min(6,p.cc.length));p.cc.slice(0,6).forEach(function(d,r){var b="sch_cc"+(r+1)+"_";S[b+"t"]=d.t;if(d.q)S[b+"q"]=d.q;if(d.u)S[b+"u"]=d.u;if(d.ip)S[b+"ip"]=d.ip})}if(S.csn_on==null&&p.csnet)S.csn_on="Sì"}
+  var PX=m==="031"?"pr":m==="021"?"pu":"";if(PX&&p.vrf&&p.vrf.length&&p.uff&&!S[PX+"_ue1_mod"]&&!S[PX+"_ue1_mods"]){var nl=p.vrf.length>1;p.vrf.slice(0,10).forEach(function(v,j){var r=j+1,ml=v.m||[],cn=ml.length>1&&window.HDIP?HDIP.comboName(ml):"";
+      S[PX+"_ue"+r+"_mod"]=ml.length===1?ml[0]:(cn||ml[0]||"");if(ml.length>1&&!cn)S[PX+"_ue"+r+"_mods"]=ml.join(" + ");if(v.n)S[PX+"_ue"+r+"_ui"]=String(v.n);if(v.z)S[PX+"_ue"+r+"_zona"]=v.z;
+      (v.ui||[]).forEach(function(u,k){var kk=String((nl?r+".":"")+(k+1)).replace(/[^0-9A-Za-z]/g,"_");if(u&&!S["sch_ui_"+kk+"_mod"])S["sch_ui_"+kk+"_mod"]=u;var lc=(v.loc||[])[k];if(lc&&!S["sch_ui_"+kk+"_loc"])S["sch_ui_"+kk+"_loc"]=lc})});
+    if(!S[PX+"_ue_nsis"])S[PX+"_ue_nsis"]=String(p.vrf.length);if(!S[PX+"_ue_totd"])S[PX+"_ue_totd"]=String(p.vrf.reduce(function(a,v){return a+(v.n||0)},0));
+    if(p.uff.rc&&!S.sch_rc_mode){S.sch_rc_mode="Un comando per ogni U.I.";S.sch_rc_mod=p.uff.rc}
+    if(p.cc&&p.cc.length&&!S.sch_cc_n){S.sch_cc_n=String(Math.min(6,p.cc.length));p.cc.slice(0,6).forEach(function(d,r){var b="sch_cc"+(r+1)+"_";S[b+"t"]=d.t;if(d.q)S[b+"q"]=d.q})}
+    if(p.uff.sys&&p.uff.sys[0]){var t0=p.uff.sys.reduce(function(a,x){return a+(parseFloat(x.tot)||0)},0);if(t0&&!S.LOC_carica)S.LOC_carica=String(Math.round(t0*100)/100)}
+    S.sch_imp=(p.uff.proj||"report")+" - dall'ufficio il "+(p.uff.quando||"")+" (da confermare)"}
+  if(m==="032"&&p.vrf&&p.uff){p.vrf.slice(0,10).forEach(function(v,j){var r=j+1;if(v.msn&&v.msn.some(Boolean)&&!S["vi_ue"+r+"_sn"])S["vi_ue"+r+"_sn"]=v.msn.filter(Boolean).join(" + ")})}
+  if(p.cyc0!=null&&(S.sch_cyc0==null||S.sch_cyc0===""))S.sch_cyc0=p.cyc0;
   if(m==="041")pull041(S,p);
   for(var k in M){var v=fval(p,m,M[k]);if(v&&!S[k]){if(M[k]==="refrigerante"&&REFR.indexOf(v)<0)continue;S[k]=v}}},
  // a ogni salvataggio: aggiorna la pratica con i campi compilati
- push:function(S,m){var p=get(),M=MAP[m],ch=false;if(!M)return;
+ push:function(S,m){var p=get(),M=MAP[m],ch=false;if(!M)return;if(S.sch_cyc0!=null&&S.sch_cyc0!==""&&p.cyc0!==String(S.sch_cyc0)){p.cyc0=String(S.sch_cyc0);ch=true}
   // sistemi VRF dalla check list 03.1 (moduli master / slave, U.I.) verso il verbale 03.3
   if(m==="031"){var vs=[],rows=[];for(var i=1;i<=10;i++){var mm=String(S["pr_ue"+i+"_mods"]||"").trim()||S["pr_ue"+i+"_mod"];if(mm)rows.push(i)}
     rows.forEach(function(i){var mm=String(S["pr_ue"+i+"_mods"]||"").trim()||S["pr_ue"+i+"_mod"],ml=window.HDIP?HDIP.mods(mm):String(mm).split(/\s*\+\s*/),n=parseInt(S["pr_ue"+i+"_ui"])||0,uim=[];
@@ -76,7 +86,7 @@ window.PR={get:get,set:set,prof:prof,profSet:profSet,
       if(hr){var nc=parseInt(S.sch_chn)||0;for(var q=1;q<=nc;q++){if(String(S["sch_ch"+q+"_sys"]||"")!==String(i)&&!(rows.length===1&&!S["sch_ch"+q+"_sys"]))continue;chs.push({m:S["sch_ch"+q+"_mod"]||"",sn:S["sch_ch"+q+"_sn"]||"",loc:S["sch_ch"+q+"_loc"]||""});loc[q]=chs.length}}
       for(var k=1;k<=n;k++){var id=(rows.length>1?i+".":"")+k,kk=String(id).replace(/[^0-9A-Za-z]/g,"_");uim.push(S["sch_ui_"+kk+"_mod"]||"");lc.push(S["sch_ui_"+kk+"_loc"]||"");ad.push(S["sch_ui_"+kk+"_ad"]||"");
         if(hr){var cv=/^CH(\d+)(?:[.\/-](\d+))?$/.exec(String(S["sch_ui_"+kk+"_ch"]||"").toUpperCase().replace(/\s/g,""));uich.push(cv&&loc[+cv[1]]?"CH"+loc[+cv[1]]+(cv[2]?"."+cv[2]:""):"")}}
-      var o={m:ml,sn:S["pr_ue"+i+"_sn"]||"",n:n,z:S["pr_ue"+i+"_zona"]||"",ui:uim};if(lc.some(Boolean))o.loc=lc;if(ad.some(Boolean))o.ad=ad;if(hr){o.hr=1;o.ch=chs;o.uich=uich}vs.push(o)});
+      var o={m:ml,sn:S["pr_ue"+i+"_sn"]||"",n:n,z:S["pr_ue"+i+"_zona"]||"",ui:uim};var msn=ml.map(function(x,k){return S["pr_ue"+i+"_m"+"ABCD"[k]+"_sn"]||""});if(ml.length>1&&msn.some(Boolean))o.msn=msn;var cy=S["sch_cyc_"+i];if(cy!=null&&cy!=="")o.cy=String(cy);else if(S.sch_cyc0!=null&&S.sch_cyc0!=="")o.cy=String((parseInt(S.sch_cyc0)||0)+vs.length);if(lc.some(Boolean))o.loc=lc;if(ad.some(Boolean))o.ad=ad;if(hr){o.hr=1;o.ch=chs;o.uich=uich}vs.push(o)});
     if(vs.length&&JSON.stringify(vs)!==JSON.stringify(p.vrf||[])){p.vrf=vs;ch=true}}
   // configurazione impianto Yutaki (check list 01.1 / verbale 01.2): passa al verbale del tecnico
   if(m==="011"||m==="yu"){var im={},n=0;for(var a in S){if(/^imp_/.test(a)&&typeof S[a]==="string"&&S[a]){im[a]=S[a];n++}}if(m==="yu")for(var b in IOK)if(S[b]&&S[b]!=="Disabilitato"){im["imp_io_"+b]=S[b];n++}if(n&&JSON.stringify(im)!==JSON.stringify(p.imp||{})){p.imp=im;ch=true}}// controlli centralizzati (check list 02.1 / 03.1, verbale 03.3) e verbale CSNET
