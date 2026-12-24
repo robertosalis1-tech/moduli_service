@@ -72,11 +72,12 @@ h2 i{width:12px;height:12px;border-radius:3px;display:inline-block}
 <p class="lead">Ogni tessera apre l'ultima versione del file nella sua cartella SharePoint.</p>
 <div class="links" id="links"></div>
 <div class="port"><span>Portali:</span><span id="port" style="display:contents"></span></div>
+<section style="max-width:720px"><h2><i style="background:#e60027"></i>📧 Invia moduli, guide o link al SAT o al cliente</h2><div id="invio"></div></section>
 <div class="chips" id="chips"></div>
 <div id="list"></div>
 <p class="note">Per aggiornare uno strumento si sostituisce il file nella sua cartella SharePoint mantenendo lo stesso nome: la tessera apre sempre la versione nuova. Elenco, date e link si modificano nel file service-strumenti.js.</p>
 </main>
-<script src="service-strumenti.js"></script>
+<script src="service-strumenti.js"></script><script src="invia.js"></script><script>INVIA.mount(document.getElementById("invio"),{chi:["sat","cli"],firma:"Bosch Home Comfort - Service Hitachi Italia"})</script>
 <script>
 (function(){
 var IC={shield:'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M9 12l2 2 4-4',tool:'M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',chart:'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',users:'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 20v-2a4 4 0 0 0-3-3.9 M16 2.1a4 4 0 0 1 0 7.8',doc:'M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h5',home:'M3 21h18 M5 21V8l7-5 7 5v13 M9 21v-6h6v6',folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'};

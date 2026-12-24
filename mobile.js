@@ -35,3 +35,20 @@ function upOk(t){if(!t||t.readOnly||t.disabled)return false;if(t.tagName==="TEXT
 window.addEventListener("input",function(e){var t=e.target;if(e.isComposing||!upOk(t))return;var v=t.value,u=v.toUpperCase();if(v===u)return;var a=t.selectionStart,b=t.selectionEnd;t.value=u;try{t.setSelectionRange(a,b)}catch(x){}},true);
 document.addEventListener("compositionend",function(e){var t=e.target;if(upOk(t)&&t.value!==t.value.toUpperCase()){t.value=t.value.toUpperCase();t.dispatchEvent(new Event("input",{bubbles:true}))}},true);
 })();
+
+// FILE / FOTOCAMERA: su alcuni telefoni il sistema chiude la pagina mentre è aperta la scelta del file o la fotocamera
+// (memoria piena) e al ritorno l'app riparte dalla pagina iniziale. Prima di aprire la scelta i dati vengono salvati subito
+// e, se l'app riparte dalla home, si torna da soli al modulo che si stava compilando.
+(function(){
+var RK="bhc_ret_v1";
+function flush(){try{if(typeof KEY!=="undefined"&&typeof S!=="undefined"){localStorage.setItem(KEY,JSON.stringify({S:S,sig:(typeof sig!=="undefined"?sig:{})}));if(typeof PR!=="undefined"&&typeof KEYP!=="undefined"&&PR.push)PR.push(S,KEYP)}}catch(e){}}
+function isFile(t){return t&&(t.matches&&t.matches("input[type=file]")||t.closest&&t.closest("label")&&t.closest("label").querySelector("input[type=file]"))}
+document.addEventListener("click",function(e){if(!isFile(e.target))return;flush();try{localStorage.setItem(RK,JSON.stringify({u:location.href,t:Date.now()}))}catch(x){}},true);
+document.addEventListener("change",function(e){if(e.target&&e.target.type==="file")try{localStorage.removeItem(RK)}catch(x){}},true);
+window.addEventListener("focus",function(){setTimeout(function(){try{localStorage.removeItem(RK)}catch(x){}},1500)});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush()});
+window.addEventListener("pagehide",flush);
+var pg=location.pathname.split("/").pop();
+if(pg===""||pg==="index.html"){try{var r=JSON.parse(localStorage.getItem(RK)||"null");localStorage.removeItem(RK);
+  if(r&&r.u&&Date.now()-r.t<15*60000&&r.u.split("#")[0]!==location.href.split("#")[0])location.replace(r.u)}catch(x){}}
+})();

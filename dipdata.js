@@ -28,9 +28,9 @@ const SUF={max:"FSXNS2E",pro:"FSXNP2E",sig:"FSXNSE",sigp:"FSXNPE",mini:"FSXNME"}
 function vSeries(m){m=C(m);return /FSXNS2E$/.test(m)?"max":/FSXNP2E$/.test(m)?"pro":/FSXNSE$/.test(m)?"sig":/FSXNPE$/.test(m)?"sigp":/FSXNME$/.test(m)?"mini":""}
 function hpOf(m){const r=C(m).match(/^RAS-(\d+(?:\.\d+)?)/);return r?parseFloat(r[1]):0}
 const comboList=()=>[].concat(...Object.keys(CMB).map(s=>Object.keys(CMB[s]).map(h=>"RAS-"+h+SUF[s])));
-// moduli di un sistema: nome di combinazione Hitachi (RAS-48FSXNS2E), oppure "A + B (+ C ...)", oppure modulo singolo; il primo è il master
+// moduli di un sistema: nome di combinazione Hitachi (RAS-48FSXNS2E, ordinati dal più grande), oppure "A + B (+ C ...)" nell'ordine scritto, oppure modulo singolo; il primo è il master
 function mods(m){m=String(m||"").trim();if(!m)return [];
-  if(/\+/.test(m))return m.split(/\s*\+\s*/).filter(Boolean).map(x=>x.toUpperCase()).sort((a,b)=>hpOf(b)-hpOf(a));
+  if(/\+/.test(m))return m.split(/\s*\+\s*/).filter(Boolean).map(x=>x.toUpperCase());/* ordine scritto = ordine reale: il primo è il master (di norma il più grande, ma in cantiere può essere diverso) */
   const s=vSeries(m),h=hpOf(m);if(s&&CMB[s][h]&&!VCAP[s][h])return CMB[s][h].map(x=>"RAS-"+x+SUF[s]);return [C(m)]}
 function comboName(list){if(!list||list.length<2)return "";const s=vSeries(list[0]);if(!s||list.some(x=>vSeries(x)!==s))return "";
   const hs=list.map(hpOf).sort((a,b)=>b-a),tot=hs.reduce((a,b)=>a+b,0),c=CMB[s][tot];return c&&c.join()===hs.join()?"RAS-"+tot+SUF[s]:""}

@@ -92,8 +92,8 @@ css.textContent=".scw{position:relative;display:block}.scw>input{padding-right:4
 document.head.appendChild(css);
 var OV=null,ST={stream:null,run:false,opt:null,seen:{},t0:0};
 function ui(){if(OV)return OV;OV=document.createElement("div");OV.id="scOv";
-  OV.innerHTML='<div class="ttl" id="scTtl"></div><div class="vw"><video id="scV" playsinline muted autoplay></video><div class="fr"></div></div><div class="msg" id="scMsg"></div><div class="ch" id="scCh"></div><div class="bt"><button type="button" id="scFoto">🖼 Usa una foto dell\'etichetta</button><button type="button" id="scTorch" style="display:none">🔦 Luce</button><button type="button" id="scStop">Annulla</button></div><input type="file" id="scFile" accept="image/*" style="display:none">';
-  document.body.appendChild(OV);$("#scStop").onclick=function(){chiudi()};$("#scFoto").onclick=function(){$("#scFile").click()};$("#scFile").onchange=function(e){daFoto(e.target.files[0])};
+  OV.innerHTML='<div class="ttl" id="scTtl"></div><div class="vw"><video id="scV" playsinline muted autoplay></video><div class="fr"></div></div><div class="msg" id="scMsg"></div><div class="ch" id="scCh"></div><div class="bt"><button type="button" id="scOcr">🔤 Leggi il testo della targhetta</button><button type="button" id="scFoto">🖼 Usa una foto dell\'etichetta</button><button type="button" id="scTorch" style="display:none">🔦 Luce</button><button type="button" id="scStop">Annulla</button></div><input type="file" id="scFile" accept="image/*" style="display:none">';
+  document.body.appendChild(OV);$("#scStop").onclick=function(){chiudi()};$("#scFoto").onclick=function(){$("#scFile").click()};$("#scFile").onchange=function(e){daFoto(e.target.files[0])};$("#scOcr").onclick=function(){ocrOra()};
   $("#scTorch").onclick=function(){try{var tr=ST.stream.getVideoTracks()[0];ST.torch=!ST.torch;tr.applyConstraints({advanced:[{torch:ST.torch}]})}catch(e){}};return OV}
 function msg(t){$("#scMsg").textContent=t}
 function stopCam(){ST.run=false;if(ST.stream){ST.stream.getTracks().forEach(function(t){t.stop()});ST.stream=null}var v=$("#scV");if(v)v.srcObject=null}
@@ -113,7 +113,7 @@ function scegli(list,o,daFotoFlag){var good;
 async function fine(c,o){var frame=null;try{var v=$("#scV");if(ST.stream&&v&&v.videoWidth){var k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)),cc=document.createElement("canvas");cc.width=Math.round(v.videoWidth*k);cc.height=Math.round(v.videoHeight*k);cc.getContext("2d").drawImage(v,0,0,cc.width,cc.height);frame={data:cc.toDataURL("image/jpeg",.72),w:cc.width,h:cc.height}}else if(ST.lastPhoto)frame=ST.lastPhoto}catch(e){}
   chiudi();var val=o.mode==="part"||o.mode==="comp"?(c.kind==="serial"&&c.serial?c.serial:c.raw):o.mode==="model"?(c.model||c.serial||c.raw):(c.serial||c.raw);
   if(o.input){o.input.value=val;["input","change"].forEach(function(t){o.input.dispatchEvent(new Event(t,{bubbles:true}))})}
-  if(c.model&&o.modelInput&&(!o.modelInput.value||!stessoMod(o.modelInput.value,c.model))){if(!o.modelInput.value){o.modelInput.value=c.model;["input","change"].forEach(function(t){o.modelInput.dispatchEvent(new Event(t,{bubbles:true}))})}}
+  if(c.model&&o.modelInput&&!o.modelInput.value)setModel(o.modelInput,c.model);
   if(frame&&window.FOTO&&FOTO.add&&o.mode!=="model"){try{FOTO.add(frame,o.fotoCat,(o.mode==="part"?"Codice ricambio "+val+" letto":o.mode==="comp"?"Matricola compressore "+val+" letta":"Matricola "+val+" letta")+" dal codice a barre")}catch(e){}}
   if(o.input)verifica(o.input,o,c);if(o.onDone)o.onDone(val,c)}
 async function apri(o){ui();ST.opt=o;ST.seen={};ST.lastPhoto=null;$("#scCh").innerHTML="";$("#scTtl").textContent="Lettura "+etich(o)+(o.label?" · "+o.label:"");OV.style.display="flex";msg("Avvio della fotocamera…");
@@ -131,12 +131,35 @@ async function apri(o){ui();ST.opt=o;ST.seen={};ST.lastPhoto=null;$("#scCh").inn
     var t=Date.now()-ST.t0;if(t>12000&&t<12400)msg("Non riesco a leggere: avvicinati (10-15 cm), tieni il telefono fermo e dritto, evita i riflessi. Puoi anche usare una foto.");
     if(t>60000){stopCam();msg("Nessun codice letto. Usa una foto dell'etichetta, oppure scrivi la matricola (su telefono: tasto «Scansiona testo» della tastiera).");return}
     setTimeout(loop,90)})()}
+
+/* ---------------- testo della targhetta (OCR, ocr.js): modello RAS-/RPI-… e matricola 80202… */
+function setModel(el,m){var v=m;if(el.tagName==="SELECT"){var op=[].slice.call(el.options).filter(function(x){return x.value&&stessoMod(x.value,m)&&norm(x.value).length>=norm(m).length-1})[0];if(!op)return false;v=op.value}
+  el.value=v;["input","change"].forEach(function(t){el.dispatchEvent(new Event(t,{bubbles:true}))});return true}
+var ocrP=null;function ocrLoad(){if(window.PLATE)return Promise.resolve();if(ocrP)return ocrP;ocrP=new Promise(function(ok,ko){var s=document.createElement("script");s.src="ocr.js";s.onload=ok;s.onerror=function(){ocrP=null;ko(new Error("lettore del testo non disponibile"))};document.head.appendChild(s)});return ocrP}
+async function ocrLeggi(src,o,bar){msg("Lettura del testo della targhetta (modello e matricola)… la prima volta può richiedere fino a un minuto.");
+  try{await ocrLoad();var need=o.mode==="model"?"model":(bar&&bar.serial?"model":"");var r=await PLATE.read(src,{need:need});
+    var sn=bar&&bar.serial||r.serial,md=(bar&&bar.model)||r.model;
+    if(!sn&&!md){msg("Non riesco a leggere modello o matricola: rifai la foto più vicina e dritta alla targhetta, senza riflessi, oppure scrivili a mano.");return}
+    var keep=o.input&&o.input.value||"";var c={kind:"serial",serial:sn||keep,model:md||"",raw:sn||keep||md,fmt:"testo",info:(bar&&bar.serial?"matricola dal codice a barre · ":"")+"modello"+(sn&&!(bar&&bar.serial)?" e matricola":"")+" letti dal testo: controllare"};
+    if(o.mode==="model"&&!md){c.model=sn}
+    var ch=$("#scCh");ch.innerHTML="";var b=document.createElement("button");b.type="button";
+    b.innerHTML=esc((sn||"matricola non letta")+(md?" · "+md:""))+'<small>'+esc(c.info)+'</small>';b.onclick=function(){fine(c,o)};ch.appendChild(b);
+    (r.models||[]).slice(1,3).forEach(function(m2){var b2=document.createElement("button");b2.type="button";b2.innerHTML=esc((sn||"")+" · "+m2)+'<small>alternativa letta</small>';b2.onclick=function(){fine(Object.assign({},c,{model:m2}),o)};ch.appendChild(b2)});
+    msg("Tocca il risultato per inserirlo, poi controlla i caratteri: il testo letto da foto può contenere errori.")}catch(e){msg("Lettura del testo non riuscita: "+e.message)}}
+/* dalla fotocamera aperta: si usa il fotogramma attuale; altrimenti si sceglie una foto (anche dall'archivio) */
+async function ocrOra(){var o=ST.opt,v=$("#scV");
+  if(ST.stream&&v&&v.videoWidth){var cc=document.createElement("canvas");cc.width=v.videoWidth;cc.height=v.videoHeight;cc.getContext("2d").drawImage(v,0,0);
+    try{var k=Math.min(1,1600/Math.max(cc.width,cc.height)),c2=document.createElement("canvas");c2.width=Math.round(cc.width*k);c2.height=Math.round(cc.height*k);c2.getContext("2d").drawImage(cc,0,0,c2.width,c2.height);ST.lastPhoto={data:c2.toDataURL("image/jpeg",.72),w:c2.width,h:c2.height}}catch(e){}
+    stopCam();return ocrLeggi(cc,o)}
+  ST.ocrNext=true;$("#scFile").click()}
 async function daFoto(f){if(!f)return;$("#scFile").value="";var o=ST.opt;stopCam();msg("Lettura della foto…");
   try{var im=new Image();im.src=URL.createObjectURL(f);await im.decode();
     try{var k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),cc=document.createElement("canvas");cc.width=Math.round(im.naturalWidth*k);cc.height=Math.round(im.naturalHeight*k);cc.getContext("2d").drawImage(im,0,0,cc.width,cc.height);ST.lastPhoto={data:cc.toDataURL("image/jpeg",.72),w:cc.width,h:cc.height}}catch(e){}
-    var r=await leggi(im,ZFOTO);URL.revokeObjectURL(im.src);
-    if(!r.length){msg("Nessun codice trovato nella foto: rifalla più vicina e dritta, con il codice a fuoco, oppure scrivi la matricola.");return}
-    var c=scegli(r,o,true);if(c)fine(c,o)}catch(e){msg("Foto non leggibile: "+e.message)}}
+    var forza=ST.ocrNext;ST.ocrNext=false;var r=forza?[]:await leggi(im,ZFOTO);
+    var bar=r.filter(function(c){return c.kind==="serial"&&/^(QR|matricola Bosch|etichetta imballo)/.test(c.info)})[0];
+    var serveMod=o.mode==="serial"&&o.modelInput&&!o.modelInput.value&&!(bar&&bar.model);
+    if(forza||!r.length||(o.mode==="model"&&!r.some(function(c){return c.model}))||(bar&&serveMod)){await ocrLeggi(im,o,bar);URL.revokeObjectURL(im.src);return}
+    URL.revokeObjectURL(im.src);var c=scegli(r,o,true);if(c)fine(c,o)}catch(e){msg("Foto non leggibile: "+e.message)}}
 
 /* ---------------- controllo della matricola (dopo la lettura o quando si scrive a mano) */
 var INFO={};
@@ -174,7 +197,7 @@ function tipo(n,lab){lab=lab||"";
   return""}
 function modelloPer(inp,n){var c=[n.replace(/_sn$/,"_mod"),n.replace(/_sn$/,"_modello"),n.replace(/_sn$/,"_model"),n.replace(/sn$/,"mod"),n.replace(/ser_ue/,"mod_ue"),n.replace(/ser_ui/,"mod_ui"),n.replace(/seriale_ue/,"modello_ue"),n.replace(/seriale_ui/,"modello_ui"),n.replace(/_ues$/,"_uem"),n.replace(/_uis$/,"_uim"),n.replace(/matricola$/,"modello"),n.replace(/tank_sn$/,"tank_mod")];
   var attr=inp.hasAttribute("data-n")?"data-n":inp.hasAttribute("data-u")?"data-u":null;if(!attr)return null;
-  for(var i=0;i<c.length;i++){if(c[i]===n)continue;var e=document.querySelector("["+attr+'="'+c[i]+'"]');if(e&&e.tagName==="INPUT")return e}return null}
+  for(var i=0;i<c.length;i++){if(c[i]===n)continue;var e=document.querySelector("["+attr+'="'+c[i]+'"]');if(e&&(e.tagName==="INPUT"||e.tagName==="SELECT"))return e}return null}
 function fotoCat(n,mode){if(mode==="comp")return/compress/i;if(mode==="part")return/ricamb|altro/i;return /ui|_uis|seriale_ui|ser_ui/.test(n)?/targhetta unit. interna|targhetta/i:/targhetta unit. esterna|targhetta|chiller|unità/i}
 function attacca(inp){if(inp.__scan||inp.type==="hidden"||inp.type==="checkbox"||inp.readOnly&&!inp.id)return;var n=inp.getAttribute("data-n")||inp.getAttribute("data-u")||inp.id||"";
   var lab0=(etichetta(inp)||"").replace(/\s+/g," ").trim().slice(0,60),mode=inp.getAttribute("data-scan")||tipo(n,lab0);if(!mode||mode==="none")return;inp.__scan=1;
