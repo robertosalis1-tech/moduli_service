@@ -378,5 +378,19 @@ if(/[?&]ricevuta=1/.test(location.search)){history.replaceState(null,"",location
 <script src="firma.js"></script><script src="foto.js"></script><script src="avvisi.js"></script><script src="mobile.js"></script>
 <script src="pdfview.js"></script>
 <script src="scan.js"></script>
+<script src="yudip.js"></script>
+<script>
+/* pre-visita Yutaki: impianti in cascata, abbinamento U.E. / U.I. per unità con i colori dei sistemi (solo a video) */
+(function(){function v(n){const e=document.querySelector('[data-n="'+n+'"]');return e?String(e.value||"").trim():""}
+function run(){if(!window.YUDIP)return;const t=document.querySelector('[data-n="pv_u1_uem"]');if(!t)return;const tab=t.closest("table")||t.parentElement;
+  const map={},U=[];for(let u=1;u<=8;u++){const ks=["uem","ues","uim","uis"].map(x=>"pv_u"+u+"_"+x);if(!document.querySelector('[data-n="'+ks[0]+'"]'))break;ks.forEach(k=>map[k]=u);
+    const o={n:u,ue:v(ks[0]),ues:v(ks[1]),ui:v(ks[2]),uis:v(ks[3])};if(o.ue||o.ues||o.ui||o.uis)U.push(o)}
+  YUDIP.colorize(map);let b=document.getElementById("yucasc_pv");
+  if(U.length<2){if(b)b.remove();return}
+  if(!b){b=document.createElement("div");b.id="yucasc_pv";(tab.closest(".scroll")||tab).insertAdjacentElement("afterend",b)}
+  const hasUI=U.some(o=>o.ui||o.uis);b.innerHTML=YUDIP.pair(U,hasUI)}
+let T;function later(){clearTimeout(T);T=setTimeout(run,250)}
+document.addEventListener("input",later);document.addEventListener("change",later);document.addEventListener("click",later);window.addEventListener("load",()=>setTimeout(run,500));})();
+</script>
 </body>
 </html>
