@@ -27,6 +27,9 @@ function parse(t,fmt){t=String(t||"").trim();var n=norm(t),r={raw:t,fmt:fmt||"",
   var q=/^(\d{4})(7E[0-9A-Z]{6})(80202[A-HK-N]\d{8})$/.exec(n);
   if(q){r.kind="serial";r.serial=q[3];r.fab=q[2];r.anno=q[1];r.info="QR targa Bosch · codice prodotto "+q[2];return r}
   var s=/80202[A-HK-N]\d{8}/.exec(n);if(s){r.kind="serial";r.serial=s[0];r.info="matricola Bosch";return r}
+  /* codice a barre di targa/imballo: 8 caratteri di codice prodotto (7E/9E + 6 cifre, oppure 8 cifre 6…/7…) + matricola breve (es. Yutaki 7E483320 + 4NE98278) */
+  var k=/^([79]E\d{6})([0-9A-Z]{4,18})$/.exec(n)||(n.length>=14&&/^([67]\d{7})([0-9A-Z]{6,12})$/.exec(n));
+  if(k&&!/^\d{13}$/.test(n)){r.kind="serial";r.serial=k[2];r.fab=k[1];r.info="codice a barre · codice prodotto "+k[1]+" · matricola "+k[2];return r}
   var c=/^(RA[A-Z]|RP[A-Z]|RC[A-Z])([A-Z0-9]{3,}?)(\d{6})$/.exec(n);
   if(c&&n.length>=12){r.kind="serial";r.serial=c[3];r.model=modelloDa(c[1]+c[2]);r.info="etichetta imballo · modello e matricola";return r}
   if(/^\d{13}$/.test(n)||/^\d{8}$/.test(n)&&/EAN/i.test(fmt)){r.kind="ean";r.info="codice EAN del prodotto";return r}
@@ -192,16 +195,16 @@ function tipo(n,lab){lab=lab||"";
   if(/^ric\d+_2$/.test(n)||/codice_ricambio$/.test(n))return"part";
   if(/^ric\d+_3$/.test(n))return"part";
   if(/ser_comp$|comp_sn$/.test(n)||/compressor/i.test(lab)&&/serie|serial|matric/i.test(lab))return"comp";
-  if(/(^|_)sn$|_sn$|(^|_)ser_u[ei]\d*_?$|seriale_u[ei]\d*$|seriale$|matricola$|_ues$|^(g|cmp|gar)_ser_ue|tank_sn$|^ser_u[ei]$/.test(n))return"serial";
+  if(/(^|_)sn$|_sn$|(^|_)ser_u[ei]\d*_?$|seriale_u[ei]\d*$|seriale$|matricola$|_ues$|^(g|cmp|gar)_ser_ue|tank_sn$|^ser_u[ei]$|^casc_su[ei]_\d+$/.test(n))return"serial";
   if(/_uis$/.test(n)&&/matric|serial/i.test(lab))return"serial";
   return""}
-function modelloPer(inp,n){var c=[n.replace(/_sn$/,"_mod"),n.replace(/_sn$/,"_modello"),n.replace(/_sn$/,"_model"),n.replace(/sn$/,"mod"),n.replace(/ser_ue/,"mod_ue"),n.replace(/ser_ui/,"mod_ui"),n.replace(/seriale_ue/,"modello_ue"),n.replace(/seriale_ui/,"modello_ui"),n.replace(/_ues$/,"_uem"),n.replace(/_uis$/,"_uim"),n.replace(/matricola$/,"modello"),n.replace(/tank_sn$/,"tank_mod")];
+function modelloPer(inp,n){var c=[n.replace(/_sn$/,"_mod"),n.replace(/_sn$/,"_modello"),n.replace(/_sn$/,"_model"),n.replace(/sn$/,"mod"),n.replace(/ser_ue/,"mod_ue"),n.replace(/ser_ui/,"mod_ui"),n.replace(/seriale_ue/,"modello_ue"),n.replace(/seriale_ui/,"modello_ui"),n.replace(/_ues$/,"_uem"),n.replace(/_uis$/,"_uim"),n.replace(/matricola$/,"modello"),n.replace(/tank_sn$/,"tank_mod"),n.replace(/^casc_sue_/,"casc_mue_"),n.replace(/^casc_sui_/,"casc_mui_")];
   var attr=inp.hasAttribute("data-n")?"data-n":inp.hasAttribute("data-u")?"data-u":null;if(!attr)return null;
   for(var i=0;i<c.length;i++){if(c[i]===n)continue;var e=document.querySelector("["+attr+'="'+c[i]+'"]');if(e&&(e.tagName==="INPUT"||e.tagName==="SELECT"))return e}return null}
 function fotoCat(n,mode){if(mode==="comp")return/compress/i;if(mode==="part")return/ricamb|altro/i;return /ui|_uis|seriale_ui|ser_ui/.test(n)?/targhetta unit. interna|targhetta/i:/targhetta unit. esterna|targhetta|chiller|unità/i}
 function attacca(inp){if(inp.__scan||inp.type==="hidden"||inp.type==="checkbox"||inp.readOnly&&!inp.id)return;var n=inp.getAttribute("data-n")||inp.getAttribute("data-u")||inp.id||"";
   var lab0=(etichetta(inp)||"").replace(/\s+/g," ").trim().slice(0,60),mode=inp.getAttribute("data-scan")||tipo(n,lab0);if(!mode||mode==="none")return;inp.__scan=1;
-  var w=document.createElement("span");w.className="scw";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+  var foc=document.activeElement===inp,ss=null,se=null;try{ss=inp.selectionStart;se=inp.selectionEnd}catch(x){}var w=document.createElement("span");w.className="scw";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);if(foc){try{inp.focus({preventScroll:true});if(ss!=null)inp.setSelectionRange(ss,se)}catch(x){}}
   var b=document.createElement("button");b.type="button";b.className="scb noprint";b.title="Leggi codice a barre / QR";b.textContent="📷";w.appendChild(b);
   var o=function(){return{input:inp,mode:mode,modelInput:mode==="serial"?modelloPer(inp,n):null,fotoCat:fotoCat(n,mode),label:lab0}};
   b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();apri(o())});

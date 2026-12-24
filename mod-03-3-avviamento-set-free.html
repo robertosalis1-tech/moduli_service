@@ -124,7 +124,8 @@ nav button.dim{opacity:.45}
 .imp{background:#eef5ff;border:1px solid #b9d3f3;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13.5px}
 .schT td,.schT th{font-size:12px}.schC .tip{margin-top:8px}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#e60027"><script src="pratica.js"></script><script src="report.js"></script><script src="daufficio.js"></script><script src="syscol.js"></script><script src="lib/jspdf.umd.min.js"></script><script src="lib/jspdf.plugin.autotable.min.js"></script><script src="pdfk.js"></script><script src="pdffill.js"></script><script src="schema.js"></script><script src="dipdata.js"></script><script src="dipsw.js"></script><script src="dipvrf.js"></script><script src="trasf.js"></script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#e60027"><script src="pratica.js"></script><script src="report.js"></script><script src="daufficio.js"></script><script src="syscol.js"></script><script src="lib/jspdf.umd.min.js"></script><script src="lib/jspdf.plugin.autotable.min.js"></script><script src="pdfk.js"></script><script src="pdffill.js"></script><script src="schema.js"></script><script src="dipdata.js"></script>
+<script src="uemods.js"></script><script src="dipsw.js"></script><script src="dipvrf.js"></script><script src="trasf.js"></script>
 </head>
 <body>
 <header>
@@ -727,7 +728,7 @@ function doPDF(only){if(only!=="cart"&&!window.PDFFILL_BHC&&(window.PDFFILL_COPY
     out()});
   let box=$("#pdfsrc");if(!box){box=document.createElement("div");box.id="pdfsrc";box.style.display="none";document.body.appendChild(box)}box.innerHTML=h;
   const FO=window.FOTO;if(only==="cart")window.FOTO=null;try{PDFK.share(box,{title:only==="cart"?"Cartolina garanzia":SPEC.title,code:only==="cart"&&SPEC.cartCode?SPEC.cartCode:SPEC.code,name:base()+(only==="cart"?"_cartolina":"")})}finally{window.FOTO=FO}}
-load();PR.pull(S,KEYP);renderAll();
+if(window.UEMODS)UEMODS.init33();load();PR.pull(S,KEYP);renderAll();
 // ---------- check list: invio al tecnico e caricamento dalla pagina iniziale
 let CLBYTES=null;
 function nextSteps(){const c=window.TRASF&&TRASF.CL[KEYP];if(!c)return;const b=$("#nextbox");b.style.display="block";
