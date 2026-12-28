@@ -184,10 +184,17 @@ function locAuto(){const A={};if(TRI.LOC_5){const g=S.LOC_gas,m=numv(S.LOC_caric
   let prev={};try{prev=JSON.parse(S._la||"{}")}catch(e){}
   Object.keys(prev).forEach(b=>{if(A[b]!==prev[b]&&triVal(b)===prev[b])TRI[b].names.forEach(n=>S[n]="Off")});
   Object.keys(A).forEach(b=>setTri(b,A[b]));S._la=JSON.stringify(A)}
+function locBox(){const L=window.LOCS||[];if(!L.length)return "";const e=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),k=v=>v==null?"-":String(Math.round(v*10)/10).replace(".",",");
+  const t=window.LOCT,opts=[["","Automatico (caso peggiore)"]].concat(L.map(x=>[String(x.s),"Sistema "+x.s]));
+  let h=`<div class="tip" style="background:#f0f7ff;border-color:#b6d4fe;color:#1e3a5f"><b>Carica totale per sistema</b> (W0 di fabbrica + carica aggiuntiva): compilare il locale più piccolo di ogni sistema, uno dopo l'altro (sistema 1, poi sistema 2…). Nei campi sotto e nel PDF va il caso peggiore (C più alta).<div class="scroll"><table class="ftab" style="margin-top:6px"><tr><th>Sistema</th><th>W0 fabbrica (kg)</th><th>Aggiuntiva (kg)</th><th>Totale (kg)</th><th>Locale più piccolo: superficie (m²)</th><th>altezza (m)</th><th>C (kg/m³)</th></tr>`;
+  L.forEach(x=>{h+=`<tr${t&&t.s===x.s?' style="background:#e0ecff;font-weight:700"':""}><td>${x.s}</td><td>${x.w0!=null?k(x.w0)+` <small>(${e(x.w0src)})</small>`:`<input data-n="s${x.s}_w0" inputmode="decimal" placeholder="W0 kg" value="${e(S["s"+x.s+"_w0"]||"")}" style="width:80px"> <small>${e(x.miss.join(", "))}: W0 non in tabella, leggerlo in targa</small>`}</td><td>${x.add!=null?k(x.add)+` <small>(${e(x.src)})</small>`:"-"}</td><td>${k(x.tot)}</td><td><input data-n="s${x.s}_loc_a" data-noup inputmode="decimal" value="${e(S["s"+x.s+"_loc_a"]||"")}" placeholder="m²" style="width:70px"></td><td><input data-n="s${x.s}_loc_h" data-noup inputmode="decimal" value="${e(S["s"+x.s+"_loc_h"]||"")}" placeholder="m" style="width:60px"></td><td>${x.c==null?"-":`<b style="color:${x.c<=0.44?"#15803d":"#b91c1c"}">${String(Math.round(x.c*1000)/1000).replace(".",",")} ${x.c<=0.44?"✓":"✗ oltre 0,44"}</b>`}</td></tr>`});
+  h+=`</table></div><label style="font-size:13px;display:flex;gap:8px;align-items:center;margin-top:6px">Sistema riportato nei campi sotto <select data-n="LOC_sys">${opts.map(o=>`<option value="${o[0]}"${(S.LOC_sys||"")===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>`;
+  if(t&&t.tot!=null)h+=`<div style="margin-top:4px">Riportato sotto: <b>sistema ${t.s}</b>, carica ${k(t.tot)} kg${t.c!=null?", C = "+String(Math.round(t.c*1000)/1000).replace(".",",")+" kg/m³":""}. I valori si possono correggere a mano.</div>`;
+  return h+`</div>`}
 const LOCNOTE=it=>{const tip=t=>`<div class="tip" style="background:#e8f5ee;border-color:#9fd3b5;color:#0b4d2b">i &nbsp;${t}</div>`;
   if(it.k==="row"&&it.f.some(f=>f.n==="LOC_gas")){const g=S.LOC_gas||"",m=numv(S.LOC_carica);
     if(!g)return tip("Scegli il refrigerante e scrivi la carica totale: le verifiche dei locali compaiono solo se servono.");
-    if(g==="R410A")return tip("R410A: non c'è una carica minima che esclude la verifica. Compila il locale più piccolo: la concentrazione C deve essere al massimo 0,44 kg/m3 (EN 378-1).");
+    if(g==="R410A")return tip("R410A: non c'è una carica minima che esclude la verifica. Compila il locale più piccolo: la concentrazione C deve essere al massimo 0,44 kg/m3 (EN 378-1).")+locBox();
     if(m===null)return tip("R32: scrivi la carica totale. Sotto 1,84 kg non ci sono requisiti di superficie minima del locale.");
     if(m<1.84)return tip("R32 con carica totale di "+String(m).replace(".",",")+" kg, inferiore a 1,84 kg: nessun requisito di superficie minima del locale (manuali Hitachi TCIT0150 / TCIT0153). Le verifiche dei locali sono segnate N.A. in automatico.");
     return tip("R32 con carica di "+String(m).replace(".",",")+" kg (1,84 kg o più): compila il locale più piccolo e ricava Amin dalla tabella del manuale in base alla carica e all'altezza di installazione.")}
@@ -225,6 +232,8 @@ function pre(){
     else{var r=ui/od*100,w2=r>95?w:0;af("s"+s+"_w2",fx(w2,1));
       info="Rapporto di capacità "+fx(r,0)+"% (U.I. "+fx(ui,1).replace(",0","")+" HP / U.E. "+od+" HP): "+(r>95?"oltre il 95%, W2 = somma delle cariche per U.I. (0,3 / 0,5 / 0,9 / 1,1 / 1,4 / 2,0 kg secondo la taglia).":"fino al 95%, W2 = 0 kg.")}
     C["s"+s+"_w2_info"]=info}
+  // carica totale per sistema (requisiti dei locali): W0 di fabbrica + carica aggiuntiva (effettivamente caricata, altrimenti calcolata)
+  locCharge();
   // requisiti dei locali
   var a=nf(S.LOC_area),hh=nf(S.LOC_h);if(a&&hh)af("LOC_vol",fx(a*hh,1));
   var vol=nf(S.LOC_vol),car=nf(S.LOC_carica),gas=String(S.LOC_gas||"");
@@ -236,10 +245,38 @@ function pre(){
   else{C.LOC_c_es=a||hh||car?"Inserire carica totale, superficie e altezza del locale":"";COL.LOC_c_es=WA}
   // cartolina garanzia: dati dal verbale
   af("g_cliente",S.v_cliente);af("g_tel",S.v_tel);af("g_mail",S.v_mail);af("g_indirizzo",S.v_ind);af("g_focus",S.v_focus);
-  af("g_data_avv",S.v_data);af("g_sat",S.v_sat);af("g_inst",S.v_inst);af("g_mod_ue",mods.join(", "));af("g_ser_ue",sns.join(", "));
+  af("g_data_avv",S.v_data);af("g_sat",S.v_sat);af("g_inst",S.v_inst);var nsy=0;for(var s2=1;s2<=8;s2++)if(present(s2)&&S["s"+s2+"_m1_mod"])nsy++;
+  if(mods.length>1||nsy>1){var gm="Impianto VRF: "+nsy+" sistem"+(nsy===1?"a":"i")+", "+mods.length+" unità esterne",gs="Elenco unità e matricole nella pagina seguente";
+    if(/[+,]/.test(S.g_mod_ue||""))S.g_mod_ue="";if(/[+,]/.test(S.g_ser_ue||""))S.g_ser_ue="";af("g_mod_ue",gm);af("g_ser_ue",gs)}
+  else{af("g_mod_ue",mods.join(", "));af("g_ser_ue",sns.join(", "))}
   af("g_firma_0_nome",S.firma_1_nome);af("g_firma_1_nome",S.firma_0_nome);af("g_firma_2_nome",S.firma_2_nome);
 }
+// W0 caricato in fabbrica (TCIT0147 par. 9.7.4)
+var W0T={"RAS-8FSXNS2E":5.6,"RAS-10FSXNS2E":5.6,"RAS-12FSXNS2E":8.3,"RAS-14FSXNS2E":8.9,"RAS-16FSXNS2E":9.5,"RAS-18FSXNS2E":10.2,"RAS-20FSXNS2E":11.2,"RAS-22FSXNS2E":11.2,"RAS-24FSXNS2E":11.5,
+  "RAS-5FSXNP2E":5.7,"RAS-6FSXNP2E":6.0,"RAS-8FSXNP2E":9.1,"RAS-10FSXNP2E":9.1,"RAS-12FSXNP2E":9.3,"RAS-14FSXNP2E":9.3,"RAS-16FSXNP2E":10.6,"RAS-18FSXNP2E":11.1};
+function w0Of(m){m=String(m||"").toUpperCase().replace(/\s/g,"");return W0T[m]!=null?W0T[m]:null}
+var LOCS=[];
+function locCharge(){LOCS=[];var uff=null;try{uff=(PR.get()||{}).uff}catch(e){}
+  for(var s=1;s<=8;s++){if(!present(s)||!S["s"+s+"_m1_mod"])continue;var w0=0,ok=true,miss=[];
+    for(var k=1;k<=nmod(s);k++){var m=S["s"+s+"_m"+k+"_mod"];if(!m)continue;var v=w0Of(m);if(v==null){ok=false;miss.push(m)}else w0+=v}
+    var mw=nf(S["s"+s+"_w0"]),w0src="tabella TCIT0147";if(mw!=null){w0=mw;ok=true;w0src="indicata"}
+    else if(!ok&&uff&&uff.sys&&uff.sys[s-1]&&nf(uff.sys[s-1].w0)!=null){w0=nf(uff.sys[s-1].w0);ok=true;w0src="report di selezione"}
+    var add=nf(S["s"+s+"_wcar"]),src="effettivamente caricata";if(add==null){add=nf(C["s"+s+"_w"]);src="calcolata"}
+    var la=nf(S["s"+s+"_loc_a"]),lh=nf(S["s"+s+"_loc_h"]),tot=ok&&add!=null?w0+add:null,vol=la&&lh?la*lh:null;
+    LOCS.push({s:s,w0:ok?w0:null,w0src:w0src,miss:miss,add:add,src:src,tot:tot,a:la,h:lh,vol:vol,c:tot!=null&&vol?tot/vol:null})}
+  var sel=parseInt(S.LOC_sys)||0,t=null;
+  if(sel)t=LOCS.filter(function(x){return x.s===sel})[0]||null;
+  else{LOCS.forEach(function(x){if(x.c!=null&&(!t||t.c==null||x.c>t.c))t=x});if(!t)LOCS.forEach(function(x){if(x.tot!=null&&(!t||x.tot>t.tot))t=x})}
+  if(t&&t.a!=null&&t.h!=null){af("LOC_area",fx(t.a,1));af("LOC_h",fx(t.h,2))}
+  if(LOCS.length)af("LOC_gas","R410A");
+  if(t&&t.tot!=null)af("LOC_carica",fx(t.tot,2));
+  window.LOCS=LOCS;window.LOCT=t}
 function post(){
+  // cartolina: con più sistemi / moduli una dicitura generica (l'elenco con le matricole è nella pagina seguente)
+  {var nm=0,ns=0;for(var s3=1;s3<=8;s3++){if(!present(s3)||!S["s"+s3+"_m1_mod"])continue;ns++;for(var k3=1;k3<=nmod(s3);k3++)if(S["s"+s3+"_m"+k3+"_mod"])nm++}
+   if(nm>1||ns>1){var gm="Impianto VRF: "+ns+" sistem"+(ns===1?"a":"i")+", "+nm+" unità esterne",gs="Elenco unità e matricole nella pagina seguente";
+     if(!S.g_mod_ue||/[+,]/.test(S.g_mod_ue)||/^Impianto VRF:/.test(S.g_mod_ue))S.g_mod_ue=gm;if(!S.g_ser_ue||/[+,]/.test(S.g_ser_ue)||/^Elenco unit/.test(S.g_ser_ue)||/^80202\w+$/.test(S.g_ser_ue))S.g_ser_ue=gs;
+     if(C.g_mod_ue!=null)C.g_mod_ue=S.g_mod_ue;if(C.g_ser_ue!=null)C.g_ser_ue=S.g_ser_ue}}
   var aa=0,any=false;for(var s=1;s<=8;s++){if(!present(s))continue;var x=nf(S["s"+s+"_aa"]);if(x!=null){aa+=x;any=true}}
   var tot=nf(S.v_ui_dich_tot);
   if(tot==null||!any){C.v_aa_check=tot==null?"Indicare in prima pagina le U.I. dichiarate":"Inserire AA (menu U.I.) di ogni sistema";COL.v_aa_check=WA}
@@ -261,6 +298,9 @@ async function officialPDF(only){var s;
   C.v_uitot=S.v_ui_dich_tot||"";
   var PT=PDFK.PT,DT=new Set(SPEC.dates),rm=[],CPK=window.PDFFILL_BHC||only==="cart"?"":(window.PDFFILL_COPY||"cli"),CPR=CPK&&window.PDFFILL_COPYR?PDFFILL_COPYR["033"][CPK]:null;
   var CGM=Object.keys(S).map(function(k){return String(S[k]==null?"":S[k])}).join(" ").toUpperCase(),CGS={cg_ser_max:/FSXNS2E/.test(CGM),cg_ser_pro:/FSXNP2E/.test(CGM),cg_ser_mini:/RAS-\d+FS[VX]?NME/.test(CGM)};
+  // cartolina (pag. 23 del modello): con più sistemi / moduli una dicitura generica al posto di modello e matricola; l'elenco completo è nella pagina seguente
+  var GEN=/^Impianto VRF:/.test(S.g_mod_ue||"")?[S.g_mod_ue,S.g_ser_ue||""]:null,CR=[],CPG=null;
+  if(GEN){try{CPG=pdf.getPage(22);["r1_mod","s1_m1_sn"].forEach(function(nm,ix){var f=form.getFieldMaybe?form.getFieldMaybe(nm):null;if(!f)return;f.acroField.getWidgets().forEach(function(w){if(pdf.findPageForAnnotationRef(pdf.context.getObjectRef(w.dict))===CPG)CR.push({r:w.getRectangle(),t:GEN[ix]})})})}catch(e){console.warn(e)}}
   form.getFields().forEach(function(fl){var n=fl.getName(),v=C[n]!=null&&C[n]!==""?C[n]:S[n];if(n in CGS)v=CGS[n]?"Yes":"Off";if(CPR&&CPR.re.test(n)&&!PDFFILL_COPYK.test(n))v="";
     try{if(DISP[n]===1){rm.push(fl);return}
       if(fl instanceof L.PDFTextField){if(sig[n]!==undefined||/firma$/i.test(n)&&!/(nome|data)$/i.test(n))return;if(v!=null&&v!==""){v=String(v);if(DT.has(n)||/^\d{4}-\d\d-\d\d$/.test(v))v=iso2it(v);var tv=PT(v);if(PDFFILL.fitField)PDFFILL.fitField(fl,tv);fl.setText(tv)}}
@@ -274,11 +314,13 @@ async function officialPDF(only){var s;
   rm.forEach(function(f){try{form.removeField(f)}catch(e){}});
   var helv=await pdf.embedFont(L.StandardFonts.Helvetica);try{form.updateFieldAppearances(helv)}catch(e){console.warn(e)}
   form.flatten();
+  if(GEN&&CPG&&CR.length){var hv=await pdf.embedFont(L.StandardFonts.Helvetica);CR.forEach(function(c){var r=c.r,t=PT(c.t),z=9;while(z>5.5&&hv.widthOfTextAtSize(t,z)>r.width-4)z-=0.5;
+    CPG.drawRectangle({x:r.x,y:r.y,width:r.width,height:r.height,color:L.rgb(1,0.973,0.82),borderColor:L.rgb(0.75,0.75,0.75),borderWidth:0.5});CPG.drawText(t,{x:r.x+2,y:r.y+(r.height-z)/2+1,size:z,font:hv,color:L.rgb(0,0,0)})})}
   pdf.getPages().forEach(function(pg){var N=L.PDFName.of,an=pg.node.lookup(N("Annots"));if(!(an instanceof L.PDFArray))return;var keep=[];for(var i=0;i<an.size();i++){var r=an.get(i);if(!(r instanceof L.PDFRef)||pdf.context.lookup(r))keep.push(r)}if(keep.length)pg.node.set(N("Annots"),pdf.context.obj(keep));else pg.node.delete(N("Annots"))});
   try{pdf.catalog.delete(L.PDFName.of("OpenAction"));var nm=pdf.catalog.lookup(L.PDFName.of("Names"));if(nm)nm.delete(L.PDFName.of("JavaScript"))}catch(e){}
   var N=pdf.getPageCount(),CART=22,hb=await pdf.embedFont(L.StandardFonts.HelveticaBold);
   if(only==="cart"){var out=await L.PDFDocument.create(),cp=await out.copyPages(pdf,Array.from({length:N-CART},function(_,i){return CART+i}));cp.forEach(function(p){out.addPage(p)});if(window.PDFFILL&&PDFFILL.unitsPages)await PDFFILL.unitsPages(L,out,out,0,cartUnits033(),"MOD 03.4",1);
-    var ph=window.SCHEMA&&SCHEMA.plant?SCHEMA.plant():"";if(ph){var bx=document.createElement("div");bx.style.display="none";bx.innerHTML=ph;document.body.appendChild(bx);var jx=PDFK.make(bx,{title:"Cartolina garanzia - impianto",code:"MOD 03.4",cliente:S.v_cliente,noEnc:true});bx.remove();var exx=await L.PDFDocument.load(jx.output("arraybuffer"),{ignoreEncryption:true});(await out.copyPages(exx,exx.getPageIndices())).forEach(function(p){out.addPage(p)})}
+    var ph=window.SCHEMA&&SCHEMA.plant&&!cartUnits033().length?SCHEMA.plant():"";if(ph){var bx=document.createElement("div");bx.style.display="none";bx.innerHTML=ph;document.body.appendChild(bx);var jx=PDFK.make(bx,{title:"Cartolina garanzia - impianto",code:"MOD 03.4",cliente:S.v_cliente,noEnc:true});bx.remove();var exx=await L.PDFDocument.load(jx.output("arraybuffer"),{ignoreEncryption:true});(await out.copyPages(exx,exx.getPageIndices())).forEach(function(p){out.addPage(p)})}
     return finish(out,base()+"_cartolina")}
   // copia per Bosch / SAT: senza l'informativa cliente (consensi e firme restano nella pagina Esito e firme)
   if(window.PDFFILL_BHC){pdf.removePage(18);CART-=1}
@@ -732,7 +774,7 @@ window.specCopy=async function(lv){const inst=lv==="inst",U=window.cartUnits033?
   if(inst&&window.SCHEMA&&SCHEMA.extra)try{secs.push({html:await SCHEMA.extra("Schema elettrico di alimentazione e bus")})}catch(e){}
   return PDFFILL.simpleCopy({lv,privacy:{key:"033",page:18,cons:[["Presa visione dell'informativa sul trattamento dei dati personali (Reg. UE 2016/679)",S.gdpr_si==="Yes"||S.gdpr_si===true],["Facoltativo: consenso ai sondaggi sulla qualità del servizio",S.gdpr_no==="Yes"||S.gdpr_no===true]]},title:SPEC.title,code:SPEC.code,sub:"VRF Set Free",cliente:S.v_cliente,name:base(),sections:secs,esito:{auto:_vS("v_esito"),conf:_esS("es_pos","es_ris","es_neg"),motivi:inst?_vS("v_esito"):""},note:S.esito_note,firme:_fS(),
     cart:{key:"033",units:U,values:Object.assign({},C,S),sig:sig,title:"Cartolina garanzia",code:"MOD 03.4",cliente:S.v_cliente}})};
-function doPDF(only){if(only!=="cart"&&!window.PDFFILL_BHC&&(window.PDFFILL_COPY==="cli"||window.PDFFILL_COPY==="inst")&&window.specCopy){runCalc();return specCopy(window.PDFFILL_COPY)}if(EXT.pdf){if(only!=="cart"&&window.FOTO&&FOTO.check&&!FOTO.check())return Promise.resolve();const FO=window.FOTO;if(only==="cart")window.FOTO=null;return EXT.pdf(only).finally(()=>{window.FOTO=FO})}if(TPLKEY&&window.PDFFILL){runCalc();const cc=only==="cart";return (window.SCHEMA&&SCHEMA.cfg?(cc?Promise.resolve(SCHEMA.plant()):SCHEMA.extra("Allegato - schema elettrico di alimentazione e bus")):Promise.resolve("")).then(xh=>PDFFILL.share({key:TPLKEY,values:Object.assign({},C,S),sig:sig,mode:cc?"cart":"full",title:SPEC.title,code:SPEC.code,cliente:S.cliente||S.v_cliente||S.ragione_sociale||"",name:base()+(cc?"_cartolina":""),extraHTML:xh||undefined,anag:cc?null:[{h:"Ditta installatrice",rows:[["Ragione sociale",S.v_inst],["Referente",S.v_inst_ref],["Telefono",S.v_inst_tel],["E-mail",S.v_inst_mail]]},{h:"Centro assistenza (SAT)",rows:[["Ragione sociale",S.v_sat],["Tecnico",S.v_tec],["Telefono",S.v_sat_tel],["E-mail",S.v_sat_mail],["Indirizzo",S.v_sat_ind]]}]}))}runCalc();let h=`<h1>${esc(only==="cart"?"Cartolina garanzia":SPEC.title)}</h1>`;
+function doPDF(only){if(only!=="cart"&&!window.PDFFILL_BHC&&(window.PDFFILL_COPY==="cli"||window.PDFFILL_COPY==="inst")&&window.specCopy){runCalc();return specCopy(window.PDFFILL_COPY)}if(EXT.pdf){if(only!=="cart"&&window.FOTO&&FOTO.check&&!FOTO.check())return Promise.resolve();const FO=window.FOTO;if(only==="cart")window.FOTO=null;return EXT.pdf(only).finally(()=>{window.FOTO=FO})}if(TPLKEY&&window.PDFFILL){runCalc();const cc=only==="cart";const UU=cartUnits033();return (window.SCHEMA&&SCHEMA.cfg?(cc?Promise.resolve(UU.length?"":SCHEMA.plant()):SCHEMA.extra("Allegato - schema elettrico di alimentazione e bus")):Promise.resolve("")).then(xh=>PDFFILL.share({key:TPLKEY,units:UU,cartCode:"MOD 03.4",values:Object.assign({},C,S),sig:sig,mode:cc?"cart":"full",title:SPEC.title,code:SPEC.code,cliente:S.cliente||S.v_cliente||S.ragione_sociale||"",name:base()+(cc?"_cartolina":""),extraHTML:xh||undefined,anag:cc?null:[{h:"Ditta installatrice",rows:[["Ragione sociale",S.v_inst],["Referente",S.v_inst_ref],["Telefono",S.v_inst_tel],["E-mail",S.v_inst_mail]]},{h:"Centro assistenza (SAT)",rows:[["Ragione sociale",S.v_sat],["Tecnico",S.v_tec],["Telefono",S.v_sat_tel],["E-mail",S.v_sat_mail],["Indirizzo",S.v_sat_ind]]}]}))}runCalc();let h=`<h1>${esc(only==="cart"?"Cartolina garanzia":SPEC.title)}</h1>`;
   const fv=f=>{if(f.t==="chk")return S[f.n]&&S[f.n]!=="Off"?"SI":"";if(f.t==="sig")return"";const v=String(val(f.n)??"");return DATES.has(f.n)?iso2it(v):v};
   SPEC.pages.forEach(pg=>{if(pageCover(pg.i))return;if(only==="cart"&&!pg.cart)return;let sec="",rows=[],pend=[],skipS=false;
     const out=()=>{if(!rows.length&&!pend.length)return;h+=`<h2>${esc(sec||SPEC.title)}</h2>`;if(rows.length){let t="<table>";for(let i=0;i<rows.length;i+=2)t+=`<tr><td>${esc(rows[i][0])}</td><td>${esc(rows[i][1])}</td><td>${esc(rows[i+1]?rows[i+1][0]:"")}</td><td>${esc(rows[i+1]?rows[i+1][1]:"")}</td></tr>`;h+=t+"</table>"}h+=pend.join("");rows=[];pend=[]};
