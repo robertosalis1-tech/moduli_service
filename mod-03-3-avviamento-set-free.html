@@ -532,8 +532,21 @@ function schCfg(){const ns=Math.max(1,+S.v_nsis||1),rows=[],UEn=[],UIn=[];let to
   const sysL=[];for(let s=1;s<=ns;s++)if(S["s"+s+"_m1_mod"])sysL.push(s);const ueP=[];sysL.forEach(s=>{const nm=Math.max(1,+S["s"+s+"_nmod"]||1);for(let j=1;j<=nm;j++)if(S["s"+s+"_m"+j+"_mod"])ueP.push({lab:schLab(s,j,nm,ns),m:S["s"+s+"_m"+j+"_mod"],sn:S["s"+s+"_m"+j+"_sn"]||"",sys:s})});
   const plant=schPlant(ueP,ids,ctl,id=>ns>1?parseInt(id):1);
   window.SCH_IMP=R=>{S.v_nsis=String(Math.min(8,R.sys.length));R.sys.slice(0,8).forEach((x,j)=>{const s=j+1;S["s"+s+"_nmod"]=String(Math.max(1,x.ue.length));x.ue.forEach((m,k)=>S["s"+s+"_m"+(k+1)+"_mod"]=m);S["s"+s+"_ui_dich"]=String(x.ui.length)})};
-  return {form:schImpBtn()+(UEn.length?schCtlForm(ids)+schUiForm(ids,sysL):""),ctl,plant,addr:ctl.addr,intro:"Schema indicativo ricavato dai moduli e dalle U.I. inseriti: lo schema definitivo è quello del manuale di installazione.",table,lines,bus:{head:SCH_HEAD,groups},tips:["Air365 Max Pro: tra parentesi la corrente massima con modalità di riscaldamento alta. Cavi di potenza e di trasmissione in canaline separate (almeno 5 cm)."]}}
+  return {form:schImpBtn()+(UEn.length?schCtlForm(ids)+schUiNote(ids,sysL):""),ctl,plant,addr:ctl.addr,intro:"Schema indicativo ricavato dai moduli e dalle U.I. inseriti: lo schema definitivo è quello del manuale di installazione.",table,lines,bus:{head:SCH_HEAD,groups},tips:["Air365 Max Pro: tra parentesi la corrente massima con modalità di riscaldamento alta. Cavi di potenza e di trasmissione in canaline separate (almeno 5 cm)."]}}
 
+// MOD 03.3: le U.I. si inseriscono UNA volta sola, nella scheda "Unità e indirizzi" (sistema per sistema).
+// Lo schema elettrico, il riepilogo impianto e la cartolina leggono gli stessi dati (copiati nei campi sch_ui_*).
+// Se un dato arriva solo dal report importato / check list (sch_ui_*), viene portato nel sistema.
+function schSync(){const ns=Math.max(1,+S.v_nsis||1),F=[["mod","mod"],["sn","sn"],["ind","ad"],["loc","loc"]];
+  for(let s=1;s<=ns;s++){const n=Math.max(0,parseInt(S["s"+s+"_ui_dich"])||0);
+    if(S["s"+s+"_m1_mod"]){const c=S["s"+s+"_cyc"],c2=S["sch_cyc_"+s];if((c==null||c==="")&&c2!=null&&c2!=="")S["s"+s+"_cyc"]=c2;else if(c!=null&&c!=="")S["sch_cyc_"+s]=c}
+    for(let k=1;k<=n;k++){const kk=schK((ns>1?s+".":"")+(k+1-1));F.forEach(([a,b])=>{const A="s"+s+"_ui"+k+"_"+a,B="sch_ui_"+kk+"_"+b,va=S[A],vb=S[B];
+      if((va==null||va==="")&&vb!=null&&vb!=="")S[A]=vb;else if(va!=null&&va!=="")S[B]=va;else delete S[B]})}}}
+{const _pre=EXT.pre;EXT.pre=function(){if(_pre)_pre();try{schSync()}catch(e){console.error(e)}}}
+function schUiNote(ids,sys){const hr=(sys||[]).some(i=>schHR(i));
+  let h=`<div class="tip" style="margin:8px 0">i &nbsp;Modelli, matricole, indirizzi e locali delle unità interne si inseriscono una volta sola nella scheda <b>Unità e indirizzi</b>, nel riquadro di ogni sistema (insieme al ciclo frigo): lo schema, il riepilogo dell'impianto e la cartolina garanzia li prendono da lì.</div>`;
+  if(hr)h+=`<div class="scroll"><table class="schT"><tr><th>U.I.</th><th>Modello</th><th>CH-Box</th></tr>${ids.map(id=>{const k=schK(id),sy=+(/^(\d+)\./.exec(String(id))||[0,(sys&&sys[0])||1])[1];return `<tr><td>${esc(id)}</td><td>${esc(S["sch_ui_"+k+"_mod"]||"-")}</td><td>${schHR(sy)?`<input data-n="sch_ui_${k}_ch" value="${esc(S["sch_ui_"+k+"_ch"]||"")}" placeholder="CH1 / CH1.2" style="width:90px">`:"-"}</td></tr>`}).join("")}</table></div>`;
+  return h}
 EXT.items.schema={html:function(){return window.SCHEMA?'<section class="card"><h2>Schema elettrico di alimentazione e bus</h2><div class="body">'+SCHEMA.card()+'</div></section>':""},pdf:function(){return ""}};EXT.items.schunits={html:function(it){return window.SCHEMA?schUnitsHTML(it.P):""},pdf:function(){return ""}};if(window.SCHEMA)SCHEMA.mount(schCfg);
 // ---- verbale CSNET dal verbale VRF: pulsante "Aggiungi verbale avviamento CSNET" e scheda dedicata (visibile solo se aggiunta)
 const CSN_DEV=/CSNET|HC-A64NET|HI-KNX|HI-BAC|KNX|BAC|Modbus|PSC-|Misuratore/i;
