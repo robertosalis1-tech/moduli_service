@@ -101,6 +101,8 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
   // --- cartolina garanzia VRF Set Free: spunta la serie installata dal modello dell'unità esterna del verbale
   if(F.cg_ser_max||F.cg_ser_pro||F.cg_ser_mini){var mm=Object.keys(V).filter(function(n){return !/^cg_ser_/.test(n)}).map(function(n){return String(V[n]==null?"":V[n])}).join(" ").toUpperCase();
     V.cg_ser_max=/FSXNS2E/.test(mm)?"Yes":"Off";V.cg_ser_pro=/FSXNP2E/.test(mm)?"Yes":"Off";V.cg_ser_mini=/RAS-\d+FS[VX]?NME/.test(mm)?"Yes":"Off"}
+  // valori imposti dalla pagina dopo i calcoli del modello (es. cartolina VRF con più sistemi: dicitura generica)
+  if(o.force)Object.keys(o.force).forEach(function(k){if(k in V)V[k]=o.force[k]});
   // --- scrittura dei valori
   Object.keys(F).forEach(function(n){var f=F[n],v=V[n];if(f.t==="button"){rm.push(n);return}if(DISP[n]===1){rm.push(n);return}
     try{if(f.t==="text"){if(sig[n]){return}if(v!=null&&v!==""){var tx=PT(String(v));try{FIT(f,tx)}catch(e){}f.fl.setText(tx)}else f.fl.setText("")}
