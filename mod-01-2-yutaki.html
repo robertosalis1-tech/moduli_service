@@ -162,6 +162,8 @@ const SP_CONF=["","Unità singola","Affiancate in fila (cascata / modulare)","Su
 const SP_DIRS=["","Uscita aria verso il retro della fila successiva","Retro contro retro","Uscite aria affacciate"];
 function spN(){return Number(S.sp_n||((S.cascata==="SI"||!("cascata" in S))?(S.n_unita||S.n_ue):"")||0)}
 function spKey(){const c=String(S.sp_conf||"").toLowerCase(),n=spN();if(/sovrap/.test(c))return"stack";if(/file/.test(c))return"rows";if(/affianc/.test(c))return"row";if(/singol/.test(c))return"one";return n>1?"row":"one"}
+function spTop(){if(!window.SP_TOP)return false;const ms=Object.keys(S).filter(k=>/^(s\d+_m\d|pr_ue\d+|vi_ue\d+)_mod$|^(mod_ue|modello_ue)$/.test(k)).map(k=>String(S[k]||"").toUpperCase());
+  if(ms.some(m=>/FS[XV]?N\d?ME|FSNME/.test(m))&&!ms.some(m=>/FSXN[SPHK]/.test(m)))return false;return true}
 function spSvg(){const k=spKey(),nn=spN(),n=Math.max(1,Math.min(4,nn||(k==="one"?1:2)));
   const col=q=>{const c=cls("sp_"+q);return c==="ko"?"#c8102e":c==="ok"?"#1a7f37":"#1f4e79"};
   const lab=q=>{const v=S["sp_"+q];return q+(v!==undefined&&v!==""?" = "+v:"")};
@@ -169,6 +171,7 @@ function spSvg(){const k=spKey(),nn=spN(),n=Math.max(1,Math.min(4,nn||(k==="one"
   let s=`<svg id="spsvg" viewBox="0 0 ${W} ${rows?250:190}" style="width:100%;max-width:520px;display:block;margin:6px auto 10px;font:11px system-ui,Arial"><defs><marker id="spa" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto"><circle cx="4" cy="4" r="3" fill="context-stroke"/></marker></defs>`;
   s+=`<line x1="20" y1="24" x2="${W-20}" y2="24" stroke="#888" stroke-dasharray="5 3" stroke-width="1.5"/><text x="22" y="18" fill="#777" font-style="italic" font-size="10">parete / ostacolo (retro)</text>`;
   const dim=(x1,y1,x2,y2,q,dx,dy)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col(q)}" stroke-width="1.6" marker-start="url(#spa)" marker-end="url(#spa)"/><text x="${typeof dx==="object"?dx.x:(x1+x2)/2+(dx||0)}" y="${typeof dx==="object"?dx.y:(y1+y2)/2+(dy||0)}" text-anchor="${typeof dx==="object"?dx.a||"middle":"start"}" fill="${col(q)}" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${esc(lab(q))}</text>`;
+  const top=spTop();
   const unit=(x,y,t,dash)=>`<rect x="${x}" y="${y}" width="${uw}" height="${uh}" rx="3" fill="${dash?"none":"#e1e6ee"}" stroke="${dash?"#999":"#4b5563"}" stroke-width="${dash?1:1.4}" ${dash?'stroke-dasharray="4 3"':""}/><text x="${x+uw/2}" y="${y+uh/2+4}" text-anchor="middle" fill="${dash?"#888":"#333"}" font-size="10" font-weight="${dash?400:700}">${t}</text>`;
   if(k==="stack"){s+=unit(x0,y0,"Unità 2 (sopra)")+unit(x0,y0+uh+6,"Unità 1");s+=`<text x="${x0+uw+14}" y="${y0+uh+8}" fill="#555" font-size="10">max 2 in altezza${nn>2?' — <tspan fill="#c8102e" font-weight="700">'+nn+' unità: non ammesso</tspan>':""}</text>`}
   else{const N=k==="one"?1:n;for(let i=0;i<N;i++)s+=unit(x0+i*(uw+gap),y0,N===1?"Unità":(i===N-1&&nn>4?"Unità "+nn:"Unità "+(i+1)));
@@ -176,9 +179,9 @@ function spSvg(){const k=spKey(),nn=spN(),n=Math.max(1,Math.min(4,nn||(k==="one"
     if(rows){const ry=y0+uh+70;for(let i=0;i<N;i++)s+=unit(x0+i*(uw+gap),ry,"2a fila",1);s+=dim(x0+uw/2,y0+uh,x0+uw/2,ry,"g",6,4);
       const d=String(S.sp_dir||"");s+=`<text x="${W/2}" y="${ry+uh+22}" text-anchor="middle" fill="#555" font-size="10">${esc(d||"indicare l'orientamento delle file")}</text>`}
     const xr=x0+(N-1)*(uw+gap)+uw;s+=dim(x0+uw/2,y0,x0+uw/2,24,"a",{x:x0+uw/2+7,y:(y0+24)/2+4,a:"start"})+dim(14,y0+uh/2+8,x0,y0+uh/2+8,"b",{x:14,y:y0+uh/2+24,a:"start"})+dim(xr,y0+uh/2+8,W-14,y0+uh/2+8,"c",{x:W-14,y:y0+uh/2+24,a:"end"});
-    s+=dim(xr-uw/2,y0+uh,xr-uw/2,y0+uh+(rows?40:60),"d",{x:xr-uw/2+7,y:y0+uh+(rows?28:40),a:"start"});if(!rows)s+=`<text x="${xr-uw/2}" y="${y0+uh+76}" text-anchor="middle" fill="#777" font-style="italic" font-size="10">uscita aria (fronte)</text>`}
+    s+=dim(xr-uw/2,y0+uh,xr-uw/2,y0+uh+(rows?40:60),"d",{x:xr-uw/2+7,y:y0+uh+(rows?28:40),a:"start"});if(!rows)s+=`<text x="${xr-uw/2}" y="${y0+uh+76}" text-anchor="middle" fill="#777" font-style="italic" font-size="10">${top?"fronte (ingresso aria / lato servizio)":"uscita aria (fronte)"}</text>`;if(top)s+=`<text x="${W/2}" y="${(rows?250:190)-4}" text-anchor="middle" fill="#1f4e79" font-size="10.5" font-weight="700">↑ espulsione aria verso l'alto: lasciare libero lo spazio sopra (e)</text>`}
   return s+`</svg>`}
-function spCard(extraTip){const ks=[["a","a - retro / ingresso aria"],["b","b - lato sinistro"],["c","c - lato destro (servizio)"],["d","d - fronte / uscita aria"],["e","e - sopra (spazio libero)"]],k=spKey();
+function spCard(extraTip){const ks=[["a","a - retro / ingresso aria"],["b","b - lato sinistro"],["c","c - lato destro (servizio)"],["d",spTop()?"d - fronte (lato servizio)":"d - fronte / uscita aria"],["e",spTop()?"e - sopra: espulsione aria (spazio libero)":"e - sopra (spazio libero)"]],k=spKey();
   const fld=(q,l)=>`<label>${l} <u>(mm) · min ${esc(String(C["sp_"+q+"_min"]||"-").replace(/^>=\s*/,""))}</u><input data-n="sp_${q}" inputmode="decimal" class="${cls("sp_"+q)}" value="${esc(S["sp_"+q]??"")}"></label>`;
   return grid([F("sp_conf","Installazione",{sel:SP_CONF}),F("sp_n","N° unità",{num:1})].concat(k==="rows"?[F("sp_dir","Orientamento delle file",{sel:SP_DIRS})]:[]))
    +spSvg()
@@ -953,6 +956,7 @@ const _runCalcM=runCalc;runCalc=function(){_runCalcM();try{missAsWarn()}catch(e)
 load();PR.pull(S,"yu");renderAll();
 </script>
 <script src="firma.js"></script><script src="foto.js"></script><script src="avvisi.js"></script><script src="mobile.js"></script>
+<script src="spazi.js"></script>
 <script src="pdfview.js"></script>
 <script src="scan.js"></script>
 </body>
