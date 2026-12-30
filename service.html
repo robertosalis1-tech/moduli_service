@@ -75,7 +75,7 @@ h2 i{width:12px;height:12px;border-radius:3px;display:inline-block}
 <section style="max-width:720px"><h2><i style="background:#e60027"></i>📧 Invia moduli, guide o link al SAT o al cliente</h2><div id="invio"></div></section>
 <div class="chips" id="chips"></div>
 <div id="list"></div>
-<p class="note">Per aggiornare uno strumento si sostituisce il file nella sua cartella SharePoint mantenendo lo stesso nome: la tessera apre sempre la versione nuova. Elenco, date e link si modificano nel file service-strumenti.js.</p>
+<p class="note">Per aggiornare uno strumento si sostituisce il file nella sua cartella SharePoint mantenendo lo stesso nome: la tessera apre sempre la versione nuova. Elenco, date e link si modificano nel file service-strumenti.js. I file Excel, Word e PowerPoint su SharePoint si aprono nell'app del PC con «Apri in Excel» (macro attive); «Online» li apre nel browser.</p>
 </main>
 <script src="service-strumenti.js"></script><script src="invia.js"></script><script>INVIA.mount(document.getElementById("invio"),{chi:["sat","cli"],firma:"Bosch Home Comfort - Service Hitachi Italia"})</script>
 <script>
@@ -84,6 +84,16 @@ var IC={shield:'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M9 12l2 2 4-4'
 function svg(k,col,s){return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[k]+'"/></svg>'}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function ext(u){return /^https?:/i.test(u)?' target="_blank" rel="noopener"':''}
+/* File Office su SharePoint: si aprono nell'app desktop (Excel con le macro) invece che nel browser */
+var OFF={x:["ms-excel","Excel"],w:["ms-word","Word"],p:["ms-powerpoint","PowerPoint"]};
+function offTipo(u){if(!/^https:\/\/([^\/]*sharepoint\.com|apps\.jci\.com)\//i.test(u||""))return null;
+ var m=u.match(/\/:([xwp]):\//i);if(m)return m[1].toLowerCase();
+ var e=(u.split(/[?#]/)[0].match(/\.(xls[xmb]?|doc[xm]?|ppt[xm]?)$/i)||[])[1];if(!e)return null;
+ e=e.toLowerCase();return e[0]==="x"?"x":e[0]==="d"?"w":"p"}
+function offPercorso(u){var b=u.split(/[?#]/)[0];
+ b=b.replace(/\/:[xwp]:\/r(\/)/i,"$1");          /* link "Copia collegamento" con percorso: si ricava il file */
+ return b.replace(/ /g,"%20")}
+function offUrl(u,t){var b=/\/:[xwp]:\/[^r]\//i.test(u)?u:offPercorso(u);return OFF[t][0]+":ofe|u|"+b}
 var h=new Date().getHours();document.getElementById("ciao").textContent=(h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera")+", ecco gli strumenti del Service";
 document.getElementById("links").innerHTML=LINK.map(function(l){return '<a class="lk'+(l.url?'':' off')+'" style="background:'+l.c+'" href="'+esc(l.url||"#")+'"'+ext(l.url)+'><span class="ic">'+svg(l.ic,"#fff",24)+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.url?l.s:"Link da inserire")+'</small></span></a>'}).join("");
 document.getElementById("port").innerHTML=PORTALI.map(function(p){return '<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.n)+'</a>'}).join("");
@@ -98,7 +108,9 @@ function draw(){
    var fold=c.id==="p"?SP.satPartner:SP.serviceItalia;
    return '<article class="card"><div class="top"><span class="ci" style="background:'+c.bg+'">'+svg(c.ic,c.c)+'</span><div><b>'+esc(s.n)+'</b><span>'+esc(s.s)+'</span></div></div>'
    +'<div class="meta"><span class="tg">'+esc(s.tipo)+'</span>'+(s.agg?'<span>agg. '+esc(s.agg)+'</span>':'')+(s.nuovo?'<span class="nw">NUOVO</span>':'')+'</div>'
-   +'<div class="act">'+(s.url?'<a class="op" style="background:'+c.c+'" href="'+esc(s.url)+'"'+ext(s.url)+'>Apri</a>':'<a class="na" href="#" aria-disabled="true">Link da inserire</a>')
+   +'<div class="act">'+(s.url?(function(){var t=s.web?null:offTipo(s.url);
+     return t?'<a class="op" style="background:'+c.c+'" href="'+esc(offUrl(s.url,t))+'" title="Apre il file nell\'app '+OFF[t][1]+' del PC">Apri in '+OFF[t][1]+'</a><a class="fo" href="'+esc(s.url)+'" target="_blank" rel="noopener" title="Apre il file nel browser (senza macro)">Online</a>'
+       :'<a class="op" style="background:'+c.c+'" href="'+esc(s.url)+'"'+ext(s.url)+'>Apri</a>'})():'<a class="na" href="#" aria-disabled="true">Link da inserire</a>')
    +(fold?'<a class="fo" href="'+esc(fold)+'" target="_blank" rel="noopener">Cartella</a>':'')+'</div></article>'}).join("")+'</div></section>'});
  document.getElementById("list").innerHTML=out||'<p class="empty">Nessuno strumento trovato.</p>';
 }
