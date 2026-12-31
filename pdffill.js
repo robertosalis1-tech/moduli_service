@@ -112,6 +112,38 @@ async function make(o){if(window.PDFFILL_BHC&&o.mode!=="cart")o.mode="bhc";
       else if(f.t==="radiobutton"){if(v&&v!=="Off")f.fl.select(String(v))}
       var c=COL[n];if(c&&c[0]==="RGB"&&f.t==="text"){var da=f.af.getDefaultAppearance()||"/Helv 0 Tf 0 g";f.af.setDefaultAppearance(da.replace(/[\d.]+\s+[\d.]+\s+[\d.]+\s+rg|[\d.]+\s+g(?=\s|$)/,c[1]+" "+c[2]+" "+c[3]+" rg"))}
       var b=COL[n+"#bg"];if(b&&b[0]==="RGB")f.ws.forEach(function(w){w.getOrCreateAppearanceCharacteristics().setBackgroundColor([b[1],b[2],b[3]])})}catch(e){console.warn(n,e)}});
+  // --- spazi di rispetto (modelli Yutaki / Utopia / Mini Set Free): sezione ricomposta, disegno reale della configurazione in grande a sinistra
+  //     e tabella compatta a destra; tolta la riga "Evidenzia sul disegno" (serve solo nell'app); righe "File" e "g" solo con installazione su più file
+  try{if(F.sp_a&&F.spf_a_b&&F.spf_e_b&&F.sp_es&&F.sp_es.r.x>F.spf_e_b.r.x&&typeof window.spSvg==="function"&&F.sp_a.pg[0]>=0&&pages[F.sp_a.pg[0]]){var SPP=pages[F.sp_a.pg[0]];
+    var hv3=await pdf.embedFont(L.StandardFonts.Helvetica),hb3=await pdf.embedFont(L.StandardFonts.HelveticaBold),hi3=await pdf.embedFont(L.StandardFonts.HelveticaOblique);
+    var NAV=L.rgb(0.12,0.17,0.27),GRY=L.rgb(0.45,0.45,0.45),BRD=L.rgb(0.75,0.78,0.82);
+    var yB=F.sp_es.r.y,yT=F.spf_a_b.r.y+F.spf_a_b.r.height+22,X0=36,X1=559,BX1=356,TX=366;
+    SPP.drawRectangle({x:X0-4,y:yB-2,width:X1-X0+8,height:yT-yB+3,color:L.rgb(1,1,1)});
+    // riquadro con il disegno
+    SPP.drawRectangle({x:X0,y:yB,width:BX1-X0,height:yT-yB,borderColor:BRD,borderWidth:0.6});
+    SPP.drawText(PT("Vista dall'alto (distanze in mm)"),{x:X0+5,y:yT-11,size:7.5,font:hi3,color:GRY});
+    var sv=String(window.spSvg()).replace('<svg id="spsvg"','<svg xmlns="http://www.w3.org/2000/svg"'),vb=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(sv);
+    if(vb){var SW=+vb[1],SH=+vb[2],K4=4;sv=sv.replace(/style="[^"]*"/,'width="'+SW+'" height="'+SH+'" style="font:11px Arial,Helvetica,sans-serif"');
+      var im0=new Image();im0.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv);await im0.decode();var cv=document.createElement("canvas");cv.width=SW*K4;cv.height=SH*K4;
+      var cx2=cv.getContext("2d");cx2.fillStyle="#fff";cx2.fillRect(0,0,cv.width,cv.height);cx2.drawImage(im0,0,0,cv.width,cv.height);
+      var spng=await pdf.embedPng(cv.toDataURL("image/png")),ax=X0+4,aw=BX1-X0-8,ay=yB+3,ah=yT-yB-17,sc2=Math.min(aw/SW,ah/SH),iw2=SW*sc2,ih2=SH*sc2;
+      SPP.drawImage(spng,{x:ax+(aw-iw2)/2,y:ay+(ah-ih2)/2,width:iw2,height:ih2})}
+    // tabella compatta
+    var mv=function(n,x,y,w,h){var f=F[n];if(!f)return;f.ws.forEach(function(wd){var r=wd.getRectangle();wd.setRectangle({x:x,y:y,width:w,height:h||r.height})})};
+    var tx=function(t,x,y,o){SPP.drawText(PT(t),{x:x,y:y,size:(o&&o.s)||7.5,font:(o&&o.b)?hb3:hv3,color:(o&&o.c)||L.rgb(0.13,0.13,0.13)})};
+    var FX=TX+74,FW=40,MX=FX+FW+15,MW=X1-MX,y=yT-12;
+    tx("Distanza",TX,y,{b:1,c:NAV,s:7.5});tx("Misurata",FX,y,{b:1,c:NAV,s:7.5});tx("Minimo da manuale",MX,y,{b:1,c:NAV,s:7.5});y-=17;
+    var multi=/pi\u00f9 file|piu file/i.test(String(V.sp_conf||""));
+    [["a","a - retro"],["b","b - lato sinistro"],["c","c - lato destro"],["d","d - fronte"],["e","e - sopra (libero)"]].forEach(function(q){
+      tx(q[1],TX,y+3.5);mv("sp_"+q[0],FX,y,FW,13);tx("mm",FX+FW+2,y+3.5,{s:6.5});mv("sp_"+q[0]+"_min",MX,y,MW,13);y-=16});
+    tx("Installazione",TX,y+3.5,{b:1,c:NAV});mv("sp_conf",TX+52,y,X1-TX-52,13);try{FIT(F.sp_conf,PT(String(V.sp_conf||"")))}catch(e){}y-=16;tx("N° unità",TX,y+3.5);mv("sp_n",FX,y,FW,13);y-=16;
+    var row=function(q,l){tx(l,TX,y+3.5);mv("sp_"+q,FX,y,FW,13);tx("mm",FX+FW+2,y+3.5,{s:6.5});mv("sp_"+q+"_min",MX,y,MW,13);y-=16};row("f","f - tra le unità");
+    if(multi){tx("File",TX,y+3.5);mv("sp_dir",FX,y,X1-FX,13);y-=16;row("g","g - tra le file")}else["sp_dir","sp_g","sp_g_min"].forEach(function(n){if(F[n])rm.push(n)});
+    var eh=Math.max(18,Math.min(46,y+12-yB-2));mv("sp_es",TX,y+12-eh-2,X1-TX,eh);try{FIT(F.sp_es,PT(String(V.sp_es||"")))}catch(e){}
+    Object.keys(F).forEach(function(n){if(/^spf_/.test(n))rm.push(n)});if(F.sp_sel)rm.push("sp_sel")}
+    // altri modelli (es. Samurai): solo la riga "Evidenzia sul disegno" tolta
+    else if(F.sp_sel&&F.sp_conf&&F.sp_sel.pg[0]>=0){var rs2=F.sp_sel.r,P2=pages[F.sp_sel.pg[0]],x2=F.sp_conf.r.x-46;if(P2){P2.drawRectangle({x:x2,y:rs2.y-1,width:rs2.x+rs2.width-x2+2,height:rs2.height+2,color:L.rgb(1,1,1)});rm.push("sp_sel")}}
+  }catch(e){console.warn("spazi",e)}
   // --- firme: immagine nel riquadro
   for(var k2 in sig){var f2=F[k2];if(!f2||!sig[k2])continue;try{var png=await pdf.embedPng(sig[k2]);
     f2.ws.forEach(function(w,i){var r=w.getRectangle(),P=pages[f2.pg[i]];if(!P)return;var sc=Math.min((r.width-4)/png.width,(r.height-4)/png.height),iw=png.width*sc,ih=png.height*sc;P.drawImage(png,{x:r.x+(r.width-iw)/2,y:r.y+(r.height-ih)/2,width:iw,height:ih})});rm.push(k2)}catch(e){console.warn("firma",k2,e)}}

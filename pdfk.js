@@ -29,8 +29,8 @@ function make(root,o){var jsPDF=window.jspdf.jsPDF,rnd=Array.from(crypto.getRand
     if(cl.indexOf("pband")>=0)return;
     if(tg==="IMG"){if(c.src===LG)return;var iw=+c.getAttribute("data-w")||60,ih=+c.getAttribute("data-h")||24;if(iw>CW){ih=ih*CW/iw;iw=CW}need(ih+4);try{d.addImage(c.src,"PNG",MG,y,iw,ih)}catch(e){}y+=ih+2;return}
     if(cl.indexOf("pb")>=0&&!c.textContent.trim()){newPage();return}
-    if(tg==="H1"){d.setFont("helvetica","bold");d.setFontSize(18);d.setTextColor.apply(d,NAVY);d.text(PT(c.textContent),MG,y+6);y+=9;return}
-    if(tg==="H2"||tg==="H3"){sec(c.textContent);return}
+    if(tg==="H1"){need(40);d.setFont("helvetica","bold");d.setFontSize(18);d.setTextColor.apply(d,NAVY);d.text(PT(c.textContent),MG,y+6);y+=9;return}
+    if(tg==="H2"||tg==="H3"){var nx=c.nextElementSibling;if(nx&&nx.tagName==="IMG"){var w2=+nx.getAttribute("data-w")||60,h2=+nx.getAttribute("data-h")||24;if(w2>CW)h2=h2*CW/w2;need(Math.min(BOT-TOP,h2+16))}sec(c.textContent);return}
     if(tg==="TABLE"){table(c);return}
     if(c.querySelector&&c.querySelector("table,h2")){walk(c);return}
     var ims=c.querySelectorAll?c.querySelectorAll("img"):[];

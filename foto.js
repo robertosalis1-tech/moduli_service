@@ -64,9 +64,9 @@ function addPages(d,skip){skip=skip||{};var src=list.filter(function(f){return !
       d.setFillColor(0,123,192);d.rect(0,19,PW,1.8,"F");d.setFont("helvetica","bold");d.setFontSize(12);d.setTextColor(0,62,105);d.text("Allegati fotografici",PW-MG,13,{align:"right"})}
     var f=srt[i],top=i%2===0?27:27+128,boxH=112,sc=Math.min(CW/f.w,boxH/f.h),w=f.w*sc,h=f.h*sc;
     d.setFont("helvetica","bold");d.setFontSize(9);d.setTextColor(0,62,105);
-    var cap=(i+1)+". "+catOf(f)+(f.note?" - "+f.note:"");cap=cap.replace(/[^\x20-\xFF€]/g,"");d.text(d.splitTextToSize(cap,CW)[0],MG,top+4);
+    var cap=(i+1)+". "+catOf(f)+(f.note?" - "+f.note:"");cap=cap.replace(/[^\x20-\xFF€]/g,"");var tw=f.t?d.getTextWidth("00/00/0000, 00:00:00")*7/9+4:0,cl=d.splitTextToSize(cap,CW-tw);d.text(cl[0]+(cl.length>1?"…".replace("…","..."):""),MG,top+4);
     d.setFont("helvetica","normal");d.setFontSize(7);d.setTextColor(110,118,130);d.text(String(f.t||""),PW-MG,top+4,{align:"right"});
-    try{d.addImage(f.data,"JPEG",MG+(CW-w)/2,top+7,w,h)}catch(e){}}}
+    try{d.addImage(f.data,"JPEG",MG+(CW-w)/2,top+7,w,h);d.setDrawColor(190,198,210);d.setLineWidth(0.3);d.rect(MG+(CW-w)/2,top+7,w,h)}catch(e){}}}
 function check(){var m=missing();if(!m.length)return true;return confirm("Promemoria foto - mancano:\n\n- "+m.join("\n- ")+"\n\nLe foto si aggiungono con il pulsante 📷 Foto in basso a destra.\n\nGenerare comunque il PDF?")}
 function addScan(fr,re,note){if(!fr||!fr.data)return;var cat=CATS.filter(function(c){return re&&re.test(c)})[0]||CATS[CATS.length-1];list.push({id:Date.now()+"_s",cat:cat,note:note||"",data:fr.data,w:fr.w,h:fr.h,t:new Date().toLocaleString("it-IT")});store().then(function(){draw();btn();toast("✓ Foto della targhetta salvata nel modulo ("+cat+")")})}
 window.FOTO={add:addScan,addPages:addPages,list:function(){return list.map(function(f){return {id:f.id,cat:catOf(f),data:f.data,w:f.w,h:f.h,note:f.note}})},count:function(){return list.length},missing:missing,check:check,open:open};

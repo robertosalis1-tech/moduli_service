@@ -226,7 +226,7 @@ function schCtl(ui,opt){opt=opt||{};const mode=S.sch_rc_mode||"",mod=S.sch_rc_mo
   const ord=[];G.forEach(gr=>gr.ids.forEach(id=>ord.push(byId[id])));all.forEach(n=>{if(!n.grp)ord.push(n)});
   const tail=[],acc=[];const nc=Math.max(0,+S.sch_cc_n||0);
   if(opt.cc!==false)for(let r=1;r<=nc;r++){const t=S["sch_cc"+r+"_t"];if(!t)continue;const q=Math.max(1,+S["sch_cc"+r+"_q"]||1),u=S["sch_cc"+r+"_u"]||"",ip=S["sch_cc"+r+"_ip"]||"";acc.push([t,String(q),u||"-",ip||"__________ (da compilare)"]);
-    if(/HI-KNX|HI-BAC|Misuratore|CSNET WEB/i.test(t))continue; // solo rete Ethernet, non sulla linea H-LINK
+    if(/HI-KNX|HI-BAC|Misuratore|CSNET WEB|CSNET Manager/i.test(t)){for(let k=1;k<=Math.min(q,6);k++)tail.push({t:t.replace(/\s*\(.*\)/,"").slice(0,16),s:"rete Ethernet",tb:"LAN",c:1,eth:1,badge:ip?"IP "+ip:"IP: ____"});continue} // solo rete Ethernet, non sulla linea H-LINK
     for(let k=1;k<=Math.min(q,6);k++)tail.push({t:t.replace(/\s*\(.*\)/,"").slice(0,16),s:u?("U.I. "+u).slice(0,20):"",tb:"H-LINK 1-2",c:1,badge:ip?"IP "+ip:(/CSNET|NET|GT|MN|MB|KNX|BAC/i.test(t)?"IP: ____":"")})}
   const sum=mode?[[mode,mod,String(G.length),String(nInd),String(G.length+nInd)]]:[];
   return {ui:ord.length===all.length?[ord]:ui,tail,groups:G,acc,addr:[].concat(mode?[{title:"Comandi locali (collegamento A-B)",head:["Gruppo","Unità interne","Comando"],rows:G.map(g=>[String(g.g),g.ids.join(", "),g.mod+(g.slave?" + slave":"")]).concat(nInd?[["singoli",nInd+" U.I. con comando proprio",mod]]:[])}]:[],acc.length?[{title:"Controlli centralizzati e accessori",head:["Dispositivo","Q.tà","Unità servite","Indirizzo IP"],rows:acc}]:[])}}
